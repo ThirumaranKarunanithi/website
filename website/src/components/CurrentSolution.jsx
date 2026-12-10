@@ -1,3 +1,5 @@
+import Backdrop from './fx/Backdrop';
+import { STORY } from './fx/story';
 import { motion } from 'framer-motion';
 import { useInView } from '../hooks/useInView';
 import boxLogo from '../assets/logo-magizhchi-box.png';
@@ -35,7 +37,7 @@ export default function CurrentSolution() {
 
   return (
     <section
-      id="solutions"
+      id="solutions" data-bd
       ref={ref}
       style={{
         backgroundColor: '#BAE6FD',
@@ -53,6 +55,7 @@ export default function CurrentSolution() {
         padding: '80px 0'
       }}
     >
+      <Backdrop {...STORY.products} />
       {/* Radial glow */}
       <div style={{
         position: 'absolute',

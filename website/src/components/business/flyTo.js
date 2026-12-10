@@ -1,3 +1,4 @@
+import { play } from '../fx/sound';
 // Tap an app icon anywhere on the page and the icon lifts, flies along an arc to that app's details while the page
 // scrolls under it, lands on the app's logo or picture, and the card it lands on flashes a glossy shine.
 
@@ -6,6 +7,7 @@ let active = null; // the flight in progress, so a second tap ends the first cle
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 function arrive(target) {
+  play('land');
   if (getComputedStyle(target).position === 'static') target.style.position = 'relative';
   const shine = document.createElement('div');
   shine.className = 'fly-shine';
@@ -50,6 +52,7 @@ export default function flyTo(id, fromEl) {
   document.body.appendChild(ghost);
 
   const dur = Math.max(950, Math.min(1600, 800 + Math.abs(shift) * 0.08));
+  play('whoosh', Math.min(1.2, dur / 1000 * 0.85));
   const fly = ghost.animate(
     [
       { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1, filter: 'brightness(1)' },

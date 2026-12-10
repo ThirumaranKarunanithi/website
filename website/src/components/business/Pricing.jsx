@@ -1,3 +1,5 @@
+import Backdrop from '../fx/Backdrop';
+import { STORY } from '../fx/story';
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import './business.css';
@@ -87,7 +89,8 @@ export default function Pricing() {
   const toggle = (id) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
   return (
-    <section id="pricing" className="biz-light" aria-labelledby="price-title">
+    <section id="pricing" data-bd className="biz-light" aria-labelledby="price-title">
+      <Backdrop {...STORY.pricing} />
       <div className="biz-wrap">
         <div className="biz-head">
           <motion.h2 className="biz-h2" id="price-title" {...rise(0)}>Prices you can plan around</motion.h2>

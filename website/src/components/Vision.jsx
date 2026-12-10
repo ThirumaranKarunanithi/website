@@ -1,3 +1,5 @@
+import Backdrop from './fx/Backdrop';
+import { STORY } from './fx/story';
 import { motion } from 'framer-motion';
 import { useInView } from '../hooks/useInView';
 import logoMagizhchi from '../assets/logo-magizhchi-orange.png';
@@ -8,7 +10,7 @@ export default function Vision() {
 
   return (
     <section
-      id="vision"
+      id="vision" data-bd
       ref={ref}
       style={{
         background: 'linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 40%, #FFFDEB 75%, #FFE8D6 100%)',
@@ -16,17 +18,8 @@ export default function Vision() {
         overflow: 'hidden',
       }}
     >
-      {/* Background grid */}
-      <div style={{
-        position: 'absolute',
-        inset: 0,
-        backgroundImage: `
-          linear-gradient(rgba(255,107,26,0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,107,26,0.04) 1px, transparent 1px)
-        `,
-        backgroundSize: '60px 60px',
-        pointerEvents: 'none',
-      }} />
+      <Backdrop {...STORY.vision} />
+      
 
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <div style={{

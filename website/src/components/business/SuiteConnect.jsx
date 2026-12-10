@@ -1,3 +1,5 @@
+import Backdrop from '../fx/Backdrop';
+import { STORY } from '../fx/story';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Stage from './Stage';
@@ -119,7 +121,8 @@ export default function SuiteConnect() {
   const c = CENTRES[centre];
 
   return (
-    <section id="suite" className="biz-bright" aria-labelledby="suite-title">
+    <section id="suite" data-bd className="biz-bright" aria-labelledby="suite-title">
+      <Backdrop {...STORY.suite} />
       <div className="biz-wrap">
         <div className="biz-head">
           <motion.h2 className="biz-h2" id="suite-title" {...rise(0)}>One brain for your whole business</motion.h2>

@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import AppIcon from './AppIcon';
 import { BUSINESS_APPS, SUITE_TIERS } from './catalog';
 import './business.css';
+import Backdrop from '../fx/Backdrop';
+import { STORY } from '../fx/story';
 
 // The opening screen: what we sell, all of it, as icons. Business apps on one side, the Suite in its three tiers on
 // the other. Every icon flies to its app's details.
@@ -14,10 +16,8 @@ const rise = (i = 0) => ({
 
 export default function HomeHero() {
   return (
-    <section id="hero" className="home-hero" aria-labelledby="home-title">
-      <div className="home-blobs" aria-hidden="true">
-        <span className="hb hb1" /><span className="hb hb2" /><span className="hb hb3" /><span className="hb hb4" />
-      </div>
+    <section id="hero" className="home-hero" data-bd aria-labelledby="home-title">
+      <Backdrop {...STORY.hero} />
       <div className="biz-wrap home-inner">
         <div className="home-top">
           <motion.h1 className="home-h1" id="home-title" {...rise(0)}>

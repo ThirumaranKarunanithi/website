@@ -1,3 +1,5 @@
+import Backdrop from './fx/Backdrop';
+import { STORY } from './fx/story';
 import { motion } from 'framer-motion';
 import { useInView } from '../hooks/useInView';
 import TiltCard from './TiltCard';
@@ -53,7 +55,7 @@ export default function WhyUs() {
 
   return (
     <section
-      id="why"
+      id="why" data-bd
       ref={ref}
       style={{
         backgroundColor: '#FB923C',
@@ -67,6 +69,7 @@ export default function WhyUs() {
         padding: '80px 0',
       }}
     >
+      <Backdrop {...STORY.growth} />
       {/* Decorative element */}
       <div style={{
         position: 'absolute',

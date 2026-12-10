@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { SoundToggle } from './fx/Effects';
 import { motion, AnimatePresence } from 'framer-motion';
 import logoOrange from '../assets/logo-software-orange.png';
 
@@ -85,7 +86,10 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <SoundToggle style={{ marginLeft: 8 }} />
         </div>
+
+        <span className="nav-sound-m" style={{ marginLeft: 'auto', marginRight: 10 }}><SoundToggle /></span>
 
         {/* Mobile hamburger */}
         <button
@@ -158,9 +162,11 @@ export default function Navbar() {
 
       <style>{`
         .nav-mobile-btn { display: none !important; }
+        .nav-sound-m { display: none; }
         @media (max-width: 768px) {
           .nav-desktop { display: none !important; }
           .nav-mobile-btn { display: flex !important; }
+          .nav-sound-m { display: inline-flex; }
         }
       `}</style>
     </motion.nav>

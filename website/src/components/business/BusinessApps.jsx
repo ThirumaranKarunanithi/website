@@ -1,3 +1,5 @@
+import Backdrop from '../fx/Backdrop';
+import { STORY } from '../fx/story';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Stage from './Stage';
@@ -164,7 +166,8 @@ function LiveApp({ app, index }) {
 
 export default function BusinessApps() {
   return (
-    <section id="business-apps" className="biz-bright" aria-labelledby="biz-title">
+    <section id="business-apps" data-bd className="biz-bright" aria-labelledby="biz-title">
+      <Backdrop {...STORY.business} />
       <div className="biz-wrap">
         <div className="biz-head">
           <motion.h2 className="biz-h2" id="biz-title" {...rise(0)}>Software made for your trade</motion.h2>

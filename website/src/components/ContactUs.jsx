@@ -1,3 +1,5 @@
+import Backdrop from './fx/Backdrop';
+import { STORY } from './fx/story';
 import { motion } from 'framer-motion';
 import { useInView } from '../hooks/useInView';
 import TiltCard from './TiltCard';
@@ -6,7 +8,7 @@ export default function ContactUs() {
   const [ref, inView] = useInView(0.02);
 
   return (
-    <section id="contact" ref={ref} style={{
+    <section id="contact" data-bd ref={ref} style={{
       backgroundColor: '#FFF7ED',
       backgroundImage: `
         radial-gradient(rgba(249, 115, 22, 0.15) 2px, transparent 2px),
@@ -17,6 +19,7 @@ export default function ContactUs() {
       overflow: 'hidden',
       padding: '100px 0',
     }}>
+      <Backdrop {...STORY.contact} />
       <div className="container" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
         
         <div style={{
