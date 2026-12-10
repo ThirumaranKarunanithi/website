@@ -69,7 +69,7 @@ export default function CurrentSolution() {
 
       <div className="container" style={{ position: 'relative', zIndex: 1, width: '100%' }}>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ y: 30 }}
           whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0 }}
           transition={{ duration: 0.6 }}
           style={{ textAlign: 'center', marginBottom: 40 }}
@@ -94,7 +94,7 @@ export default function CurrentSolution() {
         {/* Main card 1: Magizhchi CRM */}
         <motion.div
           id="product-crm"
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0 }}
           transition={{ delay: 0.15, duration: 1, ease: "easeOut" }}
           style={{
@@ -162,7 +162,7 @@ export default function CurrentSolution() {
               </div>
 
               <motion.div
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0 }}
                 transition={{ delay: 0.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 style={{
@@ -190,7 +190,7 @@ export default function CurrentSolution() {
 
             {/* Right side image */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0 }}
               transition={{ delay: 0.5, duration: 1, ease: [0.22, 1, 0.36, 1] }}
               style={{
@@ -228,7 +228,7 @@ export default function CurrentSolution() {
                 ].map((feat, i) => (
                   <motion.div
                     key={`crm-kf-${i}`}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px" }}
                     transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -251,7 +251,7 @@ export default function CurrentSolution() {
 
                 {/* Why Choose */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "0px" }}
                   transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
@@ -296,7 +296,7 @@ export default function CurrentSolution() {
                   ].map((item, i) => (
                     <motion.div
                       key={`crm-hiw-${i}`}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -332,7 +332,7 @@ export default function CurrentSolution() {
                   ].map((item, i) => (
                     <motion.div
                       key={`crm-who-${i}`}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -414,7 +414,7 @@ export default function CurrentSolution() {
         {/* Main card 0: Magizhchi Meet (FLAGSHIP PRODUCT Spotlight) */}
         <motion.div
           id="product-meet"
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0 }}
           transition={{ delay: 0.15, duration: 1, ease: "easeOut" }}
           style={{
@@ -503,7 +503,7 @@ export default function CurrentSolution() {
               </div>
 
               <motion.div
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0 }}
                 transition={{ delay: 0.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 style={{
@@ -533,7 +533,7 @@ export default function CurrentSolution() {
 
             {/* Right side image */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0 }}
               transition={{ delay: 0.5, duration: 1, ease: [0.22, 1, 0.36, 1] }}
               style={{
@@ -571,7 +571,7 @@ export default function CurrentSolution() {
                 ].map((feat, i) => (
                   <motion.div
                     key={`meet-kf-${i}`}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px" }}
                     transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -594,7 +594,7 @@ export default function CurrentSolution() {
 
                 {/* Why Choose */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "0px" }}
                   transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
@@ -639,7 +639,7 @@ export default function CurrentSolution() {
                   ].map((item, i) => (
                     <motion.div
                       key={`meet-hiw-${i}`}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -675,7 +675,7 @@ export default function CurrentSolution() {
                   ].map((item, i) => (
                     <motion.div
                       key={`meet-who-${i}`}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -753,7 +753,7 @@ export default function CurrentSolution() {
         {/* Main card 6: Magizhchi Forms */}
         <motion.div
           id="product-forms"
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0 }}
           transition={{ delay: 0.25, duration: 1, ease: "easeOut" }}
           style={{
@@ -800,7 +800,7 @@ export default function CurrentSolution() {
               </div>
 
               <motion.div
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0 }}
                 transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 style={{ willChange: 'transform, opacity', background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%)', border: '1px solid rgba(245, 197, 96, 0.28)', borderRadius: 16, padding: 24 }}
@@ -819,7 +819,7 @@ export default function CurrentSolution() {
 
             {/* Right side image */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0 }}
               transition={{ delay: 0.6, duration: 1, ease: [0.22, 1, 0.36, 1] }}
               style={{ willChange: 'transform, opacity', position: 'relative', borderRadius: 20, overflow: 'hidden', border: '2px solid rgba(245, 197, 96, 0.5)', boxShadow: '0 30px 60px rgba(0, 0, 0, 0.25)', height: '100%', minHeight: 400 }}
@@ -844,7 +844,7 @@ export default function CurrentSolution() {
               ].map((feat, i) => (
                 <motion.div
                   key={`forms-kf-${i}`}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "0px" }}
                   transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -864,7 +864,7 @@ export default function CurrentSolution() {
         {/* Main card: Magizhchi MailLook (new) */}
         <motion.div
           id="product-maillook"
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0 }}
           transition={{ delay: 0.25, duration: 1, ease: "easeOut" }}
           style={{
@@ -923,7 +923,7 @@ export default function CurrentSolution() {
               </div>
 
               <motion.div
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0 }}
                 transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 style={{ willChange: 'transform, opacity', background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%)', border: '1px solid rgba(255, 179, 71, 0.25)', borderRadius: 16, padding: 24 }}
@@ -943,7 +943,7 @@ export default function CurrentSolution() {
 
             {/* Right side image */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0 }}
               transition={{ delay: 0.6, duration: 1, ease: [0.22, 1, 0.36, 1] }}
               style={{ willChange: 'transform, opacity', position: 'relative', borderRadius: 20, overflow: 'hidden', border: '2px solid rgba(255, 179, 71, 0.5)', boxShadow: '0 30px 60px rgba(0, 0, 0, 0.3)', height: '100%', minHeight: 400 }}
@@ -968,7 +968,7 @@ export default function CurrentSolution() {
               ].map((feat, i) => (
                 <motion.div
                   key={`maillook-kf-${i}`}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "0px" }}
                   transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -1015,7 +1015,7 @@ export default function CurrentSolution() {
         {/* Main card 2: Magizhchi Box */}
         <motion.div
           id="product-box"
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0 }}
           transition={{ delay: 0.2, duration: 1, ease: "easeOut" }}
           style={{
@@ -1101,7 +1101,7 @@ export default function CurrentSolution() {
               </div>
 
               <motion.div
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0 }}
                 transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 style={{
@@ -1128,7 +1128,7 @@ export default function CurrentSolution() {
 
             {/* Right side image / illustration */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0 }}
               transition={{ delay: 0.6, duration: 1, ease: [0.22, 1, 0.36, 1] }}
               style={{
@@ -1173,7 +1173,7 @@ export default function CurrentSolution() {
                 ].map((feat, i) => (
                   <motion.div
                     key={`kf-${i}`}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px" }}
                     transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -1201,7 +1201,7 @@ export default function CurrentSolution() {
 
                 {/* Why Choose Magizhchi Box */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "0px" }}
                   transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
@@ -1251,7 +1251,7 @@ export default function CurrentSolution() {
                   ].map((item, i) => (
                     <motion.div
                       key={`hiw-${i}`}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -1293,7 +1293,7 @@ export default function CurrentSolution() {
                   ].map((item, i) => (
                     <motion.div
                       key={`who-${i}`}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -1326,7 +1326,7 @@ export default function CurrentSolution() {
         {/* Main card 4: Magizhchi Data */}
         <motion.div
           id="product-data"
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0 }}
           transition={{ delay: 0.25, duration: 1, ease: "easeOut" }}
           style={{
@@ -1372,7 +1372,7 @@ export default function CurrentSolution() {
               </div>
 
               <motion.div
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0 }}
                 transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 style={{ willChange: 'transform, opacity', background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.3) 100%)', border: '1px solid rgba(255, 255, 255, 0.5)', borderRadius: 16, padding: 24, boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)', marginBottom: 30 }}
@@ -1393,7 +1393,7 @@ export default function CurrentSolution() {
 
             {/* Right side image */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0 }}
               transition={{ delay: 0.6, duration: 1, ease: [0.22, 1, 0.36, 1] }}
               style={{ willChange: 'transform, opacity', position: 'relative', borderRadius: 20, overflow: 'hidden', border: '2px solid rgba(255, 255, 255, 0.6)', boxShadow: '0 30px 60px rgba(0, 0, 0, 0.1)', height: '100%', minHeight: 400 }}
@@ -1419,7 +1419,7 @@ export default function CurrentSolution() {
               ].map((feat, i) => (
                 <motion.div
                   key={`data-kf-${i}`}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "0px" }}
                   transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -1441,7 +1441,7 @@ export default function CurrentSolution() {
         {/* Main card 5: Magizhchi ID (the one account behind every product) */}
         <motion.div
           id="product-id"
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0 }}
           transition={{ delay: 0.25, duration: 1, ease: "easeOut" }}
           style={{
@@ -1551,7 +1551,7 @@ export default function CurrentSolution() {
         {/* Main card 3: Magizhchi DB Communicator */}
         <motion.div
           id="product-db"
-          initial={{ opacity: 0 }}
+          initial={false}
           whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0 }}
           transition={{ delay: 0.25, duration: 1, ease: "easeOut" }}
           style={{
@@ -1670,7 +1670,7 @@ export default function CurrentSolution() {
               </div>
 
               <motion.div
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0 }}
                 transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 style={{
@@ -1698,7 +1698,7 @@ export default function CurrentSolution() {
 
             {/* Right side image */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0 }}
               transition={{ delay: 0.6, duration: 1, ease: [0.22, 1, 0.36, 1] }}
               style={{
@@ -1744,7 +1744,7 @@ export default function CurrentSolution() {
                 ].map((feat, i) => (
                   <motion.div
                     key={`dbc-kf-${i}`}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px" }}
                     transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -1772,7 +1772,7 @@ export default function CurrentSolution() {
 
                 {/* Why Choose */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "0px" }}
                   transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
@@ -1822,7 +1822,7 @@ export default function CurrentSolution() {
                   ].map((item, i) => (
                     <motion.div
                       key={`dbc-hiw-${i}`}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}
@@ -1864,7 +1864,7 @@ export default function CurrentSolution() {
                   ].map((item, i) => (
                     <motion.div
                       key={`dbc-who-${i}`}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "0px" }}
                       transition={{ duration: 0.6, delay: i * 0.1, ease: "easeOut" }}

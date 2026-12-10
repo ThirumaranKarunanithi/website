@@ -136,3 +136,26 @@
 }
 @media (prefers-reduced-motion: reduce) { .dc-sun { transition: none; } .dc-text { animation: none; } }
 .home-hero .bd-chapter { top: 84px; }
+
+/* the navbar badge hops like the one over the hero: a smaller hop for the bar, its shadow under it, and a
+   different rhythm so the two never jump together */
+.nav-brand-badge { position: relative; display: block; }
+.nav-brand-hop { transform-origin: 50% 100%; animation: nav-hop 9s ease-in-out 5.5s infinite; }
+.nav-brand-floor { position: absolute; left: 50%; bottom: -7px; width: 34px; height: 6px; margin-left: -17px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(120,50,10,.3), rgba(120,50,10,0));
+  animation: nav-floor 9s ease-in-out 5.5s infinite; }
+.nav-brand:hover .nav-brand-hop, .nav-brand:hover .nav-brand-floor { animation-duration: 2.6s; animation-delay: 0s; }
+@keyframes nav-hop {
+  0%, 30%, 100% { transform: translateY(0) scale(1, 1) rotate(0); }
+  4%  { transform: translateY(0) scale(1.05, .94); }
+  12% { transform: translateY(-7px) scale(.99, 1.02) rotate(-4deg); }
+  20% { transform: translateY(0) scale(1.03, .97) rotate(0); }
+  25% { transform: translateY(-2px) rotate(2deg); }
+}
+@keyframes nav-floor {
+  0%, 30%, 100% { transform: scale(1); opacity: 1; }
+  12% { transform: scale(.6); opacity: .45; }
+  20% { transform: scale(1.06); opacity: 1; }
+  25% { transform: scale(.9); opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-brand-hop, .nav-brand-floor { animation: none; } }

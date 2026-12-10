@@ -130,7 +130,7 @@ function ProductCard({ id, p }) {
   return (
     <motion.div
       id={`product-${id}`}
-      initial={{ opacity: 0 }}
+      initial={false}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0 }}
       transition={{ duration: 0.9, ease: 'easeOut' }}
@@ -174,7 +174,7 @@ function ProductCard({ id, p }) {
         {p.features.map(([title, points], i) => (
           <motion.div
             key={title}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.07, ease: 'easeOut' }}

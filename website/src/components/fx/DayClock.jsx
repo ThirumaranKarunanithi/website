@@ -12,21 +12,24 @@ export default function DayClock() {
     last.current = ch.time;
   }, [ch]);
 
-  useEffect(() => {
-    let io = null;
-    const start = () => {
-      const secs = [...document.querySelectorAll('[data-chapter-time]')];
-      if (!secs.length) return;
-      io = new IntersectionObserver((entries) => {
-        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!hit) return;
-        const d = hit.target.dataset;
-        setCh({ time: d.chapterTime, title: d.chapterTitle, hour: parseFloat(d.chapterHour) });
-      }, { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.01] });
-      secs.forEach((s) => io.observe(s));
+  useEffect(() => { // on every scroll, the chapter is the section under the middle of the screen
+    let raf = 0;
+    const pick = () => {
+      raf = 0;
+      const mid = window.innerHeight / 2;
+      const sec = [...document.querySelectorAll('[data-chapter-time]')].find((s) => {
+        const r = s.getBoundingClientRect();
+        return r.top <= mid && r.bottom > mid;
+      });
+      if (!sec) return;
+      const d = sec.dataset;
+      setCh((c) => (c && c.time === d.chapterTime ? c : { time: d.chapterTime, title: d.chapterTitle, hour: parseFloat(d.chapterHour) }));
     };
-    const t = setTimeout(start, 120); // the sections write their chapter after this mounts
-    return () => { clearTimeout(t); io?.disconnect(); };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(pick); };
+    const t = setTimeout(pick, 150); // the sections write their chapter after this mounts
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { clearTimeout(t); if (raf) cancelAnimationFrame(raf); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
   }, []);
 
   if (!ch) return null;

@@ -16,7 +16,7 @@ export default function PaProduct() {
   return (
     <motion.div
       id="product-pa"
-      initial={{ opacity: 0 }}
+      initial={false}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0 }}
       transition={{ delay: 0.15, duration: 1, ease: 'easeOut' }}
@@ -94,7 +94,7 @@ export default function PaProduct() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0 }}
             transition={{ delay: 0.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -118,7 +118,7 @@ export default function PaProduct() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0 }}
           transition={{ delay: 0.5, duration: 1, ease: [0.22, 1, 0.36, 1] }}
@@ -136,7 +136,7 @@ export default function PaProduct() {
           {FEATURES.map((feat, i) => (
             <motion.div
               key={`pa-kf-${i}`}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '0px' }}
               transition={{ duration: 0.6, delay: i * 0.1, ease: 'easeOut' }}
