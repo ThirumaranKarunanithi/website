@@ -4,6 +4,7 @@ import { BUSINESS_APPS, SUITE_TIERS } from './catalog';
 import './business.css';
 import Backdrop from '../fx/Backdrop';
 import { STORY } from '../fx/story';
+import companyLogo from '../../assets/logo-software-orange.png';
 
 // The opening screen: what we sell, all of it, as icons. Business apps on one side, the Suite in its three tiers on
 // the other. Every icon flies to its app's details.
@@ -20,6 +21,11 @@ export default function HomeHero() {
       <Backdrop {...STORY.hero} />
       <div className="biz-wrap home-inner">
         <div className="home-top">
+          <motion.div className="home-brand" {...rise(0)}>
+            <span className="home-brand-hop"><img src={companyLogo} alt="Magizhchi Software logo" width="96" height="96" /></span>
+            <span className="home-brand-floor" aria-hidden="true" />
+            <p className="home-brand-name">Magizhchi Software <span>(OPC) Pvt Ltd.</span></p>
+          </motion.div>
           <motion.h1 className="home-h1" id="home-title" {...rise(0)}>
             Software for your trade.<br /><span>One suite to run it all.</span>
           </motion.h1>
