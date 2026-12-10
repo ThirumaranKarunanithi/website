@@ -53,8 +53,12 @@ export default function Navbar() {
         justifyContent: 'space-between',
         height: 72,
       }}>
-        <a href="#hero" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-          <img src={logoOrange} alt="Magizhchi Software" style={{ height: 46, width: "auto", display: "block" }} />
+        <a href="#hero" className="nav-brand" aria-label="Magizhchi Software, home" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', flex: 'none' }}>
+          <img src={logoOrange} alt="" style={{ height: 52, width: 52, display: 'block', borderRadius: '50%', boxShadow: '0 6px 16px -6px rgba(194,65,12,.55), 0 0 0 3px rgba(255,255,255,.9)' }} />
+          <span className="nav-brand-name" style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
+            <span style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.02em', color: '#1B1410' }}>Magizhchi</span>
+            <span style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 600, fontSize: 12.5, letterSpacing: '0.16em', color: '#E8501A', textTransform: 'uppercase' }}>Software</span>
+          </span>
         </a>
 
         {/* Desktop links */}
