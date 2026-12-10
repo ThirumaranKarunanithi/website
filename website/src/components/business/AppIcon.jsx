@@ -1,0 +1,24 @@
+import { useRef } from 'react';
+import flyTo from './flyTo';
+
+// One glossy app icon. Tapping it flies the icon to the app's details further down the page.
+export default function AppIcon({ app, size = 'md', showTag = false }) {
+  const tile = useRef(null);
+  return (
+    <button
+      type="button"
+      className={`app-ico app-ico-${app.photo ? 'photo' : size}`}
+      onClick={() => flyTo(app.id, tile.current)}
+      aria-label={`${app.name}${app.status ? ` (${app.status})` : ''}: see details`}
+    >
+      <span ref={tile} className="app-ico-tile">
+        {app.photo || app.logo
+          ? <img src={app.photo || app.logo} alt="" loading="lazy" decoding="async" style={app.focus ? { objectPosition: app.focus } : undefined} />
+          : <span className="app-ico-mono">{app.mono}</span>}
+      </span>
+      <span className="app-ico-name">{app.name}</span>
+      {showTag && app.tag && <span className="app-ico-tag">{app.tag}</span>}
+      {app.status && <span className={`app-ico-status s-${app.status.toLowerCase()}`}>{app.status}</span>}
+    </button>
+  );
+}

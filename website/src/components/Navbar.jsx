@@ -4,11 +4,11 @@ import logoOrange from '../assets/logo-software-orange.png';
 
 const navLinks = [
   { label: 'Home', href: '#hero' },
-  { label: '🔥 Magizhchi Meet', href: '#product-meet', highlight: true },
-  { label: '🧞 Magizhchi PA', href: '#product-pa' },
-  { label: 'Products', href: '#solutions' },
-  { label: 'Ecosystem', href: '#products' },
-  { label: 'Why Us', href: '#why' },
+  { label: 'Business apps', href: '#business-apps', highlight: true },
+  { label: 'Suite', href: '#suite' },
+  { label: 'All products', href: '#solutions' },
+  { label: 'Magizhchi PA', href: '#product-pa' },
+  { label: 'Pricing', href: '#pricing' },
   { label: 'Contact Us', href: '#contact' },
 ];
 
@@ -53,6 +53,7 @@ export default function Navbar() {
         height: 72,
       }}>
         <a href="#hero" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
+          <img src={logoOrange} alt="Magizhchi Software" style={{ height: 46, width: "auto", display: "block" }} />
         </a>
 
         {/* Desktop links */}
