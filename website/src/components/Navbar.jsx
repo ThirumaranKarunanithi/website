@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { SoundToggle } from './fx/Effects';
 import { motion, AnimatePresence } from 'framer-motion';
-import logoOrange from '../assets/logo-software-orange.png';
+import logoOrange from '../assets/logo-software-orange.webp';
 
 const navLinks = [
   { label: 'Home', href: '#hero' },

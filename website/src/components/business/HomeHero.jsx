@@ -4,7 +4,7 @@ import { BUSINESS_APPS, SUITE_TIERS } from './catalog';
 import './business.css';
 import Backdrop from '../fx/Backdrop';
 import { STORY } from '../fx/story';
-import companyLogo from '../../assets/logo-software-orange.png';
+import companyLogo from '../../assets/logo-software-orange.webp';
 
 // The opening screen: what we sell, all of it, as icons. Business apps on one side, the Suite in its three tiers on
 // the other. Every icon flies to its app's details.

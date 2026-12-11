@@ -3,8 +3,8 @@ import { STORY } from '../fx/story';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Stage from './Stage';
-import pawnPhoto from '../../assets/trades/in-pawn.jpg';
-import financePhoto from '../../assets/trades/in-finance.jpg';
+import pawnPhoto from '../../assets/trades/in-pawn.webp';
+import financePhoto from '../../assets/trades/in-finance.webp';
 import tradeCredits from '../../assets/trades/credits.json';
 import appCredits from '../../assets/apps-photos/credits.json';
 

@@ -1,18 +1,18 @@
 import { motion } from 'framer-motion';
 import Stage from './Stage';
-import logoBooks from '../../assets/suite/books.png';
-import logoPeople from '../../assets/suite/people.png';
-import logoManager from '../../assets/suite/manager.png';
-import logoMarketing from '../../assets/suite/marketing.png';
-import logoMessenger from '../../assets/suite/messenger.png';
+import logoBooks from '../../assets/suite/books.webp';
+import logoPeople from '../../assets/suite/people.webp';
+import logoManager from '../../assets/suite/manager.webp';
+import logoMarketing from '../../assets/suite/marketing.webp';
+import logoMessenger from '../../assets/suite/messenger.webp';
 import logoProvider from '../../assets/suite/provider.webp';
-import photoBooks from '../../assets/apps-photos/books.jpg';
-import photoPeople from '../../assets/apps-photos/people.jpg';
+import photoBooks from '../../assets/apps-photos/books.webp';
+import photoPeople from '../../assets/apps-photos/people.webp';
 import photoManager from '../../assets/apps-photos/manager.webp';
-import photoMarketing from '../../assets/apps-photos/marketing.jpg';
-import photoMessenger from '../../assets/apps-photos/messenger.jpg';
+import photoMarketing from '../../assets/apps-photos/marketing.webp';
+import photoMessenger from '../../assets/apps-photos/messenger.webp';
 import photoProvider from '../../assets/apps-photos/provider.webp';
-import photoPay from '../../assets/apps-photos/pay.jpg';
+import photoPay from '../../assets/apps-photos/pay.webp';
 import './business.css';
 
 // The Suite apps that had no card under "Our Products" yet. Same card shape as the others (logo, line, open button,

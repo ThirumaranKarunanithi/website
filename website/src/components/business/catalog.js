@@ -1,22 +1,22 @@
 // Everything we sell, in one list: the business apps for each trade, then the Suite in three tiers
 // (the assistant on top, one app per department, then the tools every department uses).
 // Each entry's id is the element its details live in, so an icon can fly there.
-import pawn from '../../assets/trades/in-pawn.jpg';
-import finance from '../../assets/trades/in-finance.jpg';
+import pawn from '../../assets/trades/in-pawn.webp';
+import finance from '../../assets/trades/in-finance.webp';
 import logoPa from '../../assets/logo-magizhchi-pa.webp';
-import logoMeet from '../../assets/logo-magizhchi-meet.png';
-import logoCrm from '../../assets/logo-crm.png';
-import logoForms from '../../assets/logo-magizhchi-forms.png';
-import logoMail from '../../assets/logo-magizhchi-maillook.png';
-import logoBox from '../../assets/logo-magizhchi-box.png';
-import logoData from '../../assets/logo-magizhchi-data.png';
-import logoId from '../../assets/logo-magizhchi-id.png';
-import logoDb from '../../assets/logo-db-communicator.png';
-import logoBooks from '../../assets/suite/books.png';
-import logoPeople from '../../assets/suite/people.png';
-import logoManager from '../../assets/suite/manager.png';
-import logoMarketing from '../../assets/suite/marketing.png';
-import logoMessenger from '../../assets/suite/messenger.png';
+import logoMeet from '../../assets/logo-magizhchi-meet.webp';
+import logoCrm from '../../assets/logo-crm.webp';
+import logoForms from '../../assets/logo-magizhchi-forms.webp';
+import logoMail from '../../assets/logo-magizhchi-maillook.webp';
+import logoBox from '../../assets/logo-magizhchi-box.webp';
+import logoData from '../../assets/logo-magizhchi-data.webp';
+import logoId from '../../assets/logo-magizhchi-id.webp';
+import logoDb from '../../assets/logo-db-communicator.webp';
+import logoBooks from '../../assets/suite/books.webp';
+import logoPeople from '../../assets/suite/people.webp';
+import logoManager from '../../assets/suite/manager.webp';
+import logoMarketing from '../../assets/suite/marketing.webp';
+import logoMessenger from '../../assets/suite/messenger.webp';
 import logoProvider from '../../assets/suite/provider.webp';
 
 export const BUSINESS_APPS = [

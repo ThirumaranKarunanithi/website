@@ -2,8 +2,8 @@ import Backdrop from './fx/Backdrop';
 import { STORY } from './fx/story';
 import { motion } from 'framer-motion';
 import { useInView } from '../hooks/useInView';
-import logoMagizhchi from '../assets/logo-magizhchi-orange.png';
-import visionImage from '../assets/vision_future.png';
+import logoMagizhchi from '../assets/logo-magizhchi-orange.webp';
+import visionImage from '../assets/vision_future.webp';
 
 export default function Vision() {
   const [ref, inView] = useInView(0.02);

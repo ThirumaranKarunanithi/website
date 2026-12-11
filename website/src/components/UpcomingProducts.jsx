@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
 import { useInView } from '../hooks/useInView';
 import TiltCard from './TiltCard';
-import dashboardImage from '../assets/business_dashboard.png';
-import imgDental from '../assets/img_dental.png';
-import imgAccounting from '../assets/img_accounting.png';
-import imgHrms from '../assets/img_hrms.png';
+import dashboardImage from '../assets/business_dashboard.webp';
+import imgDental from '../assets/img_dental.webp';
+import imgAccounting from '../assets/img_accounting.webp';
+import imgHrms from '../assets/img_hrms.webp';
 
 const products = [
   {

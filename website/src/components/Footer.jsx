@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import logoOrange from '../assets/logo-software-orange.png';
+import logoOrange from '../assets/logo-software-orange.webp';
 
 export default function Footer() {
   return (

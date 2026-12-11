@@ -651,3 +651,49 @@
   .cat-biz .app-ico:last-child .app-ico-tile { aspect-ratio: 4 / 3; }
   .cat-biz .app-ico-photo .app-ico-name { font-size: 15px; }
 }
+
+/* Our Products: compact product cards (picture, name, one line, one paragraph, six things it does, one button) */
+.pc-section { position: relative; overflow: hidden; padding: 140px 0 120px; }
+.pc-intro { margin-bottom: 28px; }
+.pc-intro .biz-lead { color: #1B1410; }
+.pc-list { display: grid; gap: 22px; margin-top: 36px; }
+.pc {
+  display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 32px; align-items: stretch;
+  background: rgba(255, 253, 249, .94); border-radius: 26px; padding: 18px; scroll-margin-top: 96px;
+  box-shadow: 0 24px 50px -38px rgba(60, 30, 10, .55);
+}
+.pc-pic { position: relative; border-radius: 18px; overflow: hidden; background: var(--tint); min-height: 300px; }
+.pc-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.pc:hover .pc-pic img { transform: scale(1.04); }
+.pc-pic.is-contain img { object-fit: contain; padding: 12%; }
+.pc-pic.is-dark { background: #1A0B05; }
+.pc-pic.is-dark img { padding: 4%; }
+.pc-body { padding: 14px 14px 14px 0; display: flex; flex-direction: column; min-width: 0; }
+.pc-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.pc-logo { width: 60px; height: 60px; flex-shrink: 0; border-radius: 16px; overflow: hidden; background: #fff; display: grid; place-items: center; box-shadow: 0 8px 18px -10px rgba(40, 20, 10, .5); }
+.pc-logo img { width: 100%; height: 100%; object-fit: cover; }
+.pc-mono { width: 100%; height: 100%; display: grid; place-items: center; background: #E11D48; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; }
+.pc-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(21px, 2vw, 26px); font-weight: 700; letter-spacing: -0.015em; color: #0F2747; margin: 0 0 4px; line-height: 1.15; }
+.pc-line { margin: 0; font-size: 15px; font-weight: 600; color: var(--accent); line-height: 1.4; }
+.pc-lead { font-size: 16px; line-height: 1.6; color: #2A211B; margin: 0 0 16px; max-width: 64ch; }
+.pc-feats { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 24px; }
+.pc-feats li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.4; color: #2A211B; }
+.pc-feats li::before { content: ''; position: absolute; left: 2px; top: .42em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.pc-actions { margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; }
+.pc-btn {
+  display: inline-flex; align-items: center; padding: 11px 22px; border-radius: 999px; background: var(--accent); color: #fff;
+  font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .2s ease, filter .2s ease;
+}
+.pc-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.pc-btn:focus-visible { outline: 3px solid #0F2747; outline-offset: 3px; }
+.pc-btn-quiet { background: var(--tint); color: var(--accent); }
+@media (max-width: 860px) {
+  .pc { grid-template-columns: 1fr; gap: 18px; padding: 14px; }
+  .pc-pic { min-height: 0; aspect-ratio: 16 / 9; }
+  .pc-body { padding: 0 6px 8px; }
+}
+@media (max-width: 520px) {
+  .pc-section { padding: 96px 0 80px; }
+  .pc-feats { grid-template-columns: 1fr; }
+  .pc-logo { width: 52px; height: 52px; border-radius: 14px; }
+}

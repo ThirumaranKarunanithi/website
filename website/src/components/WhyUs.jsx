@@ -3,13 +3,13 @@ import { STORY } from './fx/story';
 import { motion } from 'framer-motion';
 import { useInView } from '../hooks/useInView';
 import TiltCard from './TiltCard';
-import whyEcosystem from '../assets/why_ecosystem.png';
-import whyUserFriendly from '../assets/why_userfriendly.png';
-import whyCustomizable from '../assets/why_customizable.png';
-import whyScalable from '../assets/why_scalable.png';
-import whyAutomation from '../assets/why_automation.png';
-import whySecurity from '../assets/why_security.png';
-import whyPromise from '../assets/why_promise.png';
+import whyEcosystem from '../assets/why_ecosystem.webp';
+import whyUserFriendly from '../assets/why_userfriendly.webp';
+import whyCustomizable from '../assets/why_customizable.webp';
+import whyScalable from '../assets/why_scalable.webp';
+import whyAutomation from '../assets/why_automation.webp';
+import whySecurity from '../assets/why_security.webp';
+import whyPromise from '../assets/why_promise.webp';
 
 const reasons = [
   {
