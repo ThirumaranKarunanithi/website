@@ -47,7 +47,7 @@ window.FEATURES = {
       ['Customer ledger and due list', true, true, true],
       ["Printed collection sheet for the day", 'Coming soon', 'Coming soon', 'Coming soon'],
       ['Active accounts it holds', 'Up to 300', 'No limit', 'No limit'],
-      ['Computers', '1', 'Up to 3 in the office', 'Any number, every branch'],
+      ['Computers', '1', 'Coming soon: up to 3 in the office', 'Coming soon: any number, every branch'],
       ['Reports', 'Today, dues, outstanding', 'All: collection vs due, overdue, interest earned', 'All, for every branch'],
       ['Collector-wise sheets and collector cash', false, true, true],
       ['Late fee and penalty rules', false, true, true],

@@ -67,7 +67,7 @@ const LIVE = [
     light: '#7CE7D6',
     room: '#08211E',
     label: 'A daily collection paid in cash at a finance office',
-    site: 'https://dailyfinance.magizhchi.software/signup.html',
+    start: { online: ['Start online', 'https://dailyfinance.magizhchi.software/signup.html?mode=on'], offline: ['Order offline', 'https://dailyfinance.magizhchi.software/signup.html?mode=off'] },
     prices: 'https://dailyfinance.magizhchi.software/pricing.html',
     modes: {
       offline: {
@@ -145,8 +145,8 @@ function LiveApp({ app, index }) {
           {m.points.map((pt) => <li key={pt}>{pt}</li>)}
         </ul>
         <div className="biz-actions">
-          {app.site && <a className="biz-btn" href={app.site}>Start online</a>}
-          <a className={`biz-btn${app.site ? ' biz-btn-ghost' : ''}`} href="#contact">Book a demo</a>
+          {app.start && <a className="biz-btn" href={app.start[mode][1]}>{app.start[mode][0]}</a>}
+          <a className={`biz-btn${app.start ? ' biz-btn-ghost' : ''}`} href="#contact">Book a demo</a>
           <a className="biz-btn biz-btn-ghost" href={app.prices}>All plans</a>
         </div>
       </div>
