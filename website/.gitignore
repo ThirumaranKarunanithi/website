@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Partner price list: confidential, deployed by FTP only, never in this public repo
+public/partner-*/

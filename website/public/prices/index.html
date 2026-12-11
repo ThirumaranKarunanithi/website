@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Magizhchi prices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2747; --ink:#1B2A3D; --muted:#5B6B80; --line:#E3E8EF; --soft:#F5F7FA;
+    --orange:#E8501A; --orange-soft:#FDEEE7; --green:#17825A; --green-soft:#E7F4EE;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 24px 64px}
+
+  /* top */
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:15px}
+  .brand i{width:26px;height:26px;border-radius:8px;background:var(--orange);display:inline-block}
+  h1{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.025em;color:var(--navy);margin:18px 0 8px;font-weight:700}
+  .lead{font-size:17px;line-height:1.55;color:var(--muted);max-width:60ch;margin:0}
+  .apps{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+  .apps button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+  .apps button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .promise{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink)}
+  .promise li{display:flex;align-items:center;gap:8px}
+  .tick{width:18px;height:18px;flex:none}
+
+  /* section */
+  section{margin-top:44px}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:16px}
+  h2{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;color:var(--navy);margin:0;font-weight:700}
+  .sec-head p{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .switch{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .switch button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer}
+  .switch button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,39,71,.12)}
+  .switch .save{color:var(--green);font-weight:700;margin-left:4px}
+
+  /* table */
+  .grid{display:grid;grid-template-columns:minmax(170px,1.05fr) repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+  .cell{padding:13px 18px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45;display:flex;align-items:center;gap:8px}
+  .label{color:var(--muted);font-weight:500}
+  .col-beta{background:#FFFBF8}
+  .hd{border-top:0;flex-direction:column;align-items:flex-start;padding:22px 18px 18px;gap:0}
+  .hd.blank{justify-content:flex-end}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .badge{font-size:12px;font-weight:700;color:var(--orange);background:var(--orange-soft);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  .badge.ghost{visibility:hidden}
+  .name{font-size:22px;font-weight:700;color:var(--navy);letter-spacing:-.015em}
+  .for{font-size:13.5px;color:var(--muted);margin-top:4px;min-height:38px}
+  .price{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin-top:14px;line-height:1}
+  .mrp{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--navy);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 7px;margin:14px 0 -6px}
+  .then .mrp{margin:0 4px 0 0;padding:1px 5px;font-size:10px;vertical-align:1px}
+  .price small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:4px}
+  .gst{font-size:12px;color:var(--muted);margin-top:6px}
+  .then{font-size:13.5px;color:var(--ink);margin-top:10px;line-height:1.45}
+  .then b{color:var(--navy)}
+  .day{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-soft);padding:3px 9px;border-radius:999px}
+  .cta{margin-top:14px;font:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:10px 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;width:100%}
+  .col-beta .cta{background:var(--orange);border-color:var(--orange);color:#fff}
+  .yes{color:var(--ink)} .no{color:#A9B4C2}
+  .dash{width:14px;height:2px;background:#C9D2DD;border-radius:2px;display:inline-block}
+  .na{color:#8A97A8}
+  .note{font-size:13px;color:var(--muted);margin:12px 2px 0;line-height:1.5}
+
+  /* bottom */
+  .upgrade{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .upgrade div{border:1px solid var(--line);border-radius:16px;padding:18px}
+  .upgrade b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}
+  .upgrade span{color:var(--muted);font-size:14px;line-height:1.5}
+  .foot{margin-top:28px;font-size:12.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
+
+  @media (max-width:820px){
+    .grid{grid-template-columns:1fr 1fr 1fr;font-size:13px}
+    .grid .label{grid-column:1/-1;background:var(--soft);padding:8px 14px;font-size:12.5px;font-weight:600}
+    .hd.blank{display:none}
+    .cell{padding:10px 12px}
+    .hd{padding:16px 12px}
+    .price{font-size:22px}
+    .name{font-size:18px}
+    .upgrade{grid-template-columns:1fr}
+  }
+  @media print{
+    .apps,.switch,.cta{display:none}
+    section{break-inside:avoid}
+    .wrap{padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><i></i>Magizhchi Software</div>
+  <h1 id="title">Magizhchi Pawnbroking prices</h1>
+  <p class="lead" id="lead">Pick how your shop works today. Grow into the next one any time and pay only the difference.</p>
+
+  <div class="apps" id="apps" role="group" aria-label="App"></div>
+
+  <ul class="promise">
+    <li><svg class="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E7F4EE"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#17825A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tamil and English</li>
+    <li><svg class="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E7F4EE"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#17825A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Set up and trained by us, from Madurai</li>
+    <li><svg class="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E7F4EE"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#17825A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prices fixed for 2 years</li>
+    <li><svg class="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E7F4EE"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#17825A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your data is always yours</li>
+  </ul>
+
+  <section id="offline">
+    <div class="sec-head">
+      <div>
+        <h2>Offline: on your computer</h2>
+        <p>Pay once and it is yours. Works without internet.</p>
+      </div>
+    </div>
+    <div class="grid" id="offGrid"></div>
+    <p class="note">Care from year 2 keeps you on the newest version, with backups help and support. If you stop Care, the software keeps working; you only stop getting updates and support.</p>
+  </section>
+
+  <section id="online">
+    <div class="sec-head">
+      <div>
+        <h2>Online: your shop on your phone</h2>
+        <p>See every bill from anywhere. Your records are safe even if the computer breaks.</p>
+      </div>
+      <div class="switch" role="group" aria-label="Billing">
+        <button id="bYear" aria-pressed="true">Yearly <span class="save">2 months free</span></button>
+        <button id="bMonth" aria-pressed="false">Monthly</button>
+      </div>
+    </div>
+    <div class="grid" id="onGrid"></div>
+    <p class="note" id="onNote"></p>
+  </section>
+
+  <div class="upgrade">
+    <div><b>Upgrade any time</b><span>Move up a plan and pay only the difference. All your data comes with you.</span></div>
+    <div><b>Offline today, online tomorrow</b><span>Start offline and move online later. We bring your records across.</span></div>
+    <div><b>One call away</b><span>WhatsApp or call +91 79049 96609. Your Magizhchi partner visits you for the demo.</span></div>
+  </div>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script src="features.js?v=20261211"></script>
+<script>
+const APPS = [
+  {id:'pawn', name:'Pawnbroking', band:1, work:'Loans, interest, receipts, redemption, day book', limit:'1,000 open loans', photos:'ornament and customer photos'},
+  {id:'finance', name:'Daily Finance', band:1, work:'Daily collections, ledger, due list, collection sheet', limit:'300 active accounts', photos:'customer photos and documents'},
+];
+// Customer prices only (MRP). Every amount is before GST; GST 18% is added on the bill.
+const BANDS = {
+  1:{off:{g:[24999,4999],b:[49999,7499],a:[99999,9999]}, on:{g:{setup:24999,mo:699,yr:6999},b:{setup:24999,mo:1999,yr:19999},a:{setup:49999,mo:2999,yr:29999}}, gb:{b:'15 GB',a:'25 GB per branch'}},
+  2:{off:{g:[19999,3999],b:[39999,5999],a:[79999,7999]}, on:{g:{setup:19999,mo:599,yr:5999},b:{setup:19999,mo:1499,yr:14990},a:{setup:39999,mo:2499,yr:24990}}, gb:{b:'10 GB',a:'25 GB per branch'}},
+  3:{off:{g:[9999,1999],b:[19999,2999],a:[39999,3999]}, on:{g:{setup:9999,mo:399,yr:3999},b:{setup:9999,mo:799,yr:7990},a:{setup:19999,mo:1499,yr:14990}}, gb:{b:'5 GB',a:'25 GB per branch'}},
+};
+const NAMES = {g:'Gamma', b:'Beta', a:'Alpha'};
+let app = APPS[0], yearly = true;
+
+const inr = n => '₹' + n.toLocaleString('en-IN');
+const perDay = n => '₹' + Math.round(n/365) + ' a day';
+const YES = '<svg class="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E7F4EE"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#17825A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NO = '<span class="na">Not available</span>';
+const v = x => x === true ? YES : x === false ? NO : x;
+
+function head(k, who, priceHtml){
+  return `<div class="cell hd ${k==='b'?'col-beta':''}">
+    <span class="badge ${k==='b'?'':'ghost'}">Most shops choose</span>
+    <span class="name">${NAMES[k]}</span>
+    <span class="for">${who}</span>
+    ${priceHtml}
+    <button class="cta" onclick="ask('${k}')">${k==='b'?'Book a demo':'Ask for a demo'}</button>
+  </div>`;
+}
+function rows(list){
+  return list.map(([label, g, b, a]) =>
+    `<div class="cell label">${label}</div><div class="cell">${v(g)}</div><div class="cell col-beta">${v(b)}</div><div class="cell">${v(a)}</div>`
+  ).join('');
+}
+const WHO = {g:'One counter, one computer', b:'A busy shop with staff', a:'Owner with branches and accounts'};
+
+function renderOffline(){
+  const p = BANDS[app.band].off;
+  const price = k => `<span class="mrp">MRP</span><div class="price">${inr(p[k][0])}<small>once</small></div>
+    <div class="gst">+ GST (18%)</div>
+    <div class="then">Care from year 2: <b>${inr(p[k][1])} a year</b> + GST</div>
+    <span class="day">Care is ${perDay(p[k][1])}</span>`;
+  document.getElementById('offGrid').innerHTML =
+    '<div class="cell hd blank"><span class="tag">Offline plans</span></div>' +
+    head('g', WHO.g, price('g')) + head('b', WHO.b, price('b')) + head('a', WHO.a, price('a')) +
+    rows(window.FEATURES[app.id].off);
+}
+
+function renderOnline(){
+  const p = BANDS[app.band].on, gb = BANDS[app.band].gb;
+  const price = k => {
+    const s = p[k], gst = '+ GST (18%)';
+    const per = '';
+    const main = yearly ? `${inr(s.yr)}<small>a year${per}</small>` : `${inr(s.mo)}<small>a month${per}</small>`;
+    const day = yearly ? s.yr/365 : s.mo*12/365;
+    const start = k === 'g'
+      ? `Start <span class="mrp">MRP</span><b>${inr(s.setup)}</b> + GST, first year included`
+      : `Setup <span class="mrp">MRP</span><b>${inr(s.setup)}</b> once + GST`;
+    return `<div class="price">${main}</div><div class="gst">${gst}${k === 'a' ? ', per branch' : ''}</div>
+      <div class="then">${start}</div>
+      <span class="day">₹${Math.round(day)} a day</span>`;
+  };
+  document.getElementById('onGrid').innerHTML =
+    '<div class="cell hd blank"><span class="tag">Online plans</span></div>' +
+    head('g', WHO.g, price('g')) + head('b', WHO.b, price('b')) + head('a', WHO.a, price('a')) +
+    rows(window.FEATURES[app.id].on);
+  document.getElementById('onNote').innerHTML =
+    `In Gamma, the ${app.photos} stay on your computer, not in the cloud. Add <b>Photo Safe</b> for ₹999 a year, or choose Beta, to keep them safe and see them on your phone. ` +
+    (yearly ? 'Yearly = 10 months’ price for 12 months.' : 'Pay yearly and get 2 months free.');
+}
+
+function render(){
+  document.getElementById('title').textContent = 'Magizhchi ' + app.name + ' prices';
+  document.title = 'Magizhchi ' + app.name + ' prices';
+  document.getElementById('apps').innerHTML = APPS.map(a =>
+    `<button aria-pressed="${a.id===app.id}" onclick="pick('${a.id}')">${a.name}</button>`).join('');
+  renderOffline(); renderOnline();
+  document.getElementById('foot').textContent =
+    'Prices are the maximum retail price (MRP). Your Magizhchi partner may offer a better price. All prices are before GST; GST at 18% is added on the bill. Message charges beyond the included ones are paid from your message wallet. Prices valid until 31 December 2028.';
+}
+function pick(id){ app = APPS.find(a => a.id === id); render(); }
+function ask(k){
+  const t = encodeURIComponent(`Hello Magizhchi, I would like a demo of ${app.name} ${NAMES[k]}.`);
+  window.open('https://wa.me/917904996609?text=' + t, '_blank');
+}
+document.getElementById('bYear').onclick = () => { yearly = true; setSw(); renderOnline(); };
+document.getElementById('bMonth').onclick = () => { yearly = false; setSw(); renderOnline(); };
+function setSw(){ document.getElementById('bYear').setAttribute('aria-pressed', yearly); document.getElementById('bMonth').setAttribute('aria-pressed', !yearly); }
+const q = new URLSearchParams(location.search).get('app'); if (q && APPS.find(a => a.id === q)) app = APPS.find(a => a.id === q);
+render();
+</script>
+</body>
+</html>
