@@ -200,7 +200,7 @@ function renderOnline(){
     const day = yearly ? s.yr/365 : s.mo*12/365;
     const start = k === 'g'
       ? `Start <span class="mrp">MRP</span><b>${inr(s.setup)}</b> + GST, first year included`
-      : `Setup <span class="mrp">MRP</span><b>${inr(s.setup)}</b> once + GST`;
+      : `Setup <span class="mrp">MRP</span><b>${inr(s.setup)}</b> ${k === 'a' ? 'per branch' : 'once'} + GST`;
     return `<div class="price">${main}</div><div class="gst">${gst}${k === 'a' ? ', per branch' : ''}</div>
       <div class="then">${start}</div>
       <span class="day">₹${Math.round(day)} a day</span>`;

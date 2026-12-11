@@ -49,7 +49,7 @@ const LIVE = [
         plans: [
           { name: 'Gamma', price: '₹6,999 a year', note: 'Start ₹24,999, first year included' },
           { name: 'Beta', price: '₹19,999 a year', note: 'Setup ₹29,999 once' },
-          { name: 'Alpha', price: '₹29,999 a year', note: 'Per branch. Setup ₹49,999 once' },
+          { name: 'Alpha', price: '₹29,999 a year per branch', note: 'Setup ₹49,999 once for each branch' },
         ],
         points: [
           'Your records safe in the cloud, and your shop on the owner\'s phone',
@@ -90,7 +90,7 @@ const LIVE = [
         plans: [
           { name: 'Gamma', price: '₹6,999 a year', note: 'Start ₹24,999, first year included' },
           { name: 'Beta', price: '₹19,999 a year', note: 'Setup ₹29,999 once' },
-          { name: 'Alpha', price: '₹29,999 a year', note: 'Per branch. Setup ₹49,999 once' },
+          { name: 'Alpha', price: '₹29,999 a year per branch', note: 'Setup ₹49,999 once for each branch' },
         ],
         points: [
           'A phone app for each collector: 2 in Gamma, 3 in Beta, 10 per branch in Alpha',
