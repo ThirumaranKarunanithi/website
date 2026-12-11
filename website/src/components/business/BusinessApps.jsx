@@ -28,7 +28,8 @@ const LIVE = [
     light: '#FFC46B',
     room: '#2A0A10',
     label: 'Gold being weighed at a gold loan counter',
-    prices: '/prices/?app=pawn',
+    start: { online: ['Start online', 'https://pawnbroking.magizhchi.software/start.html?mode=on'], offline: ['Order offline', 'https://pawnbroking.magizhchi.software/start.html?mode=off'] },
+    prices: 'https://pawnbroking.magizhchi.software/pricing.html',
     modes: {
       offline: {
         tab: 'Offline',
