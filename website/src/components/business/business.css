@@ -697,3 +697,58 @@
   .pc-feats { grid-template-columns: 1fr; }
   .pc-logo { width: 52px; height: 52px; border-radius: 14px; }
 }
+
+/* Enquiry: a short form that writes the WhatsApp message, beside the direct ways to reach us */
+.enq-section { position: relative; overflow: hidden; padding: 140px 0 120px; }
+.enq-intro { margin-bottom: 36px; }
+.enq-intro .biz-lead { color: #1B1410; }
+.enq-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.enq-form, .enq-reach { background: rgba(255, 253, 249, .95); border-radius: 26px; padding: 30px; box-shadow: 0 24px 50px -38px rgba(60, 30, 10, .55); }
+.enq-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; margin-bottom: 20px; }
+.enq-field { display: flex; flex-direction: column; gap: 7px; }
+.enq-field > span { font-size: 14px; font-weight: 600; color: #0F2747; }
+.enq-field input, .enq-field textarea {
+  font: inherit; font-size: 16px; color: #1B1410; background: #F6F1EA; border: 2px solid transparent; border-radius: 14px;
+  padding: 12px 14px; outline: none; transition: border-color .2s ease, background .2s ease; resize: vertical;
+}
+.enq-field input::placeholder, .enq-field textarea::placeholder { color: #9A8B7E; }
+.enq-field input:focus, .enq-field textarea:focus { border-color: #E8501A; background: #fff; }
+.enq-needs { border: 0; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+.enq-needs legend { font-size: 14px; font-weight: 600; color: #0F2747; margin-bottom: 10px; padding: 0; }
+.enq-chip {
+  font: inherit; font-size: 15px; font-weight: 600; color: #4B3B30; background: #F6F1EA; border: 0; border-radius: 999px;
+  padding: 10px 16px; cursor: pointer; transition: background .2s ease, color .2s ease, transform .15s ease;
+}
+.enq-chip:hover { transform: translateY(-1px); }
+.enq-chip.is-on { background: #0F2747; color: #fff; }
+.enq-chip:focus-visible, .enq-btn:focus-visible, .enq-row:focus-visible { outline: 3px solid #E8501A; outline-offset: 3px; }
+.enq-preview { margin: 20px 0; background: #EAF5EC; border-radius: 18px; padding: 16px 18px; }
+.enq-preview-title { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #15603A; }
+.enq-bubble { margin: 0; white-space: pre-line; font-size: 15px; line-height: 1.55; color: #12301F; }
+.enq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.enq-btn {
+  font: inherit; font-size: 16px; font-weight: 700; border: 0; border-radius: 999px; padding: 14px 26px; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; transition: transform .2s ease, filter .2s ease;
+}
+.enq-btn:hover:not(:disabled):not(.is-off) { transform: translateY(-2px); filter: brightness(1.06); }
+.enq-btn-wa { background: #E8501A; color: #fff; }
+.enq-btn-wa:disabled { background: #E9D9CC; color: #8A7767; cursor: not-allowed; }
+.enq-btn-quiet { background: #F6F1EA; color: #0F2747; }
+.enq-btn-quiet.is-off { color: #A8998C; cursor: not-allowed; }
+.enq-hint { font-size: 14px; color: #6B5A4E; }
+.enq-reach-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 700; color: #0F2747; margin: 0 0 12px; }
+.enq-row { display: grid; gap: 3px; padding: 14px 16px; margin: 0 -16px; border-radius: 16px; text-decoration: none; transition: background .2s ease; }
+.enq-row:hover { background: #F6F1EA; }
+.enq-row-label { font-size: 14px; font-weight: 600; color: #C2410C; }
+.enq-row-value { font-size: 17px; font-weight: 600; color: #1B1410; line-height: 1.45; }
+.enq-break { overflow-wrap: anywhere; }
+.enq-company { margin: 14px 0 0; font-size: 14px; color: #6B5A4E; }
+@media (max-width: 900px) {
+  .enq-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .enq-section { padding: 96px 0 80px; }
+  .enq-form, .enq-reach { padding: 20px; border-radius: 22px; }
+  .enq-fields { grid-template-columns: 1fr; }
+  .enq-actions .enq-btn { flex: 1 1 100%; justify-content: center; }
+}

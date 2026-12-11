@@ -1,237 +1,122 @@
+import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import Backdrop from './fx/Backdrop';
 import { STORY } from './fx/story';
-import { motion } from 'framer-motion';
-import { useInView } from '../hooks/useInView';
-import TiltCard from './TiltCard';
+
+// Enquiry: the visitor says who they are and what they need, and the page writes the message for them.
+// It goes out on WhatsApp (or email) to us, so nothing needs a server and nothing is stored here.
+const PHONE = '+91 79049 96609';
+const PHONE_LINK = '+917904996609';
+const WHATSAPP = '917904996609';
+const EMAIL = 'thirumarankarunanithi@magizhchi.software';
+const ADDRESS = ['Pooja building, Plot No 17', 'Vaithiyanatha Iyer Street', 'Shenoy Nagar, Madurai'];
+const MAP = 'https://www.google.com/maps/search/?api=1&query=Vaithiyanatha+Iyer+Street+Shenoy+Nagar+Madurai';
+const NEEDS = ['Pawnbroking', 'Daily Finance', 'Business Suite', 'A demo', 'Something else'];
+
+const rise = (i = 0) => ({
+  initial: { y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0 },
+  transition: { duration: 0.6, delay: i * 0.08, ease: 'easeOut' },
+});
 
 export default function ContactUs() {
-  const [ref, inView] = useInView(0.02);
+  const [f, setF] = useState({ name: '', business: '', city: '', phone: '', note: '' });
+  const [needs, setNeeds] = useState(['A demo']);
+  const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
+  const toggle = (n) => setNeeds((s) => (s.includes(n) ? s.filter((x) => x !== n) : [...s, n]));
+
+  const message = useMemo(() => {
+    const lines = [`Hello Magizhchi Software, I am ${f.name.trim() || '(your name)'}.`];
+    if (f.business.trim() || f.city.trim()) lines.push(`Business: ${[f.business.trim(), f.city.trim()].filter(Boolean).join(', ')}`);
+    if (needs.length) lines.push(`I would like: ${needs.join(', ')}`);
+    if (f.phone.trim()) lines.push(`Call me on: ${f.phone.trim()}`);
+    if (f.note.trim()) lines.push(f.note.trim());
+    return lines.join('\n');
+  }, [f, needs]);
+
+  const ready = f.name.trim().length > 1;
+  const waUrl = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+  const mailUrl = `mailto:${EMAIL}?subject=${encodeURIComponent(`Enquiry from ${f.name.trim() || 'the website'}${f.business.trim() ? `, ${f.business.trim()}` : ''}`)}&body=${encodeURIComponent(message)}`;
 
   return (
-    <section id="contact" data-bd ref={ref} style={{
-      backgroundColor: '#FFF7ED',
-      backgroundImage: `
-        radial-gradient(rgba(249, 115, 22, 0.15) 2px, transparent 2px),
-        linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%)
-      `,
-      backgroundSize: '24px 24px, 100% 100%',
-      position: 'relative',
-      overflow: 'hidden',
-      padding: '100px 0',
-    }}>
+    <section id="contact" data-bd className="enq-section">
       <Backdrop {...STORY.contact} />
-      <div className="container" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px' }}>
-        
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-          gap: 32,
-        }}>
-          {/* Left Side */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7 }}
-          >
-            <TiltCard
-              intensity={8}
-              gloss={true}
-              style={{
-                background: 'linear-gradient(135deg, rgba(254, 215, 170, 0.8) 0%, rgba(251, 146, 60, 0.4) 100%)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
-                border: '1px solid rgba(251, 146, 60, 0.3)',
-                borderTop: '1px solid #FFFFFF',
-                borderLeft: '1px solid #FFFFFF',
-                borderRadius: 24,
-                padding: 'clamp(32px, 5vw, 64px)',
-                color: '#000000',
-                height: '100%',
-                boxShadow: '0 20px 40px rgba(234, 88, 12, 0.1)',
-                display: 'flex',
-                justifyContent: 'center'
-              }}
-              className="contact-card-left"
-            >
-              <h2 style={{
-                fontFamily: 'Plus Jakarta Sans, sans-serif',
-                fontSize: 'clamp(32px, 4vw, 48px)',
-                fontWeight: 800,
-                lineHeight: 1.1,
-                marginBottom: 20,
-                color: '#000000'
-              }}>
-                Let's Build Your<br/>Business Together.
-              </h2>
-              <p style={{
-                fontSize: 16,
-                lineHeight: 1.6,
-                color: '#0F172A',
-                fontWeight: 600,
-                marginBottom: 48,
-                maxWidth: 400
-              }}>
-                One call could change your entire trajectory. Reach out to us directly.
-              </p>
+      <div className="biz-wrap" style={{ position: 'relative', zIndex: 1 }}>
+        <motion.div className="enq-intro" {...rise(0)}>
+          <h2 className="biz-h2">Tell us about your business</h2>
+          <p className="biz-lead">Fill in a few details and send them to us on WhatsApp or by email. We will call you back to show the app on your own work.</p>
+        </motion.div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-                {/* Call */}
-                <div className="contact-item" style={{ display: 'flex', gap: 20 }}>
-                  <div style={{
-                    width: 48, height: 48,
-                    borderRadius: 12,
-                    background: 'rgba(255,255,255,0.6)',
-                    border: '1px solid rgba(255,255,255,0.8)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 20, flexShrink: 0,
-                    boxShadow: '0 4px 10px rgba(234, 88, 12, 0.1)',
-                  }}>📞</div>
-                  <div>
-                    <div style={{ fontSize: 12, color: '#0F172A', fontWeight: 700, letterSpacing: 1, opacity: 0.8, marginBottom: 4, textTransform: 'uppercase' }}>Call Us</div>
-                    <div style={{ fontSize: 18, fontWeight: 800, color: '#000000' }}>+91 79049 96609</div>
-                  </div>
-                </div>
+        <div className="enq-grid">
+          <motion.form className="enq-form" {...rise(1)} onSubmit={(e) => { e.preventDefault(); if (ready) window.open(waUrl, '_blank', 'noopener'); }}>
+            <div className="enq-fields">
+              <label className="enq-field">
+                <span>Your name</span>
+                <input value={f.name} onChange={set('name')} autoComplete="name" required placeholder="Full name" />
+              </label>
+              <label className="enq-field">
+                <span>Business name</span>
+                <input value={f.business} onChange={set('business')} autoComplete="organization" placeholder="Shop or company name" />
+              </label>
+              <label className="enq-field">
+                <span>Town or city</span>
+                <input value={f.city} onChange={set('city')} autoComplete="address-level2" placeholder="Madurai" />
+              </label>
+              <label className="enq-field">
+                <span>Phone number</span>
+                <input value={f.phone} onChange={set('phone')} autoComplete="tel" inputMode="tel" placeholder="10-digit mobile" />
+              </label>
+            </div>
 
-                {/* Email */}
-                <div className="contact-item" style={{ display: 'flex', gap: 20 }}>
-                  <div style={{
-                    width: 48, height: 48,
-                    borderRadius: 12,
-                    background: 'rgba(255,255,255,0.6)',
-                    border: '1px solid rgba(255,255,255,0.8)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 20, flexShrink: 0,
-                    boxShadow: '0 4px 10px rgba(234, 88, 12, 0.1)',
-                  }}>✉️</div>
-                  <div>
-                    <div style={{ fontSize: 12, color: '#0F172A', fontWeight: 700, letterSpacing: 1, opacity: 0.8, marginBottom: 4, textTransform: 'uppercase' }}>Email</div>
-                    <div style={{ fontSize: 16, fontWeight: 800, color: '#000000', wordBreak: 'break-word' }}>thirumarankarunanithi@<br/>magizhchi.software</div>
-                  </div>
-                </div>
+            <fieldset className="enq-needs">
+              <legend>What would you like?</legend>
+              {NEEDS.map((n) => (
+                <button type="button" key={n} className={`enq-chip${needs.includes(n) ? ' is-on' : ''}`} aria-pressed={needs.includes(n)} onClick={() => toggle(n)}>
+                  {n}
+                </button>
+              ))}
+            </fieldset>
 
-                {/* Location */}
-                <div className="contact-item" style={{ display: 'flex', gap: 20 }}>
-                  <div style={{
-                    width: 48, height: 48,
-                    borderRadius: 12,
-                    background: 'rgba(255,255,255,0.6)',
-                    border: '1px solid rgba(255,255,255,0.8)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 20, flexShrink: 0,
-                    boxShadow: '0 4px 10px rgba(234, 88, 12, 0.1)',
-                  }}>📍</div>
-                  <div>
-                    <div style={{ fontSize: 12, color: '#0F172A', fontWeight: 700, letterSpacing: 1, opacity: 0.8, marginBottom: 4, textTransform: 'uppercase' }}>Visit Us</div>
-                    <div style={{ fontSize: 15, fontWeight: 700, color: '#000000', lineHeight: 1.5, maxWidth: 280 }}>
-                      Pooja building Plot No: 17,<br/>
-                      Vaithiyanatha Iyer Street,<br/>
-                      Shenoy nagar, Madurai
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </TiltCard>
-          </motion.div>
+            <label className="enq-field">
+              <span>Anything else we should know</span>
+              <textarea value={f.note} onChange={set('note')} rows={3} placeholder="Two branches, about 300 loans a month" />
+            </label>
 
-          {/* Right Side */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7 }}
-          >
-            <TiltCard
-              intensity={8}
-              gloss={true}
-              style={{
-                background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.4) 100%)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
-                border: '1px solid rgba(255, 255, 255, 0.6)',
-                borderTop: '1px solid #FFFFFF',
-                borderLeft: '1px solid #FFFFFF',
-                borderRadius: 24,
-                padding: 'clamp(32px, 5vw, 64px)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                alignItems: 'center',
-                textAlign: 'center',
-                height: '100%',
-                boxShadow: '0 20px 40px rgba(15, 23, 42, 0.05)'
-              }}
-            >
-              <h2 style={{
-                fontFamily: 'Plus Jakarta Sans, sans-serif',
-                fontSize: 'clamp(28px, 3.5vw, 40px)',
-                fontWeight: 800,
-                color: '#000000',
-                marginBottom: 16
-              }}>
-                Ready to Start Your Journey?
-              </h2>
-              <p style={{
-                fontSize: 16,
-                color: '#0F172A',
-                fontWeight: 600,
-                lineHeight: 1.6,
-                marginBottom: 40,
-                maxWidth: 380
-              }}>
-                Book a free demo class and discover how we can transform your business.
-              </p>
+            <div className="enq-preview" aria-live="polite">
+              <p className="enq-preview-title">Your message</p>
+              <p className="enq-bubble">{message}</p>
+            </div>
 
-              <motion.a
-                href="https://magizhchi.academy/"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                style={{
-                  background: 'linear-gradient(135deg, #020617, #0F172A)',
-                  color: '#FFFFFF',
-                  textDecoration: 'none',
-                  padding: '16px 40px',
-                  borderRadius: 100,
-                  fontSize: 18,
-                  fontWeight: 700,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 12,
-                  marginBottom: 32,
-                  boxShadow: '0 10px 25px rgba(15,23,42,0.2)'
-                }}
-              >
-                Enroll Now <span style={{ color: '#F97316' }}>→</span>
-              </motion.a>
+            <div className="enq-actions">
+              <button type="submit" className="enq-btn enq-btn-wa" disabled={!ready}>Send on WhatsApp</button>
+              <a className={`enq-btn enq-btn-quiet${ready ? '' : ' is-off'}`} href={ready ? mailUrl : undefined} aria-disabled={!ready}>Send by email</a>
+              {!ready && <span className="enq-hint">Add your name to send.</span>}
+            </div>
+          </motion.form>
 
-              <p style={{
-                fontSize: 13,
-                color: '#0F172A',
-                opacity: 0.8,
-                fontWeight: 600
-              }}>
-                Fill out a quick form and our mentor will get in touch with you.
-              </p>
-            </TiltCard>
-          </motion.div>
+          <motion.aside className="enq-reach" {...rise(2)} aria-label="Other ways to reach us">
+            <h3 className="enq-reach-title">Or reach us directly</h3>
+            <a className="enq-row" href={`tel:${PHONE_LINK}`}>
+              <span className="enq-row-label">Call</span>
+              <span className="enq-row-value">{PHONE}</span>
+            </a>
+            <a className="enq-row" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer">
+              <span className="enq-row-label">WhatsApp</span>
+              <span className="enq-row-value">{PHONE}</span>
+            </a>
+            <a className="enq-row" href={`mailto:${EMAIL}`}>
+              <span className="enq-row-label">Email</span>
+              <span className="enq-row-value enq-break">{EMAIL}</span>
+            </a>
+            <a className="enq-row" href={MAP} target="_blank" rel="noopener noreferrer">
+              <span className="enq-row-label">Visit us</span>
+              <span className="enq-row-value">{ADDRESS.map((l) => <span key={l} style={{ display: 'block' }}>{l}</span>)}</span>
+            </a>
+            <p className="enq-company">Magizhchi Software (OPC) Pvt Ltd.</p>
+          </motion.aside>
         </div>
       </div>
-      <style>{`
-        @media (max-width: 767px) {
-          .contact-card-left {
-            align-items: center;
-            text-align: center;
-          }
-          .contact-card-left > div {
-            align-items: center;
-          }
-          .contact-card-left .contact-item {
-            flex-direction: column;
-            text-align: center;
-            gap: 12px !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }
