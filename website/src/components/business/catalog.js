@@ -3,13 +3,6 @@
 // Each entry's id is the element its details live in, so an icon can fly there.
 import pawn from '../../assets/trades/in-pawn.jpg';
 import finance from '../../assets/trades/in-finance.jpg';
-import jewellery from '../../assets/trades/in-jewellery.jpg';
-import parking from '../../assets/trades/in-parking.jpg';
-import dental from '../../assets/trades/in-dental.jpg';
-import academy from '../../assets/trades/in-academy.jpg';
-import retail from '../../assets/trades/in-retail.jpg';
-import logistics from '../../assets/trades/in-logistics.jpg';
-import restaurant from '../../assets/trades/in-restaurant.jpg';
 import logoPa from '../../assets/logo-magizhchi-pa.webp';
 import logoMeet from '../../assets/logo-magizhchi-meet.png';
 import logoCrm from '../../assets/logo-crm.png';
@@ -29,13 +22,6 @@ import logoProvider from '../../assets/suite/provider.webp';
 export const BUSINESS_APPS = [
   { id: 'app-pawn', focus: '50% 50%', name: 'Pawnbroking', photo: pawn, status: 'Live' },
   { id: 'app-finance', focus: '50% 50%', name: 'Daily Finance', photo: finance, status: 'Soon' },
-  { id: 'trade-jewellery', focus: '50% 50%', name: 'Jewellery', photo: jewellery, status: 'Coming' },
-  { id: 'trade-parking', focus: '50% 50%', name: 'Car parking', photo: parking, status: 'Coming' },
-  { id: 'trade-dental', focus: '50% 50%', name: 'Dental clinics', photo: dental, status: 'Coming' },
-  { id: 'trade-academy', focus: '50% 50%', name: 'Academies', photo: academy, status: 'Coming' },
-  { id: 'trade-retail', focus: '50% 50%', name: 'Retail billing', photo: retail, status: 'Coming' },
-  { id: 'trade-logistics', focus: '50% 50%', name: 'Logistics', photo: logistics, status: 'Coming' },
-  { id: 'trade-restaurant', focus: '50% 50%', name: 'Restaurants', photo: restaurant, status: 'Coming' },
 ];
 
 export const SUITE_TIERS = [

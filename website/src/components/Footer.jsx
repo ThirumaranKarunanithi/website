@@ -68,8 +68,8 @@ export default function Footer() {
               Products
             </h4>
             {[
-              'Tech Academy Software',
-              'Parkal (Dental)',
+              'Pawnbroking',
+              'Daily Finance',
               'Vadivangal (Forms)',
               'Virpanai (CRM)',
               'Kanakku (Books)',

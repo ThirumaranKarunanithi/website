@@ -5,14 +5,6 @@ import { motion } from 'framer-motion';
 import Stage from './Stage';
 import pawnPhoto from '../../assets/trades/in-pawn.jpg';
 import financePhoto from '../../assets/trades/in-finance.jpg';
-import jewelleryPhoto from '../../assets/trades/in-jewellery.jpg';
-import parkingPhoto from '../../assets/trades/in-parking.jpg';
-import dentalPhoto from '../../assets/trades/in-dental.jpg';
-import academyPhoto from '../../assets/trades/in-academy.jpg';
-import retailPhoto from '../../assets/trades/in-retail.jpg';
-import logisticsPhoto from '../../assets/trades/in-logistics.jpg';
-import restaurantPhoto from '../../assets/trades/in-restaurant.jpg';
-import nextPhoto from '../../assets/trades/next-lobby.webp';
 import tradeCredits from '../../assets/trades/credits.json';
 import appCredits from '../../assets/apps-photos/credits.json';
 
@@ -104,16 +96,6 @@ const LIVE = [
   },
 ];
 
-const NEXT = [
-  { slug: 'jewellery', name: 'Jewellery shops', desc: 'Sales, old gold exchange, schemes, stock by weight and purity, hallmark details.', photo: jewelleryPhoto, focus: '50% 50%', light: '#9AD8FF', room: '#0A1626', label: 'A gold necklace shown in a jewellery showroom' },
-  { slug: 'parking', name: 'Car parking rent', desc: 'Monthly passes, slots, rent due, gate entry and reminders.', photo: parkingPhoto, focus: '50% 50%', light: '#FFB27A', room: '#1C0F08', label: 'A car park with a gate and pass kiosk' },
-  { slug: 'dental', name: 'Dental clinics', desc: 'Appointments, treatment charts, bills and recall reminders.', photo: dentalPhoto, focus: '50% 50%', light: '#BFE3FF', room: '#0B1A26', label: 'A dentist with a patient in a modern clinic' },
-  { slug: 'academy', name: 'Academies, schools and colleges', desc: 'Admissions, batches, fees, attendance, exams and parents.', photo: academyPhoto, focus: '50% 50%', light: '#FFD27A', room: '#0E1324', label: 'A teacher with students at an academy' },
-  { slug: 'retail', name: 'Retail billing', desc: 'Fast counter billing, barcode, stock, GST and offers.', photo: retailPhoto, focus: '50% 50%', light: '#FFC46B', room: '#140E0A', label: 'A cashier billing a family at the counter' },
-  { slug: 'logistics', name: 'Logistics', desc: 'Bookings, trips, drivers, proof of delivery and freight bills.', photo: logisticsPhoto, focus: '50% 50%', light: '#FFB27A', room: '#140A04', label: 'Parcels scanned and loaded onto a truck' },
-  { slug: 'restaurant', name: 'Restaurants and hotels', desc: 'Tables, kitchen orders, rooms, check-in and bills.', photo: restaurantPhoto, focus: '50% 50%', light: '#FFE0A8', room: '#1A1008', label: 'A family served a South Indian meal' },
-  { slug: 'next', name: 'Your business next', desc: 'Tell us how your business works and we will build its app.', photo: nextPhoto, focus: '50% 50%', light: '#FFC46B', room: '#1E0E04', label: 'A luxury resort lobby' },
-];
 
 function LiveApp({ app, index }) {
   const [mode, setMode] = useState('online');
@@ -181,26 +163,6 @@ export default function BusinessApps() {
           {LIVE.map((app, i) => <LiveApp key={app.key} app={app} index={i} />)}
         </div>
 
-        <div className="biz-next-head">
-          <motion.h3 className="biz-h2" style={{ fontSize: 'clamp(32px, 4.4vw, 60px)' }} {...rise(0)}>
-            Every trade gets its own app
-          </motion.h3>
-          <motion.p className="biz-lead" {...rise(1)}>
-            These are on the way, built the same way: offline or online, in Tamil and English, and ready to
-            join the Suite. Tell us yours and you can be the first shop on it.
-          </motion.p>
-        </div>
-        <div className="biz-next">
-          {NEXT.map((n, i) => (
-            <motion.div id={`trade-${n.slug}`} className="biz-next-item" key={n.name} {...rise(i % 4)}>
-              <Stage photo={n.photo} focus={n.focus} light={n.light} room={n.room} label={n.label} dest />
-              <div>
-                <h4 className="biz-next-name">{n.name}</h4>
-                <p className="biz-next-desc">{n.desc}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
         <p className="biz-credits">
           Photos:{' '}
           {photoCredits.filter((p) => p.license !== 'CC0' && p.license !== 'public domain').map((p, i) => (

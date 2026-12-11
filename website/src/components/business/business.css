@@ -637,3 +637,17 @@
 .home-h1 { color: #0F2747; font-weight: 700; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -0.028em; filter: drop-shadow(0 2px 16px rgba(255, 248, 238, .9)); }
 .home-h1 span { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #E8501A; animation: none; }
 .biz-h2 { color: #0F2747; font-weight: 700; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.12; letter-spacing: -0.022em; max-width: 22ch; }
+
+/* two live business apps: stacked wide tiles that fill the panel beside the Suite */
+.cat-biz .cat-grid { grid-template-columns: 1fr; gap: 18px; }
+.cat-biz .app-ico-photo .app-ico-tile { min-height: 170px; border-radius: 22px; }
+.cat-biz .app-ico-photo .app-ico-name { font-size: 18px; color: #0F2747; }
+@media (max-width: 900px) {
+  .cat-biz .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .cat-biz .app-ico-photo .app-ico-tile { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .cat-biz .app-ico:last-child { grid-column: auto; }
+  .cat-biz .app-ico:last-child .app-ico-tile { aspect-ratio: 4 / 3; }
+  .cat-biz .app-ico-photo .app-ico-name { font-size: 15px; }
+}
