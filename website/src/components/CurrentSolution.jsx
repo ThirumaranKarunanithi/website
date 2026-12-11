@@ -76,7 +76,7 @@ export default function CurrentSolution() {
         >
           <div className="section-tag" style={{ margin: '0 auto 20px' }}>Current Solutions</div>
           <h2 className="section-title">
-            Our <span className="gradient-text">Products</span>
+            Our Products
           </h2>
           <p className="section-subtitle" style={{ margin: '0 auto', color: '#1E293B', fontWeight: 500 }}>
             Discover our suite of software solutions designed to simplify and empower your operations.
@@ -128,7 +128,7 @@ export default function CurrentSolution() {
                   <img src={crmLogo} alt="Magizhchi CRM Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
                 <div className="cs-text-container" style={{ flex: '1 1 min-content', minWidth: '200px' }}>
-                  <h3 style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
+                  <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 700, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
                     Magizhchi CRM
                   </h3>
                   <p style={{ background: 'linear-gradient(90deg, #E8B84B, #F4D27A)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontSize: 16, fontWeight: 700 }}>
@@ -469,7 +469,7 @@ export default function CurrentSolution() {
                   <img src={meetLogo} alt="Magizhchi Meet Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
                 <div className="cs-text-container" style={{ flex: '1 1 min-content', minWidth: '200px' }}>
-                  <h3 style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
+                  <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 700, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
                     Magizhchi Meet
                   </h3>
                   <p style={{ background: 'linear-gradient(90deg, #FF7A1A, #FFB26B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontSize: 16, fontWeight: 700 }}>
@@ -782,7 +782,7 @@ export default function CurrentSolution() {
                   <img src={formsLogo} alt="Magizhchi Forms Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
                 <div className="cs-text-container" style={{ flex: '1 1 min-content', minWidth: '200px' }}>
-                  <h3 style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
+                  <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 700, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
                     Magizhchi Forms
                   </h3>
                   <p style={{ color: '#F5C560', fontSize: 16, fontWeight: 700 }}>
@@ -905,7 +905,7 @@ export default function CurrentSolution() {
                   <img src={maillookLogo} alt="Magizhchi MailLook Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
                 <div className="cs-text-container" style={{ flex: '1 1 min-content', minWidth: '200px' }}>
-                  <h3 style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
+                  <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 700, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
                     Magizhchi MailLook
                   </h3>
                   <p style={{ color: '#FFB347', fontSize: 16, fontWeight: 700 }}>
@@ -1061,7 +1061,7 @@ export default function CurrentSolution() {
                 </div>
                 <div className="cs-text-container" style={{ flex: '1 1 min-content', minWidth: '200px' }}>
                   <h3 style={{
-                    fontFamily: 'Poppins, sans-serif',
+                    fontFamily: 'Plus Jakarta Sans, sans-serif',
                     fontSize: 'clamp(22px, 3vw, 30px)',
                     fontWeight: 800,
                     marginBottom: 8,
@@ -1354,7 +1354,7 @@ export default function CurrentSolution() {
                   <img src={dataLogo} alt="Magizhchi Data Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
                 <div className="cs-text-container" style={{ flex: '1 1 min-content', minWidth: '200px' }}>
-                  <h3 style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800, marginBottom: 8, color: '#000000', wordBreak: 'break-word' }}>
+                  <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 700, marginBottom: 8, color: '#000000', wordBreak: 'break-word' }}>
                     Magizhchi Data
                   </h3>
                   <p style={{ color: '#0F172A', fontSize: 16, fontWeight: 700 }}>
@@ -1471,7 +1471,7 @@ export default function CurrentSolution() {
               <img src={idLogo} alt="Magizhchi ID Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
             </div>
             <div className="cs-text-container" style={{ flex: '1 1 min-content', minWidth: '200px' }}>
-              <h3 style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
+              <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 700, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
                 Magizhchi ID
               </h3>
               <p style={{ background: 'linear-gradient(90deg, #FF7A1A, #FFB26B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', fontSize: 16, fontWeight: 700 }}>
@@ -1612,7 +1612,7 @@ export default function CurrentSolution() {
                 </motion.div>
                 <div className="cs-text-container" style={{ flex: '1 1 min-content', minWidth: '200px' }}>
                   <h3 style={{
-                    fontFamily: 'Poppins, sans-serif',
+                    fontFamily: 'Plus Jakarta Sans, sans-serif',
                     fontSize: 'clamp(22px, 3vw, 30px)',
                     fontWeight: 800,
                     marginBottom: 8,

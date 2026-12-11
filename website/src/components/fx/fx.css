@@ -57,7 +57,7 @@
   padding: 8px 16px 8px 14px; border-radius: 999px;
   background: rgba(255,255,255,.78); box-shadow: 0 10px 30px -14px rgba(var(--bd-vig), .45);
   color: #1B1410; font: 600 14px/1.2 Inter, system-ui, sans-serif; }
-.bd-chapter-time { font-family: Poppins, Inter, sans-serif; font-weight: 700; color: #C2410C; }
+.bd-chapter-time { font-family: Plus Jakarta Sans, Inter, sans-serif; font-weight: 700; color: #C2410C; }
 .bd-chapter-title { color: #3B2E25; }
 .bd-growth .bd-chapter { background: rgba(255,255,255,.9); }
 @media (max-width: 700px) {
@@ -122,7 +122,7 @@
 .dc-sun circle { fill: #F59E0B; } .dc-sun .dc-sun-glow { fill: rgba(245,158,11,.25); }
 .dc-moon circle { fill: #F4F1D0; } .dc-moon .dc-moon-cut { fill: rgba(26,30,70,1); }
 .dc-text { display: flex; flex-direction: column; gap: 2px; animation: dc-in .6s cubic-bezier(.2,.7,.2,1); }
-.dc-time { font: 700 16px/1.1 Poppins, Inter, sans-serif; color: #C2410C; }
+.dc-time { font: 700 16px/1.1 Plus Jakarta Sans, Inter, sans-serif; color: #C2410C; }
 .is-night .dc-time { color: #FCD34D; }
 .dc-title { font: 600 12px/1.3 Inter, system-ui, sans-serif; opacity: .85; }
 @keyframes dc-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

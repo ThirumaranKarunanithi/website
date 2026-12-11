@@ -56,8 +56,8 @@ export default function Navbar() {
         <a href="#hero" className="nav-brand" aria-label="Magizhchi Software, home" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', flex: 'none', opacity: scrolled ? 1 : 0, transform: scrolled ? 'none' : 'translateY(-6px) scale(.9)', pointerEvents: scrolled ? 'auto' : 'none', transition: 'opacity .35s ease, transform .35s ease' }}>
           <span className="nav-brand-badge"><img src={logoOrange} alt="" className="nav-brand-hop" style={{ height: 52, width: 52, display: 'block', borderRadius: '50%', boxShadow: '0 6px 16px -6px rgba(194,65,12,.55), 0 0 0 3px rgba(255,255,255,.9)' }} /><span className="nav-brand-floor" aria-hidden="true" /></span>
           <span className="nav-brand-name" style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
-            <span style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.02em', backgroundImage: 'linear-gradient(90deg, #F2601A, #E0401C)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>Magizhchi</span>
-            <span style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 700, fontSize: 12.5, letterSpacing: '0.16em', color: '#9A3412', textTransform: 'uppercase' }}>Software</span>
+            <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.02em', backgroundImage: 'linear-gradient(90deg, #F2601A, #E0401C)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>Magizhchi</span>
+            <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 12.5, letterSpacing: '0.16em', color: '#9A3412', textTransform: 'uppercase' }}>Software</span>
           </span>
         </a>
 

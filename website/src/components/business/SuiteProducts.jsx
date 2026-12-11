@@ -65,7 +65,7 @@ export const SUITE_PRODUCTS = {
     ],
   },
   marketing: {
-    name: 'Magizhchi Marketing', photo: photoMarketing, focus: '50% 55%', photoLabel: 'A phone on a tripod filming a reel at sunrise', logo: logoMarketing, url: 'https://marketing.magizhchi.software',
+    name: 'Magizhchi Marketing', photo: photoMarketing, focus: '55% 45%', photoLabel: 'A shop owner filming a reel of her saree shop', logo: logoMarketing, url: 'https://marketing.magizhchi.software',
     line: 'One reel to every platform, and offers on WhatsApp to the people who said yes.',
     bg: '#FFEFE6', bg2: '#FFDCC9', accent: '#C2410C', room: '#2A0F04', light: '#FF8A3D',
     lead: 'Post one reel or poster to Instagram, Facebook, YouTube and more in one click, see how it did by area and audience, and run ads from one form.',
@@ -146,10 +146,10 @@ function ProductCard({ id, p }) {
             <div data-fly-dest style={{ background: '#fff', borderRadius: 22, boxShadow: '0 14px 24px -12px rgba(40,20,10,.5)', width: 96, height: 96, flexShrink: 0, overflow: 'hidden', display: 'grid', placeItems: 'center' }}>
               {p.logo
                 ? <img src={p.logo} alt={`${p.name} logo`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                : <span style={{ fontFamily: 'Poppins, sans-serif', fontWeight: 800, fontSize: 28, color: '#fff', background: '#E11D48', width: '100%', height: '100%', display: 'grid', placeItems: 'center' }}>{p.mono}</span>}
+                : <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 28, color: '#fff', background: '#E11D48', width: '100%', height: '100%', display: 'grid', placeItems: 'center' }}>{p.mono}</span>}
             </div>
             <div style={{ flex: '1 1 min-content', minWidth: 200 }}>
-              <h3 style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800, margin: '0 0 8px', color: '#1B1410' }}>{p.name}</h3>
+              <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 700, margin: '0 0 8px', color: '#0F2747' }}>{p.name}</h3>
               <p style={{ color: p.accent, fontSize: 16, fontWeight: 700, margin: 0 }}>{p.line}</p>
             </div>
             <a

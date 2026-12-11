@@ -168,7 +168,7 @@ export default function SuiteConnect() {
                   onMouseEnter={() => setSel(a.id)}
                   onFocus={() => setSel(a.id)}
                 >
-                  {a.logo ? <img src={a.logo} alt="" loading="lazy" /> : <span className="suite-mono" style={{ background: '#FF6A1A' }}>{a.mono}</span>}
+                  {a.logo ? <img src={a.logo} alt="" /> : <span className="suite-mono" style={{ background: '#FF6A1A' }}>{a.mono}</span>}
                 </button>
               );
             })}

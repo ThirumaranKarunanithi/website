@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { useNear } from '../../hooks/useNear';
 import './fx.css';
 
 // The page is one entrepreneur's working day, dawn to night. Each section is a chapter: a real photograph of that
@@ -105,16 +106,9 @@ export default function Backdrop({ mood = 'dawn', scene, focus = '50% 50%', chap
   const m = MOODS[mood] || MOODS.dawn;
   const root = useRef(null);
   const canvas = useRef(null);
-  const [near, setNear] = useState(false);
+  const [nearRef, near] = useNear(900);
   useDust(canvas, mood);
 
-  useEffect(() => { // fetch the photograph only when its chapter comes near
-    const el = root.current;
-    if (!el || !scene) return undefined;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '900px 0px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [scene]);
 
   useEffect(() => { // tell the day clock which chapter this section is
     const sec = root.current?.parentElement;
@@ -129,7 +123,7 @@ export default function Backdrop({ mood = 'dawn', scene, focus = '50% 50%', chap
     '--bd-show': strength,
   };
   return (
-    <div ref={root} className={`bd bd-${mood}`} style={vars} aria-hidden="true">
+    <div ref={(el) => { root.current = el; nearRef.current = el; }} className={`bd bd-${mood}`} style={vars} aria-hidden="true">
       {scene && (
         <div className="bd-scene">
           {near && <img className="bd-scene-img" src={scene} alt="" style={{ objectPosition: focus }} decoding="async" />}

@@ -39,7 +39,7 @@ export default function Vision() {
             <div className="section-tag">Our Vision</div>
             <h2 className="section-title">
               Empowering Businesses with{' '}
-              <span className="gradient-text">Smart Digital Tools</span>
+              Smart Digital Tools
             </h2>
             <p style={{ fontSize: 17, color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: 32 }}>
               To empower businesses of all sizes with easy-to-use, powerful digital tools

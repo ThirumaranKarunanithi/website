@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNear } from '../../hooks/useNear';
 
 // A real photograph (or, without one, a small lit room for one object): a warm key light from above, slow light rays, dust drifting up, the object
 // floating and tipping towards the pointer, its reflection on a polished floor, a teal-and-orange grade, a
@@ -18,6 +19,7 @@ export default function Stage({ children, photo, focus = '50% 50%', light = '#FF
   const ref = useRef(null);
   const [rot, setRot] = useState({ rx: 0, ry: 0 });
   const [live, setLive] = useState(false);
+  const [nearRef, near] = useNear(900);
 
   useEffect(() => {
     const el = ref.current;
@@ -53,8 +55,8 @@ export default function Stage({ children, photo, focus = '50% 50%', light = '#FF
     >
       {photo ? (
         <>
-          <div className="stage-photo" style={{ transform: `translate3d(${rot.ry * 0.9}px, ${-rot.rx * 0.9}px, 0) scale(1.1)` }}>
-            <img className="stage-kb" src={photo} alt="" loading="lazy" decoding="async" style={{ objectPosition: focus }} />
+          <div ref={nearRef} className="stage-photo" style={{ transform: `translate3d(${rot.ry * 0.9}px, ${-rot.rx * 0.9}px, 0) scale(1.1)` }}>
+            {near && <img className="stage-kb" src={photo} alt="" decoding="async" style={{ objectPosition: focus }} />}
           </div>
           <div className="stage-leak" />
           <div className="stage-sweep" />

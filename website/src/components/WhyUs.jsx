@@ -88,9 +88,9 @@ export default function WhyUs() {
           style={{ textAlign: 'center', marginBottom: 64 }}
         >
           <div className="section-tag" style={{ margin: '0 auto 20px', color: '#EA580C', background: '#FFFFFF', border: '1px solid #FFFFFF', boxShadow: '0 4px 10px rgba(234, 88, 12, 0.1)' }}>Why Magizhchi</div>
-          <h2 className="section-title" style={{ color: '#000000' }}>
+          <h2 className="section-title">
             Built for{' '}
-            <span style={{ color: '#FFFFFF', textShadow: '0 2px 10px rgba(234, 88, 12, 0.2)' }}>Real Business Needs</span>
+            Real Business Needs
           </h2>
           <p className="section-subtitle" style={{ margin: '0 auto', color: '#0F172A', fontWeight: 600 }}>
             Every feature we build solves a real problem. Here's what sets us apart.
@@ -206,7 +206,7 @@ export default function WhyUs() {
             }}>🤝</div>
 
             <h2 style={{
-              fontFamily: 'Poppins, sans-serif',
+              fontFamily: 'Plus Jakarta Sans, sans-serif',
               fontSize: 'clamp(24px, 3.5vw, 42px)',
               fontWeight: 800,
               marginBottom: 20,
@@ -230,7 +230,7 @@ export default function WhyUs() {
 
             <div style={{
               fontSize: 'clamp(18px, 2.5vw, 26px)',
-              fontFamily: 'Poppins, sans-serif',
+              fontFamily: 'Plus Jakarta Sans, sans-serif',
               fontWeight: 800,
               color: '#000000',
               lineHeight: 1.3

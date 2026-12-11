@@ -62,7 +62,7 @@ export default function PaProduct() {
               <img src={paLogo} alt="Magizhchi PA logo: a golden lamp with a smiling genie" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             </div>
             <div className="cs-text-container" style={{ flex: '1 1 min-content', minWidth: '200px' }}>
-              <h3 style={{ fontFamily: 'Poppins, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 800, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
+              <h3 style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: 700, marginBottom: 8, color: '#FFFFFF', wordBreak: 'break-word' }}>
                 Magizhchi PA
               </h3>
               <p

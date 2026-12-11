@@ -164,7 +164,7 @@ function ProductCard({ product, index, inView }) {
       {/* Title */}
       <div style={{ marginBottom: 8 }}>
         <h3 style={{
-          fontFamily: 'Poppins, sans-serif',
+          fontFamily: 'Plus Jakarta Sans, sans-serif',
           fontSize: 20,
           fontWeight: 700,
           color: '#000000',
@@ -270,7 +270,7 @@ export default function UpcomingProducts() {
           style={{ textAlign: 'center', marginBottom: 64 }}
         >
           <div className="section-tag" style={{ margin: '0 auto 20px', color: '#EA580C', background: '#FFEDD5', border: '1px solid #FDBA74' }}>Upcoming Products</div>
-          <h2 className="section-title" style={{ color: '#000000' }}>
+          <h2 className="section-title">
             The Complete{' '}
             <span style={{ 
               background: 'linear-gradient(90deg, #F97316, #EA580C)',

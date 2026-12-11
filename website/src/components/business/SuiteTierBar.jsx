@@ -8,7 +8,7 @@ function Pill({ app }) {
   return (
     <button type="button" className="tier-pill" onClick={() => flyTo(app.id, ico.current)}>
       <span ref={ico} className="tier-pill-ico">
-        {app.logo ? <img src={app.logo} alt="" loading="lazy" /> : <span className="app-ico-mono" style={{ '--s': '28px' }}>{app.mono}</span>}
+        {app.logo ? <img src={app.logo} alt="" /> : <span className="app-ico-mono" style={{ '--s': '28px' }}>{app.mono}</span>}
       </span>
       {app.id === 'product-pa' || app.id === 'product-id' || app.id === 'product-db' ? app.name : `Magizhchi ${app.name}`}
       <small>{app.tag}</small>

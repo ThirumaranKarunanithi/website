@@ -13,7 +13,7 @@ export default function AppIcon({ app, size = 'md', showTag = false }) {
     >
       <span ref={tile} className="app-ico-tile">
         {app.photo || app.logo
-          ? <img src={app.photo || app.logo} alt="" loading="lazy" decoding="async" style={app.focus ? { objectPosition: app.focus } : undefined} />
+          ? <img src={app.photo || app.logo} alt="" decoding="async" style={app.focus ? { objectPosition: app.focus } : undefined} />
           : <span className="app-ico-mono">{app.mono}</span>}
       </span>
       <span className="app-ico-name">{app.name}</span>

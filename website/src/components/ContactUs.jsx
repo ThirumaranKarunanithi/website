@@ -54,7 +54,7 @@ export default function ContactUs() {
               className="contact-card-left"
             >
               <h2 style={{
-                fontFamily: 'Poppins, sans-serif',
+                fontFamily: 'Plus Jakarta Sans, sans-serif',
                 fontSize: 'clamp(32px, 4vw, 48px)',
                 fontWeight: 800,
                 lineHeight: 1.1,
@@ -161,7 +161,7 @@ export default function ContactUs() {
               }}
             >
               <h2 style={{
-                fontFamily: 'Poppins, sans-serif',
+                fontFamily: 'Plus Jakarta Sans, sans-serif',
                 fontSize: 'clamp(28px, 3.5vw, 40px)',
                 fontWeight: 800,
                 color: '#000000',
