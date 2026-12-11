@@ -196,8 +196,10 @@
 }
 .biz-tab[aria-selected="true"] { background: var(--ink); color: var(--ground); }
 .biz-tab:hover:not([aria-selected="true"]) { color: var(--ink); }
-.biz-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.biz-plan { background: rgba(255,255,255,.05); border-radius: 16px; padding: 18px 18px 16px; }
+.biz-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.biz-plan { background: rgba(255,255,255,.05); border-radius: 16px; padding: 16px 14px 14px; }
+.biz-plans .biz-plan-price { font-size: 24px; }
+.biz-plans .biz-plan-per { display: block; margin: 2px 0 0; }
 .biz-plan-name { font-weight: 700; font-size: 16px; margin: 0 0 6px; color: var(--ink); }
 .biz-plan-price { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em; color: var(--gold); line-height: 1.1; }
 .biz-plan-per { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--ink-soft); margin-left: 6px; }

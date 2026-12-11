@@ -28,31 +28,32 @@ const LIVE = [
     light: '#FFC46B',
     room: '#2A0A10',
     label: 'Gold being weighed at a gold loan counter',
+    prices: '/prices/?app=pawn',
     modes: {
       offline: {
         tab: 'Offline',
         plans: [
-          { name: 'Pawn Lite', price: '₹50,000', note: 'With Accounts ₹75,000' },
-          { name: 'Pawn Main', price: '₹75,000', note: 'With Accounts ₹1,00,000' },
+          { name: 'Gamma', price: '₹24,999 once', note: 'One counter, one computer. Care ₹4,999 a year from year two' },
+          { name: 'Beta', price: '₹49,999 once', note: 'A busy shop with staff, up to 3 computers. Care ₹7,499 a year' },
+          { name: 'Alpha', price: '₹99,999 once', note: 'Branches, accounts and the owner\'s phone. Care ₹9,999 a year' },
         ],
         points: [
-          'Runs on your shop computer, with no internet needed',
-          'Your first year of support is free',
-          'Care plan from year two: ₹9,999 (Main) or ₹7,499 (Lite) a year, with updates and a cloud backup',
-          'Move online later and pay only half the online setup',
+          'Runs on your shop computer, with no internet needed for bills',
+          'Your first year of support is free; Care from year two keeps you on the newest version',
+          'Move online later, with all your data',
         ],
       },
       online: {
         tab: 'Online',
         plans: [
-          { name: 'Pay setup once', price: '₹2,999 a month', note: 'After a one-time ₹50,000 setup, per branch' },
-          { name: 'No setup fee', price: '₹4,999 a month', note: '₹0 to start. Stay at least 12 months' },
+          { name: 'Gamma', price: '₹6,999 a year', note: 'Start ₹24,999, first year included' },
+          { name: 'Beta', price: '₹19,999 a year', note: 'Setup ₹29,999 once' },
+          { name: 'Alpha', price: '₹29,999 a year', note: 'Per branch. Setup ₹49,999 once' },
         ],
         points: [
-          'Every branch on one cloud, with the owner\'s phone app',
-          'WhatsApp receipts and interest reminders to your customers',
-          'An evening report from Magizhchi PA on your phone',
-          'Small shop? Pawn Online Lite: ₹25,000 setup and ₹1,999 a month',
+          'Your records safe in the cloud, and your shop on the owner\'s phone',
+          'Beta and Alpha keep your bill photos in the cloud too, and send an evening report from Magizhchi PA',
+          'Or pay monthly: ₹699, ₹1,999 or ₹2,999 a month',
         ],
       },
     },
@@ -61,35 +62,39 @@ const LIVE = [
     key: 'finance',
     card: '#E3F6EF', tint: '#0F766E',
     name: 'Daily Finance',
-    line: 'Daily, weekly and monthly collection loans: collection lines, the collector\'s round, missed payments and the day close.',
+    line: 'Daily collection loans, with weekly and monthly coming soon: collection lines, the collector\'s round, missed payments and the day close.',
     photo: financePhoto, focus: '50% 50%',
     light: '#7CE7D6',
     room: '#08211E',
     label: 'A daily collection paid in cash at a finance office',
-    soon: 'Launching soon: book now at the founding price',
+    site: 'https://dailyfinance.magizhchi.software/signup.html',
+    prices: 'https://dailyfinance.magizhchi.software/pricing.html',
     modes: {
       offline: {
         tab: 'Offline',
+        soon: 'The offline app is coming soon. Book now at this price.',
         plans: [
-          { name: 'Daily Finance', price: '₹50,000', note: 'One-time licence' },
-          { name: 'Care plan', price: '₹7,499 a year', note: 'From year two, with updates' },
+          { name: 'Gamma', price: '₹24,999 once', note: 'One desk, one computer. Care ₹4,999 a year from year two' },
+          { name: 'Beta', price: '₹49,999 once', note: 'A busy office with staff, up to 3 computers. Care ₹7,499 a year' },
+          { name: 'Alpha', price: '₹99,999 once', note: 'Branches, accounts and the owner\'s phone. Care ₹9,999 a year' },
         ],
         points: [
-          'Runs on your office computer',
-          'Collection lines, receipts and the day close in Tamil and English',
-          'Your first year of support is free',
+          'Runs on your office computer: collections, receipts, ledger and due list',
+          'Your first year of support is free; Care from year two keeps you on the newest version',
+          'Move online later, with all your data',
         ],
       },
       online: {
         tab: 'Online',
         plans: [
-          { name: 'Pay setup once', price: '₹1,999 a month', note: 'After a one-time ₹25,000 setup, per branch' },
-          { name: 'No setup fee', price: '₹2,999 a month', note: '₹0 to start. Stay at least 12 months' },
+          { name: 'Gamma', price: '₹6,999 a year', note: 'Start ₹24,999, first year included' },
+          { name: 'Beta', price: '₹19,999 a year', note: 'Setup ₹29,999 once' },
+          { name: 'Alpha', price: '₹29,999 a year', note: 'Per branch. Setup ₹49,999 once' },
         ],
         points: [
-          'A phone app for each collector, with today\'s round',
-          '3 collector phones included; each extra phone is ₹199 a month',
-          'WhatsApp receipts, and a note to the customer when a payment is missed',
+          'A phone app for each collector: 2 in Gamma, 3 in Beta, 10 per branch in Alpha',
+          'Collections, dues and reports on the owner\'s phone, records safe in the cloud',
+          'Or pay monthly: ₹699, ₹1,999 or ₹2,999 a month',
         ],
       },
     },
@@ -125,6 +130,7 @@ function LiveApp({ app, index }) {
             </button>
           ))}
         </div>
+        {m.soon && <p className="biz-soon" style={{ margin: 0 }}>{m.soon}</p>}
         <div className="biz-plans">
           {m.plans.map((p) => (
             <div className="biz-plan" key={p.name}>
@@ -134,12 +140,14 @@ function LiveApp({ app, index }) {
             </div>
           ))}
         </div>
+        <p className="biz-plan-note" style={{ margin: '-4px 0 0' }}>Every price is before GST; GST at 18% is added.</p>
         <ul className="biz-points">
           {m.points.map((pt) => <li key={pt}>{pt}</li>)}
         </ul>
         <div className="biz-actions">
-          <a className="biz-btn" href="#contact">Book a demo</a>
-          <a className="biz-btn biz-btn-ghost" href="#pricing">All prices</a>
+          {app.site && <a className="biz-btn" href={app.site}>Start online</a>}
+          <a className={`biz-btn${app.site ? ' biz-btn-ghost' : ''}`} href="#contact">Book a demo</a>
+          <a className="biz-btn biz-btn-ghost" href={app.prices}>All plans</a>
         </div>
       </div>
     </motion.article>

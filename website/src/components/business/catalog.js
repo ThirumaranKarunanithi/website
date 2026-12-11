@@ -21,7 +21,7 @@ import logoProvider from '../../assets/suite/provider.webp';
 
 export const BUSINESS_APPS = [
   { id: 'app-pawn', focus: '50% 50%', name: 'Pawnbroking', photo: pawn, status: 'Live' },
-  { id: 'app-finance', focus: '50% 50%', name: 'Daily Finance', photo: finance, status: 'Soon' },
+  { id: 'app-finance', focus: '50% 50%', name: 'Daily Finance', photo: finance, status: 'Live' },
 ];
 
 export const SUITE_TIERS = [

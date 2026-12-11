@@ -51,14 +51,8 @@ const SINGLE = [
 ];
 
 const APPS_TABLE = [
-  ['Pawnbroking Lite (offline)', '₹50,000 once', 'With Accounts ₹75,000. Care plan ₹7,499 a year from year two.'],
-  ['Pawnbroking Main (offline)', '₹75,000 once', 'With Accounts ₹1,00,000. Care plan ₹9,999 a year from year two.'],
-  ['Pawnbroking Online', '₹50,000 setup + ₹2,999 a month', 'Per branch. Or no setup fee: ₹4,999 a month, at least 12 months.'],
-  ['Pawn Online Lite', '₹25,000 setup + ₹1,999 a month', 'For a single small shop.'],
-  ['Extra branch (online)', '₹15,000 setup + ₹1,999 a month', '3 staff logins each; extra login ₹199 a month.'],
-  ['Daily Finance (offline)', '₹50,000 once', 'Care plan ₹7,499 a year from year two.'],
-  ['Daily Finance Online', '₹25,000 setup + ₹1,999 a month', 'Per branch, 3 collector phones. Or no setup fee: ₹2,999 a month, at least 12 months.'],
-  ['Extra collector phone', '₹199 a month', ''],
+  ['Pawnbroking or Daily Finance, offline', 'Gamma ₹24,999 · Beta ₹49,999 · Alpha ₹99,999, once', 'Care from year two: ₹4,999, ₹7,499 or ₹9,999 a year. The Daily Finance offline app is coming soon.'],
+  ['Pawnbroking or Daily Finance, online', 'Gamma ₹6,999 · Beta ₹19,999 · Alpha ₹29,999 a year', 'Setup once: Gamma ₹24,999 with the first year included, Beta ₹29,999, Alpha ₹49,999 per branch. Or monthly: ₹699, ₹1,999 or ₹2,999.'],
 ];
 
 export default function Pricing() {
@@ -176,7 +170,7 @@ export default function Pricing() {
               <thead><tr><th scope="col">App</th><th scope="col">Price</th><th scope="col">What's included</th></tr></thead>
               <tbody>{APPS_TABLE.map(([a, p, n]) => <tr key={a}><td style={{ fontWeight: 700 }}>{a}</td><td className="num">{p}</td><td>{n}</td></tr>)}</tbody>
             </table>
-            <p className="price-gst">Messages to your customers (WhatsApp and SMS) are paid from your own wallet at Meta's price plus 15%.</p>
+            <p className="price-gst">Gamma, Beta and Alpha: <a href="/prices/" style={{ color: 'inherit', fontWeight: 700, textDecoration: 'underline' }}>see every feature in each plan</a>. Messages to your customers (WhatsApp and SMS) are paid from your own wallet at Meta's price plus 15%.</p>
           </motion.div>
         )}
 
