@@ -20,7 +20,7 @@ window.FEATURES = {
       ['Accounts: ledger, bank, profit and loss', false, false, true],
       ['Several branches in one view', false, false, 'Coming soon'],
       ["Owner's phone app", false, false, 'Included (needs internet)'],
-      ['Daily report from PA on WhatsApp', false, false, 'Included (needs internet)'],
+      ['Daily report from PA on WhatsApp', false, 'Included (needs internet)', 'Included (needs internet)'],
       ['Backup', 'At day close, to a folder or pen drive', 'At day close, to a folder or pen drive', 'At day close + cloud copy (needs internet)'],
       ['Setup and help', 'Remote install, WhatsApp, Tamil videos', 'Remote install, WhatsApp and phone', 'Data moved from old software, priority phone, a visit a year'],
     ],
