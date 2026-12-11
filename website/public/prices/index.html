@@ -63,6 +63,8 @@
   .yes{color:var(--ink)} .no{color:#A9B4C2}
   .dash{width:14px;height:2px;background:#C9D2DD;border-radius:2px;display:inline-block}
   .na{color:#8A97A8}
+  .soon{display:inline-block;white-space:nowrap;font-size:12px;font-weight:700;color:#B4410F;background:#FDEDE5;border-radius:999px;padding:2px 8px;margin-right:4px}
+  .net{display:inline-block;white-space:nowrap;font-size:12px;color:#3D5170;background:#EEF2F7;border-radius:999px;padding:2px 8px}
   .note{font-size:13px;color:var(--muted);margin:12px 2px 0;line-height:1.5}
 
   /* bottom */
@@ -139,7 +141,7 @@
   <p class="foot" id="foot"></p>
 </div>
 
-<script src="features.js?v=20261211"></script>
+<script src="features.js?v=20261211b"></script>
 <script>
 const APPS = [
   {id:'pawn', name:'Pawnbroking', band:1, work:'Loans, interest, receipts, redemption, day book', limit:'1,000 open loans', photos:'ornament and customer photos'},
@@ -158,7 +160,8 @@ const inr = n => '₹' + n.toLocaleString('en-IN');
 const perDay = n => '₹' + Math.round(n/365) + ' a day';
 const YES = '<svg class="tick" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E7F4EE"/><path d="M6 10.5l2.6 2.6L14 7.5" fill="none" stroke="#17825A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const NO = '<span class="na">Not available</span>';
-const v = x => x === true ? YES : x === false ? NO : x;
+const soon = x => typeof x === 'string' ? x.replace(/^Coming soon:? ?/, '<span class="soon">Coming soon</span> ').replace(/\(needs internet\)/, '<span class="net">needs internet</span>') : x;
+const v = x => x === true ? YES : x === false ? NO : soon(x);
 
 function head(k, who, priceHtml){
   return `<div class="cell hd ${k==='b'?'col-beta':''}">
