@@ -133,7 +133,8 @@ export default function Footer() {
           gap: 12,
         }}>
           <p style={{ fontSize: 13, fontWeight: 600, color: '#475569' }}>
-            © {new Date().getFullYear()} Magizhchi Software. All rights reserved.
+            © {new Date().getFullYear()} Magizhchi Software. All rights reserved. ·{' '}
+            <a href="/privacy/" style={{ color: '#475569' }}>Privacy policy</a>
           </p>
           <p style={{ fontSize: 13, fontWeight: 600, color: '#64748B' }}>
             Built with passion for better business
