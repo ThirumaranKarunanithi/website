@@ -775,3 +775,9 @@
 @media (max-width: 520px) {
   .why-section { padding: 96px 0 80px; }
 }
+
+/* an app's own logo, on its photo card and beside its name */
+.app-ico-tile img.app-ico-badge { position: absolute; right: 10px; bottom: 10px; width: 46px; height: 46px; z-index: 2; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(40,20,10,.35)); }
+.biz-app-title { display: flex; align-items: center; gap: 14px; }
+.biz-app-logo { width: 56px; height: 56px; flex: none; filter: drop-shadow(0 6px 10px rgba(40,20,10,.25)); }
+@media (max-width: 640px) { .biz-app-logo { width: 44px; height: 44px; } .app-ico-tile img.app-ico-badge { width: 38px; height: 38px; } }

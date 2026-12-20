@@ -43,7 +43,7 @@ const PRODUCTS = [
     lead: 'Tell Magizhchi PA what you want, by voice or text, and it gets done across all your Magizhchi apps. The owner opens one app and sees the whole company.',
     url: 'https://pa.magizhchi.software', logo: paLogo, photo: paHero, focus: '50% 50%', contain: true, dark: true,
     label: 'The Magizhchi PA genie lamp',
-    features: ['Voice, camera or text, in Tamil or English', 'Plans your day, tasks and reminders', 'Sees every action in CRM, Meet, Box and Forms', 'Approve requests right there', 'Rain warnings and gold rates for your city', 'Morning and evening summaries'],
+    features: ['Voice, camera or text, in Tamil or English', 'Waits while you think, asks only for what is missing', 'Your own Home: hide or show any card with one sentence', 'Knows every business, branch and building you run', 'Approve requests right there', 'Morning and evening summaries'],
     second: { label: 'Get the apps', url: 'https://pa.magizhchi.software/download' },
   },
   fromSuite('marketing'),
@@ -60,7 +60,7 @@ const PRODUCTS = [
     key: 'meet', name: 'Magizhchi Meet', line: 'Video rooms that run your classes and your team.', accent: '#0E7490', tint: '#E2F5F8',
     lead: 'Classrooms with homework, grades and attendance, team rooms with standups, and calls that ring like a phone. AI watches exams, and the desktop app blocks screen recording.',
     url: 'https://meet.magizhchi.software', logo: meetLogo, photo: meetImage, focus: '50% 40%', label: 'A mentor teaching an online class',
-    features: ['Secure rooms for every team', 'AI exam proctoring', 'Classroom hub and whiteboard', 'Calls that ring like a phone', 'Attendance with camera and GPS', 'Web, Windows and Android'],
+    features: ['Secure rooms for every team', 'AI exam proctoring', 'Classroom hub and whiteboard', 'Calls that ring like a phone', 'Owners run every room in their buildings', 'Web, Windows and Android'],
   },
   {
     key: 'forms', name: 'Magizhchi Forms', line: 'Forms that run your process, up to the last approval.', accent: '#C2410C', tint: '#FFF0E6',

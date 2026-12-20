@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Stage from './Stage';
 import pawnPhoto from '../../assets/trades/in-pawn.webp';
 import financePhoto from '../../assets/trades/in-finance.webp';
+import financeLogo from '../../assets/logo-daily-finance.webp';
 import tradeCredits from '../../assets/trades/credits.json';
 import appCredits from '../../assets/apps-photos/credits.json';
 
@@ -54,6 +55,8 @@ const LIVE = [
         points: [
           'Your records safe in the cloud, and your shop on the owner\'s phone',
           'Beta and Alpha keep your bill photos in the cloud too, and send an evening report from Magizhchi PA',
+          'WhatsApp to customers for interest due, receipts, closed loans and auction notices',
+          'New bills and rebills shown apart in every day and month report',
           'Or pay monthly: ₹699, ₹1,999 or ₹2,999 a month',
         ],
       },
@@ -64,7 +67,7 @@ const LIVE = [
     card: '#E3F6EF', tint: '#0F766E',
     name: 'Daily Finance',
     line: 'Daily collection loans, with weekly and monthly coming soon: collection lines, the collector\'s round, missed payments and the day close.',
-    photo: financePhoto, focus: '50% 50%',
+    photo: financePhoto, focus: '50% 50%', logo: financeLogo,
     light: '#7CE7D6',
     room: '#08211E',
     label: 'A daily collection paid in cash at a finance office',
@@ -95,6 +98,8 @@ const LIVE = [
         points: [
           'A phone app for each collector: 2 in Gamma, 3 in Beta, 10 per branch in Alpha',
           'Collections, dues and reports on the owner\'s phone, records safe in the cloud',
+          'Ask Magizhchi PA about any branch: collections, missed dues, each collector\'s round and the day close',
+          'Each customer\'s home on the collector\'s phone: directions in Google Maps and the nearest customers first',
           'Or pay monthly: ₹699, ₹1,999 or ₹2,999 a month',
         ],
       },
@@ -113,7 +118,10 @@ function LiveApp({ app, index }) {
       </div>
       <div className="biz-app-body">
         <div>
-          <h3 className="biz-app-name" id={`biz-${app.key}`}>{app.name}</h3>
+          <div className="biz-app-title">
+            {app.logo && <img className="biz-app-logo" src={app.logo} alt={`${app.name} logo`} width="56" height="56" />}
+            <h3 className="biz-app-name" id={`biz-${app.key}`}>{app.name}</h3>
+          </div>
           {app.soon && <p className="biz-soon" style={{ margin: '10px 0 0' }}>{app.soon}</p>}
         </div>
         <p className="biz-text">{app.line}</p>

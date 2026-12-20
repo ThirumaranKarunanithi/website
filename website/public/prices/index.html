@@ -141,10 +141,10 @@
   <p class="foot" id="foot"></p>
 </div>
 
-<script src="features.js?v=20261211e"></script>
+<script src="features.js?v=20261221c"></script>
 <script>
 const APPS = [
-  {id:'pawn', name:'Pawnbroking', band:1, work:'Loans, interest, receipts, redemption, day book', limit:'1,000 open loans', photos:'ornament and customer photos'},
+  {id:'pawn', name:'Pawnbroking', band:1, work:'Loans, interest, receipts, redemption, day book', who:'One counter, starting out', photos:'ornament and customer photos'},
   {id:'finance', name:'Daily Finance', band:1, work:'Daily collections, ledger, due list, collection sheet', limit:'300 active accounts', photos:'customer photos and documents'},
 ];
 // Customer prices only (MRP). Every amount is before GST; GST 18% is added on the bill.
@@ -187,7 +187,7 @@ function renderOffline(){
     <span class="day">Care is ${perDay(p[k][1])}</span>`;
   document.getElementById('offGrid').innerHTML =
     '<div class="cell hd blank"><span class="tag">Offline plans</span></div>' +
-    head('g', WHO.g, price('g')) + head('b', WHO.b, price('b')) + head('a', WHO.a, price('a')) +
+    head('g', app.who || WHO.g, price('g')) + head('b', WHO.b, price('b')) + head('a', WHO.a, price('a')) +
     rows(window.FEATURES[app.id].off);
 }
 
@@ -207,7 +207,7 @@ function renderOnline(){
   };
   document.getElementById('onGrid').innerHTML =
     '<div class="cell hd blank"><span class="tag">Online plans</span></div>' +
-    head('g', WHO.g, price('g')) + head('b', WHO.b, price('b')) + head('a', WHO.a, price('a')) +
+    head('g', app.who || WHO.g, price('g')) + head('b', WHO.b, price('b')) + head('a', WHO.a, price('a')) +
     rows(window.FEATURES[app.id].on);
   document.getElementById('onNote').innerHTML =
     `In Gamma, the ${app.photos} stay on your computer, not in the cloud. Add <b>Photo Safe</b> for ₹999 a year, or choose Beta, to keep them safe and see them on your phone. ` +

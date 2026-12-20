@@ -28,7 +28,7 @@ export const SUITE_PRODUCTS = {
     features: [
       ['All the books', ['Day book, cash and bank books', 'Purchase, sales and returns books', 'Bills receivable and payable']],
       ['Statements', ['Trial balance and trading account', 'Profit and loss, balance sheet', 'Print or Excel, in Tamil or English']],
-      ['Collections', ['Pending amount per customer', 'Promises to pay, broken ones in red', 'A round sheet for the collector']],
+      ['Collections and money due', ['Pending amount per customer', 'Ask PA what is due this week', 'A round sheet for the collector']],
       ['GST and invoices', ['GST invoices and returns data', 'Payments matched to invoices', 'UPI QR on the invoice']],
       ['Approvals', ['Vouchers go for approval first', 'Senior staff and owner levels', 'Day close locks the day']],
       ['Works with the suite', ['Pawn and finance entries arrive by themselves', 'Follow-ups for dues in CRM', 'Numbers in Manager and PA']],
@@ -75,7 +75,7 @@ export const SUITE_PRODUCTS = {
       ['Posters and festivals', ['Posters, carousels and stories', 'Festival drafts ready in advance', 'Your brand colours']],
       ['WhatsApp offers', ['Lists with each person\'s yes', 'Sign-up page and QR code', 'STOP works across the business']],
       ['Ads', ['Meta and Google ads from one form', 'The owner approves every spend', 'Leads go straight to CRM']],
-      ['Insights', ['Reach by area and audience', 'Best reel of the week', 'Results per broadcast']],
+      ['Video Studio with AI voice and music', ['Play all scenes before you post', 'Tamil and English words in one caption', 'Rebuild a reel and the post takes it']],
       ['Works with the suite', ['Audiences from CRM', 'Media kept in Box', 'Ad spend booked in Books']],
     ],
   },

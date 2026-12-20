@@ -15,6 +15,7 @@ export default function AppIcon({ app, size = 'md', showTag = false }) {
         {app.photo || app.logo
           ? <img src={app.photo || app.logo} alt="" decoding="async" style={app.focus ? { objectPosition: app.focus } : undefined} />
           : <span className="app-ico-mono">{app.mono}</span>}
+        {app.badge && <img className="app-ico-badge" src={app.badge} alt="" decoding="async" />}
       </span>
       <span className="app-ico-name">{app.name}</span>
       {showTag && app.tag && <span className="app-ico-tag">{app.tag}</span>}
