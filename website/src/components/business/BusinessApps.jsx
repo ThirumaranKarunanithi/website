@@ -98,7 +98,7 @@ const LIVE = [
         points: [
           'A phone app for each collector: 2 in Gamma, 3 in Beta, 10 per branch in Alpha',
           'Collections, dues and reports on the owner\'s phone, records safe in the cloud',
-          'Ask Magizhchi PA about any branch: collections, missed dues, each collector\'s round and the day close',
+          'Beta and Alpha: ask Magizhchi PA about your branches\' collections, dues and day close',
           'Each customer\'s home on the collector\'s phone: directions in Google Maps and the nearest customers first',
           'Or pay monthly: ₹699, ₹1,999 or ₹2,999 a month',
         ],
