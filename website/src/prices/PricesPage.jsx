@@ -191,7 +191,7 @@ export default function PricesPage() {
     <div className="pr">
       <header className="pr-top">
         <a href="/" className="jr-brand"><img src={logo} alt="" width="46" height="46" />Magizhchi Software</a>
-        <a href="/" className="pr-home">Full website</a>
+        <a href="/website/" className="pr-home">Full website</a>
       </header>
       <main>
         <h1>Prices for every app</h1>

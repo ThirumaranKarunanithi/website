@@ -1,7 +1,8 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { startStory } from './engine';
+import { CHAPTERS, startStory } from './engine';
 import { TRADES, FRONTS, TOOLS, BILLS, WISHES, CLOCK } from './data';
 import TradeForm from './TradeForm';
+import { PriceDoors, Reach } from './HomeEnd';
 import street from '../assets/story/open-street.webp';
 import shop from '../assets/story/open-shop.webp';
 import man from '../assets/story/open-man.webp';
@@ -15,10 +16,12 @@ import './journey.css';
 // The home page as one working day: the shutter goes up, any trade can stand at the counter, its paper travels to the
 // customer and into the Business Suite, and Magizhchi PA, the lamp, looks after it all.
 
-const LINKS = { Pawnbroking: '/#app-pawn', 'Daily Finance': '/#app-finance', 'Car Parking': '/#app-parking' };
+const LINKS = { Pawnbroking: '/website/#app-pawn', 'Daily Finance': '/website/#app-finance', 'Car Parking': '/website/#app-parking' };
 
-// No shutter for people who switch animations off, or when the page is reopened lower down.
-const skipShutter = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.scrollY > 80;
+// No shutter for people who switch animations off, when the page is reopened lower down, or when they come back here from
+// the prices page or the full website.
+const skipShutter = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.scrollY > 80
+  || !!window.location.hash || (performance.getEntriesByType('navigation')[0]?.type !== 'reload' && document.referrer.startsWith(`${window.location.origin}/`));
 
 function Opening() {
   return (
@@ -56,41 +59,51 @@ export default function Journey() {
   const [trade, setTrade] = useState('finance');
   const [wish, setWish] = useState(0);
   const [asking, setAsking] = useState(false);
+  const story = useRef(null);
   const picked = useRef(false); // once the visitor picks a trade, scrolling stops changing it
 
   const onTrade = useCallback((k) => { if (!picked.current) setTrade(k); }, []);
 
   // The opening plays once, only after its photographs have loaded.
   useLayoutEffect(() => {
-    const story = startStory(root.current, onTrade, skip);
+    const s = startStory(root.current, onTrade, skip);
+    story.current = s;
+    if (window.location.hash === '#contact') {
+      // again once the typeface is in: it changes the height of everything above
+      const down = () => document.getElementById('contact').scrollIntoView({ behavior: 'instant' });
+      down(); document.fonts?.ready.then(() => requestAnimationFrame(down));
+    }
     let live = true;
     if (!skip) {
       const pics = [...root.current.querySelectorAll('[data-open]')].map((n) => n.decode().catch(() => {}));
-      Promise.race([Promise.all(pics), new Promise((r) => { setTimeout(r, 4000); })]).then(() => { if (live) story.play(() => setOpen(true)); });
+      Promise.race([Promise.all(pics), new Promise((r) => { setTimeout(r, 4000); })]).then(() => { if (live) s.play(() => setOpen(true)); });
     }
-    return () => { live = false; story.stop(); };
+    return () => { live = false; s.stop(); };
   }, [onTrade, skip]);
 
+  const to = (chapter) => (e) => { e.preventDefault(); story.current.go(CHAPTERS[chapter]); };
   const bill = BILLS[trade], b = bill[lang], w = WISHES[wish];
   const krishna = lang === 'ta' ? 'கிருஷ்ணா' : 'Krishna';
 
   return (
     <>
       <main ref={root} className={`jr${open ? ' is-open' : ''}${skip ? ' no-shutter' : ''}`} data-trade={trade}>
+        {/* phones: each screen of the trades stops the swipe, so one swipe shows one app */}
+        {Array.from({ length: 12 }, (_, i) => <i key={i} className="jr-snap" style={{ top: `${i * 100}svh`, height: i === 11 ? 'auto' : '100svh', bottom: i === 11 ? 0 : 'auto' }} aria-hidden="true" />)}
         <div className="jr-stage">
           <Opening />
           <div className="jr-hero">
             <h1>One suite to run your whole business.</h1>
             <p>An app for your trade, an app for every department, and Magizhchi PA to look after it all. In Tamil and English.</p>
             <div className="jr-actions">
-              <a className="jr-btn" href="/#suite">See the Business Suite</a>
-              <a className="jr-btn jr-btn-soft" href="/#product-pa">Meet Magizhchi PA</a>
+              <a className="jr-btn" href="/website/#suite" onClick={to('suite')}>See the Business Suite</a>
+              <a className="jr-btn jr-btn-soft" href="/website/#product-pa" onClick={to('pa')}>Meet Magizhchi PA</a>
             </div>
           </div>
 
           <div className="jr-layer jr-inside" />
           <div className="jr-layer jr-trades">
-            {TRADES.map((t) => <img key={t.name} src={t.photo} alt="" style={{ objectPosition: t.focus }} data-photo />)}
+            {TRADES.map((t) => <img key={t.name} src={t.photo} alt="" style={{ objectPosition: t.focus }} fetchPriority="low" data-photo />)}
           </div>
           <section className="jr-cap jr-cap-trades" data-cap="trades">
             <h2>An app for every business.</h2>
@@ -188,6 +201,8 @@ export default function Journey() {
         </div>
       </main>
 
+      <PriceDoors />
+
       <section className="jr-end">
         <img src={growth} alt="A growing city at sunrise" loading="lazy" />
         <div>
@@ -196,16 +211,18 @@ export default function Journey() {
           <div className="jr-actions">
             <button type="button" className="jr-btn" onClick={() => setAsking(true)}>Tell us your trade</button>
             <a className="jr-btn jr-btn-soft" href="/prices/">See prices</a>
-            <a className="jr-btn jr-btn-soft" href="/">View full website</a>
+            <a className="jr-btn jr-btn-soft" href="/website/">View full website</a>
           </div>
         </div>
       </section>
+
+      <Reach onAsk={() => setAsking(true)} />
 
       <TradeForm open={asking} onClose={() => setAsking(false)} />
 
       <nav className="jr-nav" aria-label="Main">
         <a href="/" className="jr-brand"><img src={logo} alt="" width="46" height="46" />Magizhchi Software</a>
-        <a href="/#suite">Business Suite</a><a href="/#product-pa">Magizhchi PA</a><a href="/#business-apps">Business apps</a><a href="/prices/">Prices</a><a href="/#contact">Contact</a>
+        <a href="/website/#business-apps" onClick={to('apps')}>Business apps</a><a href="/website/#suite" onClick={to('suite')}>Business Suite</a><a href="/website/#product-pa" onClick={to('pa')}>Magizhchi PA</a><a href="/prices/">Prices</a><a href="#contact">Contact</a>
       </nav>
     </>
   );

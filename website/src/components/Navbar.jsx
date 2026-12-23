@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import logoOrange from '../assets/logo-software-orange.webp';
 
 const navLinks = [
-  { label: 'Home', href: '#hero' },
+  { label: 'Home', href: '/' },
   { label: 'Business apps', href: '#business-apps', highlight: true },
   { label: 'Suite', href: '#suite' },
   { label: 'All products', href: '#solutions' },

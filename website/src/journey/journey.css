@@ -287,3 +287,44 @@ a { color: inherit; }
   .jr-pa .jr-lang { margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .jr-hero > *, .jr-clock span { transition: none !important; } }
+
+/* one swipe, one app: phones and tablets stop at each of these */
+.jr-snap { position: absolute; left: 0; width: 1px; pointer-events: none; visibility: hidden; }
+@media (hover: none) and (pointer: coarse) {
+  html:has(.jr) { scroll-snap-type: y mandatory; }
+  .jr-snap, .jr-prices, .jr-end, .jr-reach { scroll-snap-align: start; scroll-snap-stop: always; }
+}
+
+/* a door to each app's prices */
+.jr-prices { background: var(--cream); padding: clamp(84px, 13vh, 150px) var(--edge) clamp(56px, 9vh, 110px); }
+.jr-prices h2 { font-size: clamp(34px, 5vw, 78px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
+.jr-prices > p { margin-top: 16px; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.5; font-weight: 500; }
+.jr-prices ul { list-style: none; padding: 0; margin-top: 38px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.jr-prices a { position: relative; display: block; height: min(52vh, 460px); border-radius: 20px; overflow: hidden; background: var(--ink); text-decoration: none; color: #fff; }
+.jr-prices img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s cubic-bezier(.2,.8,.2,1); }
+.jr-prices a:hover img { scale: 1.05; }
+.jr-prices span { position: absolute; inset: auto 0 0; padding: 90px 18px 20px; background: linear-gradient(transparent, rgba(24,9,2,.72) 38%, rgba(24,9,2,.94)); display: grid; transition: padding .3s; }
+.jr-prices a:hover span { padding-bottom: 28px; }
+.jr-prices b { font-size: 18px; font-weight: 700; }
+.jr-prices strong { font-size: clamp(22px, 1.95vw, 30px); font-weight: 800; letter-spacing: -.025em; color: var(--gold); margin-top: 4px; }
+.jr-prices small { font-size: 16px; font-weight: 600; line-height: 1.35; }
+
+/* how to reach us */
+.jr-reach { background: #1E0F07; color: #FFF1DA; padding: clamp(80px, 12vh, 140px) var(--edge) 30px; }
+.jr-reach-top { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 110px); align-items: start; }
+.jr-reach h2 { font-size: clamp(36px, 5.2vw, 82px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
+.jr-reach .jr-btn { margin-top: 28px; }
+.jr-reach dl div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid rgba(255,241,218,.18); }
+.jr-reach dt { font-size: 17px; font-weight: 600; color: var(--gold); padding-top: 3px; }
+.jr-reach dd { font-size: clamp(18px, 1.6vw, 24px); font-weight: 700; line-height: 1.35; }
+.jr-reach a { text-decoration: none; } .jr-reach a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.jr-reach-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 30px; margin-top: clamp(48px, 8vh, 90px); font-size: 16px; font-weight: 600; }
+.jr-reach-end p { display: flex; align-items: center; gap: 12px; }
+.jr-reach-end nav { display: flex; flex-wrap: wrap; gap: 6px 22px; } .jr-reach-end nav a { padding: 8px 0; }
+@media (max-width: 820px) {
+  .jr-prices ul { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+  .jr-prices a { height: 218px; border-radius: 16px; } .jr-prices li:last-child { grid-column: 1 / -1; } .jr-prices li:last-child a { height: 170px; }
+  .jr-prices span { padding: 60px 14px 14px; }
+  .jr-reach-top { grid-template-columns: 1fr; }
+  .jr-reach dl div { grid-template-columns: 92px 1fr; gap: 10px; padding: 15px 0; }
+}

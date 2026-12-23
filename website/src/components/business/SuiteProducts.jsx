@@ -20,7 +20,7 @@ import './business.css';
 
 export const SUITE_PRODUCTS = {
   books: {
-    name: 'Magizhchi Books', photo: photoBooks, focus: '50% 50%', photoLabel: 'A handwritten account book ledger', logo: logoBooks, url: 'https://books.magizhchi.software',
+    name: 'Magizhchi Books', photo: photoBooks, focus: '60% 60%', photoLabel: 'An accountant checking a bill with a calculator and her ledger', logo: logoBooks, url: 'https://books.magizhchi.software',
     line: 'Accounts that keep themselves: every book, every statement, GST ready.',
     bg: '#EAF8EF', bg2: '#D6F2E0', accent: '#15803D', room: '#0B2219', light: '#86EFAC',
     lead: 'Day book, journal, ledgers, trial balance, trading account, profit and loss and the balance sheet, with every subsidiary book, built from the vouchers you post.',

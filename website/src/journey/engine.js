@@ -3,10 +3,18 @@
 // the customer's phone, into Manager, and at last into the lamp (Magizhchi PA).
 
 import { makeOpening } from './opening';
+import { oneByOne } from './steps';
 
 export const END = 10.6;
 const VH_PER_UNIT = 0.8;
-const TRADE_AT = [1.05, 1.5, 1.95, 2.4, 2.56, 2.72, 2.88, 3.04, 3.2, 3.36]; // when each trade steps to the counter
+// The trades: T moves only a little between two of them, but the page scrolls a whole screen for each, so one scroll
+// always shows one app. toT and toS change between the page's scroll and the story's T.
+const TRADES = 10, REST = 1.25, GAP = 0.24, LAST = REST + (TRADES - 1) * GAP;
+const SCREEN = 1 / VH_PER_UNIT; // one screen of scrolling
+const EXTRA = (TRADES - 1) * (SCREEN - GAP);
+const toT = (s) => (s <= REST ? s : s < REST + (TRADES - 1) * SCREEN ? REST + ((s - REST) / SCREEN) * GAP : s - EXTRA);
+const toS = (t) => (t <= REST ? t : t < LAST ? REST + ((t - REST) / GAP) * SCREEN : t + EXTRA);
+export const CHAPTERS = { apps: REST, suite: 8.5, pa: 10.3 };
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (t, a, b) => clamp((t - a) / (b - a));
@@ -34,10 +42,10 @@ export function startStory(root, onTrade, skip) {
   const caps = Object.fromEntries($$('.jr-cap').map((n) => [n.dataset.cap, n]));
   const stops = {};
   const pt = {};
-  let told = '';
+  let told = '', ready = -1;
 
   const measure = () => {
-    root.style.height = `${(END * VH_PER_UNIT + 1) * 100}svh`;
+    root.style.height = `${((END + EXTRA) * VH_PER_UNIT + 1) * 100}svh`;
     stage.classList.add('is-measuring');
     const o = stage.getBoundingClientRect();
     const box = (n) => { const r = n.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; };
@@ -74,14 +82,19 @@ export function startStory(root, onTrade, skip) {
 
     // 9:30 AM: any trade at the counter; each photograph rolls up over the last one
     vis(el.trades, Math.min(seg(t, 0.84, 1.08), 1 - seg(t, 3.95, 4)));
-    el.trades.style.transform = still ? 'none' : `scale(${lerp(1.18, 1, out(seg(t, 0.74, 1.4))).toFixed(4)})`;
+    el.trades.style.transform = still ? 'none' : `scale(${lerp(1.18, 1, out(seg(t, 0.74, REST))).toFixed(4)})`;
     let at = 0;
     photos.forEach((n, i) => {
-      const k = i === 0 ? 1 : ease(seg(t, TRADE_AT[i] - 0.06, TRADE_AT[i] + (i < 3 ? 0.08 : 0.05)));
+      const k = i === 0 ? 1 : ease(seg(t, REST + (i - 0.92) * GAP, REST + (i - 0.08) * GAP));
       n.style.clipPath = k >= 1 ? 'none' : `inset(${((1 - k) * 100).toFixed(2)}% 0 0 0)`;
       n.style.visibility = k > 0 ? 'inherit' : 'hidden';
       at += i === 0 ? 0 : k;
     });
+    // have the next photographs unpacked before their turn, so none of them catches
+    if (t > 0.3 && Math.round(at) !== ready) {
+      ready = Math.round(at);
+      [ready - 1, ready + 1, ready + 2].forEach((i) => photos[i]?.decode().catch(() => {}));
+    }
     const lo = Math.floor(at), hi = Math.min(names.length - 1, lo + 1);
     el.wheel.style.transform = `translateY(${-lerp(pt.nameTop[lo], pt.nameTop[hi], at - lo).toFixed(1)}px)`;
     names.forEach((n, i) => { n.style.opacity = (i < at - 0.6 ? 0 : i <= at + 0.5 ? 1 : 0.45).toFixed(2); });
@@ -164,7 +177,9 @@ export function startStory(root, onTrade, skip) {
   };
 
   let cur = 0, raf = 0;
-  const target = () => clamp(-root.getBoundingClientRect().top / (window.innerHeight * VH_PER_UNIT), 0, END);
+  // measured against the stage, not the window: a phone's window changes height when its address bar hides
+  const unit = () => stage.offsetHeight * VH_PER_UNIT;
+  const target = () => clamp(toT(-root.getBoundingClientRect().top / unit()), 0, END);
   const step = () => {
     raf = 0;
     const to = target();
@@ -180,10 +195,18 @@ export function startStory(root, onTrade, skip) {
   ro.observe(el.bill);
   window.addEventListener('scroll', kick, { passive: true });
   window.addEventListener('resize', again);
+  const steps = oneByOne(root, { still, count: TRADES, at: (i) => root.offsetTop + (REST + i * SCREEN) * unit() });
   if (!skip) opening.close();
   document.fonts?.ready.then(again);
   return {
     play: opening.play,
-    stop: () => { opening.stop(); ro.disconnect(); window.removeEventListener('scroll', kick); window.removeEventListener('resize', again); if (raf) cancelAnimationFrame(raf); },
+    // straight to a chapter, without running past everything in between
+    go: (t) => {
+      steps.halt();
+      window.scrollTo({ top: root.offsetTop + toS(t) * unit(), behavior: 'instant' });
+      cur = target(); draw(cur);
+      if (!still) stage.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+    },
+    stop: () => { opening.stop(); steps.stop(); ro.disconnect(); window.removeEventListener('scroll', kick); window.removeEventListener('resize', again); if (raf) cancelAnimationFrame(raf); },
   };
 }

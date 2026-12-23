@@ -4,7 +4,7 @@ import { SUITE_PRODUCTS } from './SuiteProducts';
 import paLogo from '../../assets/logo-magizhchi-pa.webp';
 import paHero from '../../assets/pa-hero.webp';
 import crmLogo from '../../assets/logo-crm.webp';
-import crmImage from '../../assets/img_crm.webp';
+import crmImage from '../../assets/apps-photos/crm.webp';
 import meetLogo from '../../assets/logo-magizhchi-meet.webp';
 import meetImage from '../../assets/academy_mentor.webp';
 import formsLogo from '../../assets/logo-magizhchi-forms.webp';
@@ -50,7 +50,7 @@ const PRODUCTS = [
   {
     key: 'crm', name: 'Magizhchi CRM', line: 'Every enquiry, from the first call to the last payment.', accent: '#1D4ED8', tint: '#E8F0FF',
     lead: 'Capture leads from your website, forms or Excel, give each to the right person and never miss a follow-up. Won customers move on to onboarding, instalments and collections.',
-    url: 'https://crmapp.magizhchi.software', logo: crmLogo, photo: crmImage, focus: '50% 50%', label: 'A sales team working their leads',
+    url: 'https://crmapp.magizhchi.software', logo: crmLogo, photo: crmImage, focus: '90% 50%', label: 'A sales team on calls with customers, the sales board on the screen',
     features: ['Lead capture and pipeline', 'Auto-assign to your team', 'Follow-ups with a loud alarm', 'Onboarding, instalments, collections', 'Live dashboards', 'Teams and departments'],
   },
   fromSuite('books'),

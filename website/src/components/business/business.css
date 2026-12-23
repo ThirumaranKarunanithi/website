@@ -795,3 +795,6 @@
 /* the sunrise picture, whole, on phones only */
 .home-sunrise { display: none; }
 @media (max-width: 900px) { .home-sunrise { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 20px; margin: 26px auto 28px; } }
+
+/* a link to one trade stops below the fixed menu bar */
+[id^="app-"] { scroll-margin-top: 92px; }

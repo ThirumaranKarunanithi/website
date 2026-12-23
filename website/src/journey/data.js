@@ -2,15 +2,15 @@
 import pawn from '../assets/trades/in-pawn.webp';
 import finance from '../assets/trades/in-finance.webp';
 import parking from '../assets/trades/parking-3d.webp';
-import jewellery from '../assets/trades/in-jewellery.jpg';
-import restaurant from '../assets/trades/in-restaurant.jpg';
-import retail from '../assets/trades/in-retail.jpg';
-import academy from '../assets/trades/in-academy.jpg';
-import dental from '../assets/trades/in-dental.jpg';
-import logistics from '../assets/trades/in-logistics.jpg';
+import jewellery from '../assets/trades/in-jewellery.webp';
+import restaurant from '../assets/trades/in-restaurant.webp';
+import retail from '../assets/trades/in-retail.webp';
+import academy from '../assets/trades/in-academy.webp';
+import dental from '../assets/trades/in-dental.webp';
+import logistics from '../assets/trades/in-logistics.webp';
 import hotel from '../assets/trades/next-lobby.webp';
 import marketingPhoto from '../assets/apps-photos/marketing.webp';
-import crmPhoto from '../assets/img_crm.webp';
+import crmPhoto from '../assets/apps-photos/crm.webp';
 import booksPhoto from '../assets/apps-photos/books.webp';
 import peoplePhoto from '../assets/story/noon.webp';
 import managerPhoto from '../assets/story/afternoon.webp';
@@ -43,8 +43,8 @@ export const TRADES = [
 
 export const FRONTS = [
   { name: 'Marketing', logo: logoMarketing, photo: marketingPhoto, line: 'Makes your reels and posts', color: '#C2255C', focus: '35% 50%' },
-  { name: 'CRM', logo: logoCrm, photo: crmPhoto, line: 'Follows up every enquiry', color: '#1D4ED8', focus: '70% 50%' },
-  { name: 'Books', logo: logoBooks, photo: booksPhoto, line: 'Keeps the accounts, GST ready', color: '#15703A', focus: '16% 50%' },
+  { name: 'CRM', logo: logoCrm, photo: crmPhoto, line: 'Follows up every enquiry', color: '#1D4ED8', focus: '84% 50%' },
+  { name: 'Books', logo: logoBooks, photo: booksPhoto, line: 'Keeps the accounts, GST ready', color: '#15703A', focus: '62% 50%' },
   { name: 'People', logo: logoPeople, photo: peoplePhoto, line: 'Attendance, leave and salary', color: '#0F766E', focus: '55% 50%' },
   { name: 'Manager', logo: logoManager, photo: managerPhoto, line: 'Every branch on one screen', color: '#A34A07', focus: '45% 50%', stop: true },
 ];
