@@ -25,7 +25,7 @@ import logoProvider from '../../assets/suite/provider.webp';
 export const BUSINESS_APPS = [
   { id: 'app-pawn', focus: '50% 50%', name: 'Pawnbroking', photo: pawn, status: 'Live' },
   { id: 'app-finance', focus: '50% 50%', name: 'Daily Finance', photo: finance, badge: logoFinance, status: 'Live' },
-  { id: 'app-parking', focus: '50% 60%', name: 'Car Parking', photo: parking, badge: logoParking, status: 'Live' },
+  { id: 'app-parking', focus: '50% 50%', name: 'Car Parking', photo: parking, badge: logoParking, status: 'Live' },
 ];
 
 export const SUITE_TIERS = [

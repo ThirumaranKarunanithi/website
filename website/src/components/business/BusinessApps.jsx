@@ -6,7 +6,7 @@ import Stage from './Stage';
 import pawnPhoto from '../../assets/trades/in-pawn.webp';
 import financePhoto from '../../assets/trades/in-finance.webp';
 import financeLogo from '../../assets/logo-daily-finance.webp';
-import parkingPhoto from '../../assets/trades/parking-3d.webp';
+import parkingPhoto from '../../assets/trades/parking-3d-tall.webp';
 import parkingLogo from '../../assets/logo-parking.webp';
 import tradeCredits from '../../assets/trades/credits.json';
 import appCredits from '../../assets/apps-photos/credits.json';
@@ -112,10 +112,10 @@ const LIVE = [
     card: '#E8EEFA', tint: '#1D4FA3',
     name: 'Car Parking',
     line: 'Car parks that rent bays by the month: a live map of every bay, move in with deposit, monthly bills paid to your own UPI, and a gate phone that knows every car.',
-    photo: parkingPhoto, focus: '50% 60%', logo: parkingLogo,
+    photo: parkingPhoto, focus: '50% 50%', logo: parkingLogo,
     light: '#FFC46B',
     room: '#0A1526',
-    label: 'Two cars in a softly lit car park with a polished stone floor',
+    label: 'A car in a softly lit car park with a polished stone floor',
     start: { online: ['Start online', 'https://carparking.magizhchi.software/app/'] },
     demo: 'https://carparking.magizhchi.software/demo/',
     prices: 'https://carparking.magizhchi.software/#prices',
