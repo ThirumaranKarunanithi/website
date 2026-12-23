@@ -640,8 +640,9 @@
 .home-h1 span { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #E8501A; animation: none; }
 .biz-h2 { color: #0F2747; font-weight: 700; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.12; letter-spacing: -0.022em; max-width: 22ch; }
 
-/* two live business apps: stacked wide tiles that fill the panel beside the Suite */
-.cat-biz .cat-grid { grid-template-columns: 1fr; gap: 18px; }
+/* three live business apps: two side by side and the newest wide below, as tall as the Suite panel beside them */
+.cat-biz .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.cat-biz .app-ico:last-child { grid-column: 1 / -1; }
 .cat-biz .app-ico-photo .app-ico-tile { min-height: 170px; border-radius: 22px; }
 .cat-biz .app-ico-photo .app-ico-name { font-size: 18px; color: #0F2747; }
 @media (max-width: 900px) {
@@ -784,3 +785,9 @@
 
 /* an odd last trade card takes the whole row on phones and tablets, so no gap is left beside it */
 @media (max-width: 1100px) { .cat-biz .cat-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } .cat-biz .cat-grid > :last-child:nth-child(odd) .app-ico-tile { aspect-ratio: 2 / 1; } }
+
+/* computer: the three pictures together are as tall as the Suite panel beside them */
+@media (min-width: 1025px) {
+  .cat-biz .app-ico-photo .app-ico-tile { aspect-ratio: 4 / 5; height: auto; }
+  .cat-biz .app-ico-photo:last-child .app-ico-tile { aspect-ratio: 2 / 1; }
+}
