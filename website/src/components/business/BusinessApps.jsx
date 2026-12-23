@@ -8,10 +8,7 @@ import financePhoto from '../../assets/trades/in-finance.webp';
 import financeLogo from '../../assets/logo-daily-finance.webp';
 import parkingPhoto from '../../assets/trades/parking-3d-tall.webp';
 import parkingLogo from '../../assets/logo-parking.webp';
-import tradeCredits from '../../assets/trades/credits.json';
-import appCredits from '../../assets/apps-photos/credits.json';
 
-const photoCredits = [...tradeCredits, ...appCredits];
 import './business.css';
 
 const rise = (i = 0) => ({
@@ -211,16 +208,7 @@ export default function BusinessApps() {
           {LIVE.map((app, i) => <LiveApp key={app.key} app={app} index={i} />)}
         </div>
 
-        <p className="biz-credits">
-          Photos:{' '}
-          {photoCredits.filter((p) => p.license !== 'CC0' && p.license !== 'public domain').map((p, i) => (
-            <span key={p.file}>
-              {i > 0 && ' · '}
-              <a href={p.page} target="_blank" rel="noopener noreferrer">{p.creator}</a>, <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer">{p.license}</a>
-            </span>
-          ))}
-          {' '}· other stock photos CC0 or public domain, via Wikimedia Commons and Openverse. Trade scenes are illustrative.
-        </p>
+        <p className="biz-credits">The people and places in our photos are illustrative.</p>
       </div>
     </section>
   );

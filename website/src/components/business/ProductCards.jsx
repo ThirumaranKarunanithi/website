@@ -6,7 +6,7 @@ import paHero from '../../assets/pa-hero.webp';
 import crmLogo from '../../assets/logo-crm.webp';
 import crmImage from '../../assets/apps-photos/crm.webp';
 import meetLogo from '../../assets/logo-magizhchi-meet.webp';
-import meetImage from '../../assets/academy_mentor.webp';
+import meetImage from '../../assets/trades/in-academy.webp';
 import formsLogo from '../../assets/logo-magizhchi-forms.webp';
 import formsImage from '../../assets/img_magizhchi_forms.webp';
 import maillookLogo from '../../assets/logo-magizhchi-maillook.webp';
@@ -59,7 +59,7 @@ const PRODUCTS = [
   {
     key: 'meet', name: 'Magizhchi Meet', line: 'Video rooms that run your classes and your team.', accent: '#0E7490', tint: '#E2F5F8',
     lead: 'Classrooms with homework, grades and attendance, team rooms with standups, and calls that ring like a phone. AI watches exams, and the desktop app blocks screen recording.',
-    url: 'https://meet.magizhchi.software', logo: meetLogo, photo: meetImage, focus: '50% 40%', label: 'A mentor teaching an online class',
+    url: 'https://meet.magizhchi.software', logo: meetLogo, photo: meetImage, focus: '78% 40%', label: 'A mentor teaching a class',
     features: ['Secure rooms for every team', 'AI exam proctoring', 'Classroom hub and whiteboard', 'Calls that ring like a phone', 'Owners run every room in their buildings', 'Web, Windows and Android'],
   },
   {
