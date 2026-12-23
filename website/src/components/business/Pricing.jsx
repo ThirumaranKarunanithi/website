@@ -3,6 +3,7 @@ import { STORY } from '../fx/story';
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import './business.css';
+import { BUNDLES } from '../../prices/data';
 
 const rise = (i = 0) => ({
   initial: { y: 26 },
@@ -12,18 +13,6 @@ const rise = (i = 0) => ({
 });
 
 const inr = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
-
-const BUNDLES = [
-  { id: 'starter', name: 'Starter', month: 999, extra: 59, flag: 'To get going',
-    blurb: 'Sign-in, files, chat and forms for the whole team.',
-    apps: ['Magizhchi ID and Messenger', 'Box with 25 GB', 'Forms'] },
-  { id: 'business', name: 'Business', month: 2999, extra: 149, flag: 'Most businesses choose this', hot: true,
-    blurb: 'Everything in Starter, and the apps that run the business.',
-    apps: ['CRM', 'Books', 'People', 'Manager, the owner\'s control room'] },
-  { id: 'pro', name: 'Pro', month: 6999, extra: 349, flag: 'The whole Suite',
-    blurb: 'Everything in Business, with an assistant for everyone.',
-    apps: ['Magizhchi PA for every person', 'Marketing', 'Data, 1,000 pages a month'] },
-];
 
 // What each app costs alone, and the smallest bundle that has it.
 const PICKS = [

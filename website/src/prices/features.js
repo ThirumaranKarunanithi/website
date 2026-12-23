@@ -1,6 +1,6 @@
-// What each plan has, per app. Shared by customer-prices.html and dealer-prices.html.
+// What each plan has, per app. A copy lives in Magizhchi-Suite/price-cards/features.js: change both.
 // A row is [feature, Gamma, Beta, Alpha]; true = included, false = not included, text = included as described.
-window.FEATURES = {
+export const FEATURES = {
   pawn: {
     off: [
       ['Gold and silver loan bills: open, part payment, repledge, close', true, true, true],
@@ -73,6 +73,18 @@ window.FEATURES = {
       ['Photo Safe (photos and documents in the cloud)', 'Coming soon: ₹999 a year + GST', 'Included', 'Included'],
       ['Backups', 'Records live in the cloud', 'Coming soon: 30 days kept', 'Coming soon: 30 days + 12 monthly kept'],
       ['Help', 'WhatsApp, Tamil videos', 'WhatsApp and phone', 'Priority phone, data move, a visit a year'],
+    ],
+  },
+  parking: {
+    on: [
+      ['Car parks and bays', 'One car park, up to 10 bays', 'One car park, 11 to 200 bays', 'Two or more car parks, or one with more than 200 bays'],
+      ['Desktop app', 'Bay map, customers, move in and out, bills, deposits, day close', 'Everything, with waitlist, staff, complaints and all reports', 'Everything, for every car park, with profit per car park'],
+      ['Gate phone', '1 gate', 'Up to 2 gates', 'Every gate'],
+      ['Car photos at entry and exit', 'On the gate phone, 30 days', 'In the cloud, 90 days', 'In the cloud, 90 days'],
+      ['Office logins', '2', '3', '3 per car park'],
+      ['WhatsApp to customers', 'From your own wallet', '100 a month included', '300 a month per car park'],
+      ["Owner's phone", 'Today, approvals, customers', 'Everything', 'Everything, every car park'],
+      ['Your assistant (PA)', false, 'Daily report on WhatsApp', 'Ask, speak, get any report'],
     ],
   },
 };

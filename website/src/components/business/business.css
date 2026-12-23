@@ -791,3 +791,7 @@
   .cat-biz .app-ico-photo .app-ico-tile { aspect-ratio: 4 / 5; height: auto; }
   .cat-biz .app-ico-photo:last-child .app-ico-tile { aspect-ratio: 2 / 1; }
 }
+
+/* the sunrise picture, whole, on phones only */
+.home-sunrise { display: none; }
+@media (max-width: 900px) { .home-sunrise { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 20px; margin: 26px auto 28px; } }

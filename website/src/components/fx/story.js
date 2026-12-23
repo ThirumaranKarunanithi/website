@@ -1,5 +1,5 @@
 // One entrepreneur's day, dawn to night: the chapter for each section of the page.
-import dawn from '../../assets/story/dawn.webp';
+import dawn from '../../assets/story/krishna-dawn.webp';
 import morning from '../../assets/story/morning.webp';
 import noon from '../../assets/story/noon.webp';
 import afternoon from '../../assets/story/afternoon.webp';
@@ -9,7 +9,7 @@ import growth from '../../assets/story/growth.webp';
 import partner from '../../assets/story/partner.webp';
 
 export const STORY = {
-  hero:      { mood: 'dawn',      scene: dawn,      focus: '50% 12%', strength: 0.62, flare: true, chapter: { time: '6:00 AM', hour: 6.2, title: 'The shutter goes up' } },
+  hero:      { mood: 'dawn',      scene: dawn,      focus: '50% 0%', strength: 0.72, flare: true, chapter: { time: '6:00 AM', hour: 6.2, title: 'The shutter goes up' } },
   business:  { mood: 'morning',   scene: morning,   focus: '50% 40%', strength: 0.4,  chapter: { time: '9:30 AM', hour: 9.5, title: 'Customers at the counter' } },
   suite:     { mood: 'noon',      scene: noon,      focus: '50% 35%', strength: 0.38, chapter: { time: '12:30 PM', hour: 12.5, title: 'Your team runs every department' } },
   products:  { mood: 'afternoon', scene: afternoon, focus: '50% 50%', strength: 0.36, chapter: { time: '3:00 PM', hour: 15, title: 'One tool for every job' } },
