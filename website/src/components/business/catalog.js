@@ -4,6 +4,8 @@
 import pawn from '../../assets/trades/in-pawn.webp';
 import finance from '../../assets/trades/in-finance.webp';
 import logoFinance from '../../assets/logo-daily-finance.webp';
+import parking from '../../assets/trades/parking-3d.webp';
+import logoParking from '../../assets/logo-parking.webp';
 import logoPa from '../../assets/logo-magizhchi-pa.webp';
 import logoMeet from '../../assets/logo-magizhchi-meet.webp';
 import logoCrm from '../../assets/logo-crm.webp';
@@ -23,6 +25,7 @@ import logoProvider from '../../assets/suite/provider.webp';
 export const BUSINESS_APPS = [
   { id: 'app-pawn', focus: '50% 50%', name: 'Pawnbroking', photo: pawn, status: 'Live' },
   { id: 'app-finance', focus: '50% 50%', name: 'Daily Finance', photo: finance, badge: logoFinance, status: 'Live' },
+  { id: 'app-parking', focus: '50% 60%', name: 'Car Parking', photo: parking, badge: logoParking, status: 'Live' },
 ];
 
 export const SUITE_TIERS = [

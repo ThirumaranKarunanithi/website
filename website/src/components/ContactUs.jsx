@@ -13,7 +13,7 @@ const WHATSAPP = '917904996609';
 const EMAIL = 'thirumarankarunanithi@magizhchi.software';
 const ADDRESS = ['Pooja building, Plot No 17', 'Vaithiyanatha Iyer Street', 'Shenoy Nagar, Madurai'];
 const MAP = 'https://www.google.com/maps/search/?api=1&query=Vaithiyanatha+Iyer+Street+Shenoy+Nagar+Madurai';
-const NEEDS = ['Pawnbroking', 'Daily Finance', 'Business Suite', 'A demo', 'Something else'];
+const NEEDS = ['Pawnbroking', 'Daily Finance', 'Car Parking', 'Business Suite', 'A demo', 'Something else'];
 
 const rise = (i = 0) => ({
   initial: { y: 24 },

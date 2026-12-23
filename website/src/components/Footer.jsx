@@ -70,6 +70,7 @@ export default function Footer() {
             {[
               'Pawnbroking',
               'Daily Finance',
+              'Car Parking',
               'Vadivangal (Forms)',
               'Virpanai (CRM)',
               'Kanakku (Books)',

@@ -53,6 +53,7 @@ const SINGLE = [
 const APPS_TABLE = [
   ['Pawnbroking or Daily Finance, offline', 'Gamma ₹24,999 · Beta ₹49,999 · Alpha ₹99,999, once', 'Care from year two: ₹4,999, ₹7,499 or ₹9,999 a year. The Daily Finance offline app is coming soon.'],
   ['Pawnbroking or Daily Finance, online', 'Gamma ₹6,999 · Beta ₹19,999 · Alpha ₹29,999 a year', 'Setup once: Gamma ₹24,999 with the first year included, Beta ₹29,999, Alpha ₹49,999 per branch. Or monthly: ₹699, ₹1,999 or ₹2,999.'],
+  ['Car Parking, online', 'Gamma ₹6,999 · Beta ₹19,999 · Alpha ₹29,999 a year', 'Start with the first year included: Gamma ₹24,999, Beta ₹29,999, Alpha ₹49,999. Alpha is per car park.'],
 ];
 
 export default function Pricing() {

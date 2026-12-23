@@ -6,6 +6,8 @@ import Stage from './Stage';
 import pawnPhoto from '../../assets/trades/in-pawn.webp';
 import financePhoto from '../../assets/trades/in-finance.webp';
 import financeLogo from '../../assets/logo-daily-finance.webp';
+import parkingPhoto from '../../assets/trades/parking-3d.webp';
+import parkingLogo from '../../assets/logo-parking.webp';
 import tradeCredits from '../../assets/trades/credits.json';
 import appCredits from '../../assets/apps-photos/credits.json';
 
@@ -105,6 +107,35 @@ const LIVE = [
       },
     },
   },
+  {
+    key: 'parking',
+    card: '#E8EEFA', tint: '#1D4FA3',
+    name: 'Car Parking',
+    line: 'Car parks that rent bays by the month: a live map of every bay, move in with deposit, monthly bills paid to your own UPI, and a gate phone that knows every car.',
+    photo: parkingPhoto, focus: '50% 60%', logo: parkingLogo,
+    light: '#FFC46B',
+    room: '#0A1526',
+    label: 'Two cars in a softly lit car park with a polished stone floor',
+    start: { online: ['Start online', 'https://carparking.magizhchi.software/app/'] },
+    demo: 'https://carparking.magizhchi.software/demo/',
+    prices: 'https://carparking.magizhchi.software/#prices',
+    modes: {
+      online: {
+        tab: 'Online',
+        plans: [
+          { name: 'Gamma', price: '₹6,999 a year', note: 'One car park, up to 10 bays. Start ₹24,999, first year included' },
+          { name: 'Beta', price: '₹19,999 a year', note: 'One car park, 11 to 200 bays. Start ₹29,999, first year included' },
+          { name: 'Alpha', price: '₹29,999 a year per car park', note: 'Two or more car parks, or one with more than 200 bays. Start ₹49,999 each, first year included' },
+        ],
+        points: [
+          'Every bay on one floor map: free, taken, rent due or on hold, tap to see who has it',
+          'Bills go out on the 1st, and rent comes straight to your own UPI',
+          'The gate phone scans the pass or takes the last four digits, and works without signal',
+          'Passes, bills and receipts reach your customers on WhatsApp, with no app to install',
+        ],
+      },
+    },
+  },
 ];
 
 
@@ -125,7 +156,7 @@ function LiveApp({ app, index }) {
           {app.soon && <p className="biz-soon" style={{ margin: '10px 0 0' }}>{app.soon}</p>}
         </div>
         <p className="biz-text">{app.line}</p>
-        <div className="biz-tabs" role="tablist" aria-label={`${app.name}: offline or online`}>
+        {Object.keys(app.modes).length > 1 && <div className="biz-tabs" role="tablist" aria-label={`${app.name}: offline or online`}>
           {Object.entries(app.modes).map(([id, md]) => (
             <button
               key={id}
@@ -138,7 +169,7 @@ function LiveApp({ app, index }) {
               {md.tab}
             </button>
           ))}
-        </div>
+        </div>}
         {m.soon && <p className="biz-soon" style={{ margin: 0 }}>{m.soon}</p>}
         <div className="biz-plans">
           {m.plans.map((p) => (
@@ -155,7 +186,7 @@ function LiveApp({ app, index }) {
         </ul>
         <div className="biz-actions">
           {app.start && <a className="biz-btn" href={app.start[mode][1]}>{app.start[mode][0]}</a>}
-          <a className={`biz-btn${app.start ? ' biz-btn-ghost' : ''}`} href="#contact">Book a demo</a>
+          <a className={`biz-btn${app.start ? ' biz-btn-ghost' : ''}`} href={app.demo || '#contact'}>{app.demo ? 'Try the demo' : 'Book a demo'}</a>
           <a className="biz-btn biz-btn-ghost" href={app.prices}>All plans</a>
         </div>
       </div>
