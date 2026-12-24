@@ -12,12 +12,12 @@ import formsImage from '../../assets/img_magizhchi_forms.webp';
 import maillookLogo from '../../assets/logo-magizhchi-maillook.webp';
 import maillookImage from '../../assets/img_magizhchi_maillook.webp';
 import boxLogo from '../../assets/logo-magizhchi-box.webp';
-import boxImage from '../../assets/hero_professionals.webp';
+import boxImage from '../../assets/apps-photos/box.webp';
 import dataLogo from '../../assets/logo-magizhchi-data.webp';
-import dataImage from '../../assets/img_forms.webp';
+import dataImage from '../../assets/apps-photos/data.webp';
 import idLogo from '../../assets/logo-magizhchi-id.webp';
 import dbLogo from '../../assets/logo-db-communicator.webp';
-import dbImage from '../../assets/business_dashboard.webp';
+import dbImage from '../../assets/apps-photos/db.webp';
 
 // Every Suite app as one compact card: picture, logo and name, one line, one paragraph, six things it does,
 // and the button to open it. Order follows the Suite: the assistant, the department apps, then the tools.
@@ -50,7 +50,7 @@ const PRODUCTS = [
   {
     key: 'crm', name: 'Magizhchi CRM', line: 'Every enquiry, from the first call to the last payment.', accent: '#1D4ED8', tint: '#E8F0FF',
     lead: 'Capture leads from your website, forms or Excel, give each to the right person and never miss a follow-up. Won customers move on to onboarding, instalments and collections.',
-    url: 'https://crmapp.magizhchi.software', logo: crmLogo, photo: crmImage, focus: '90% 50%', label: 'A sales team on calls with customers, the sales board on the screen',
+    url: 'https://crmapp.magizhchi.software', logo: crmLogo, photo: crmImage, focus: '50% 55%', label: 'A sales desk with the enquiry board on the screen, a headset and a ringing phone',
     features: ['Lead capture and pipeline', 'Auto-assign to your team', 'Follow-ups with a loud alarm', 'Onboarding, instalments, collections', 'Live dashboards', 'Teams and departments'],
   },
   fromSuite('books'),
@@ -78,13 +78,13 @@ const PRODUCTS = [
   {
     key: 'box', name: 'Magizhchi Box', line: 'Your business files, safe in the cloud.', accent: '#1D4ED8', tint: '#E8F0FF',
     lead: 'Store and open your files from anywhere, only on the devices you allow. Files from every Magizhchi app are kept here for you.',
-    url: 'https://boxapp.magizhchi.software', logo: boxLogo, photo: boxImage, focus: '50% 40%', label: 'Professionals sharing files',
+    url: 'https://boxapp.magizhchi.software', logo: boxLogo, photo: boxImage, focus: '40% 45%', label: 'The same folders on an office screen and on a phone',
     features: ['Only your approved devices', 'Cloud file storage', 'Folders that stay organised', 'Fast uploads and downloads', 'Private and protected', 'Files from every app'],
   },
   {
     key: 'data', name: 'Magizhchi Data', line: 'Any file in, any format out, read by AI.', accent: '#0F766E', tint: '#E3F6F3',
     lead: 'Upload a photo, PDF, Word or Excel file, even handwriting. AI reads it, you change it by asking, and export it to Excel, PDF, Word or an image.',
-    url: 'https://datas.magizhchi.software', logo: dataLogo, photo: dataImage, focus: '50% 50%', label: 'A document read into a table',
+    url: 'https://datas.magizhchi.software', logo: dataLogo, photo: dataImage, focus: '50% 50%', label: 'A phone scanning a paper bill, and the same bill as a table on a laptop',
     features: ['Reads any layout, handwriting too', 'Edit by asking', 'Posters from business templates', 'Export to Excel, PDF, Word', 'Tables, bills and ID cards', 'Saved safely in Box'],
   },
   fromSuite('provider'),
@@ -98,7 +98,7 @@ const PRODUCTS = [
   {
     key: 'db', name: 'Magizhchi DB Communicator', line: 'Talk to your databases in plain English.', accent: '#334155', tint: '#EEF1F5',
     lead: 'Ask a question and get the right SQL for PostgreSQL, MySQL, SQL Server, Oracle, SQLite, MongoDB, Redis or CouchDB. The AI runs on your computer, so your data never leaves it.',
-    url: DB_COMMUNICATOR_DOWNLOAD_URL, download: DB_COMMUNICATOR_FILE, button: 'Download for Windows', logo: dbLogo, photo: dbImage, focus: '50% 50%', label: 'A database dashboard',
+    url: DB_COMMUNICATOR_DOWNLOAD_URL, download: DB_COMMUNICATOR_FILE, button: 'Download for Windows', logo: dbLogo, photo: dbImage, focus: '50% 50%', label: 'Two screens with joined database tables and a list of results',
     features: ['Plain English to SQL', 'Eight kinds of database', 'Runs on your computer', 'Safety checks before changes', 'Reads your schema', 'Windows desktop app'],
   },
 ];

@@ -43,8 +43,8 @@ export const TRADES = [
 
 export const FRONTS = [
   { name: 'Marketing', logo: logoMarketing, photo: marketingPhoto, line: 'Makes your reels and posts', color: '#C2255C', focus: '35% 50%' },
-  { name: 'CRM', logo: logoCrm, photo: crmPhoto, line: 'Follows up every enquiry', color: '#1D4ED8', focus: '84% 50%' },
-  { name: 'Books', logo: logoBooks, photo: booksPhoto, line: 'Keeps the accounts, GST ready', color: '#15703A', focus: '62% 50%' },
+  { name: 'CRM', logo: logoCrm, photo: crmPhoto, line: 'Follows up every enquiry', color: '#1D4ED8', focus: '48% 50%' },
+  { name: 'Books', logo: logoBooks, photo: booksPhoto, line: 'Keeps the accounts, GST ready', color: '#15703A', focus: '52% 50%' },
   { name: 'People', logo: logoPeople, photo: peoplePhoto, line: 'Attendance, leave and salary', color: '#0F766E', focus: '55% 50%' },
   { name: 'Manager', logo: logoManager, photo: managerPhoto, line: 'Every branch on one screen', color: '#A34A07', focus: '45% 50%', stop: true },
 ];
