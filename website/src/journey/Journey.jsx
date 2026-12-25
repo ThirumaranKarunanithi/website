@@ -7,7 +7,7 @@ import street from '../assets/story/open-street.webp';
 import shop from '../assets/story/open-shop.webp';
 import man from '../assets/story/open-man.webp';
 import shutter from '../assets/story/open-roll.webp';
-import growth from '../assets/story/growth.webp';
+import { roomPa, roomEnd } from './room';
 import logo from '../assets/logo-software-orange.webp';
 import logoPa from '../assets/logo-magizhchi-pa.webp';
 import lamp from '../assets/pa-hero.webp';
@@ -170,7 +170,7 @@ export default function Journey() {
             <ul>{TOOLS.map(([n, src]) => <li key={n}><img src={src} alt="" width="40" height="40" /><span>{n}</span></li>)}</ul>
           </div>
 
-          <div className="jr-layer jr-night"><div className="jr-glow" /></div>
+          <div className="jr-layer jr-night"><picture><source media="(max-width: 760px)" srcSet={roomPa.phone} /><img src={roomPa.wide} srcSet={roomPa.wideSet} sizes="100vw" alt="" className="jr-room" fetchPriority="low" /></picture><div className="jr-glow" /></div>
           <div className="jr-lamp"><img src={lamp} alt="The Magizhchi PA lamp, with a smiling genie rising from it" width="900" height="900" /></div>
           <section className="jr-pa" data-cap="pa">
             <h2>Magizhchi PA<span>Your wish, done.</span></h2>
@@ -204,7 +204,7 @@ export default function Journey() {
       <PriceDoors />
 
       <section className="jr-end">
-        <img src={growth} alt="A growing city at sunrise" loading="lazy" />
+        <picture><source media="(max-width: 760px)" srcSet={roomEnd.phone} /><img src={roomEnd.wide} srcSet={roomEnd.wideSet} sizes="100vw" alt="An orange office with a small model of a growing business: towers, a laptop and coins on an ivory desk" loading="lazy" /></picture>
         <div>
           <h2>Start with one shop. Grow without changing software.</h2>
           <p>Add a branch, a department or a whole new business to the same suite. Your trade is not in the list yet? Tell us about it.</p>
