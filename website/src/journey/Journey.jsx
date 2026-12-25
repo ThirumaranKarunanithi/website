@@ -16,7 +16,7 @@ import './journey.css';
 // The home page as one working day: the shutter goes up, any trade can stand at the counter, its paper travels to the
 // customer and into the Business Suite, and Magizhchi PA, the lamp, looks after it all.
 
-const LINKS = { Pawnbroking: '/website/#app-pawn', 'Daily Finance': '/website/#app-finance', 'Car Parking': '/website/#app-parking' };
+const LINKS = { Pawnbroking: '/website/#app-pawn', 'Daily Finance': '/website/#app-finance', 'Car Parking': '/website/#app-parking', 'Marketing Agency': '/website/#app-agency' };
 
 // No shutter for people who switch animations off, when the page is reopened lower down, or when they come back here from
 // the prices page or the full website.
@@ -89,7 +89,7 @@ export default function Journey() {
     <>
       <main ref={root} className={`jr${open ? ' is-open' : ''}${skip ? ' no-shutter' : ''}`} data-trade={trade}>
         {/* phones: each screen of the trades stops the swipe, so one swipe shows one app */}
-        {Array.from({ length: 12 }, (_, i) => <i key={i} className="jr-snap" style={{ top: `${i * 100}svh`, height: i === 11 ? 'auto' : '100svh', bottom: i === 11 ? 0 : 'auto' }} aria-hidden="true" />)}
+        {Array.from({ length: TRADES.length + 2 }, (_, i) => <i key={i} className="jr-snap" style={{ top: `${i * 100}svh`, height: i === TRADES.length + 1 ? 'auto' : '100svh', bottom: i === TRADES.length + 1 ? 0 : 'auto' }} aria-hidden="true" />)}
         <div className="jr-stage">
           <Opening />
           <div className="jr-hero">
@@ -111,7 +111,7 @@ export default function Journey() {
               <ul>
                 {TRADES.map((t) => (
                   <li key={t.name} data-name>
-                    {t.live ? <a href={LINKS[t.name]}>{t.name}</a> : t.name}
+                    {t.live ? <a href={LINKS[t.name]} className={t.name.length > 14 ? 'is-long' : undefined}>{t.name}</a> : t.name}
                     <em className={t.live ? 'is-live' : ''}>{t.live ? 'Live' : 'Coming next'}</em>
                   </li>
                 ))}

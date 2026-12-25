@@ -2,6 +2,7 @@ import { APPS, BUNDLES } from '../prices/data';
 import pawn from '../assets/trades/in-pawn.webp';
 import finance from '../assets/trades/in-finance.webp';
 import parking from '../assets/trades/parking-3d.webp';
+import agency from '../assets/trades/agency-3d.webp';
 import suite from '../assets/story/noon.webp';
 import custom from '../assets/story/morning.webp';
 import logo from '../assets/logo-software-orange.webp';
@@ -11,12 +12,14 @@ import logo from '../assets/logo-software-orange.webp';
 const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
 const start = (id) => {
   const a = APPS.find((x) => x.id === id);
+  if (id === 'agency') return [`From ${inr(a.on.g.mo)}`, 'a month, for 5 clients'];
   return a.off ? [`From ${inr(a.off.g[0])}`, 'once, on your computer'] : [`From ${inr(a.on.g.setup)}`, 'to start, first year included'];
 };
 const DOORS = [
   ['pawn', 'Pawnbroking', pawn, ...start('pawn')],
   ['finance', 'Daily Finance', finance, ...start('finance')],
   ['parking', 'Car Parking', parking, ...start('parking')],
+  ['agency', 'Marketing Agency', agency, ...start('agency')],
   ['suite', 'Business Suite', suite, `From ${inr(BUNDLES[0].month)}`, 'a month, for 10 people'],
   ['custom', 'Custom app', custom, 'Your own app', 'ask for your price'],
 ];

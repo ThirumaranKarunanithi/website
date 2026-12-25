@@ -4,12 +4,14 @@
 
 import { makeOpening } from './opening';
 import { oneByOne } from './steps';
+import { TRADES as LIST } from './data';
 
 export const END = 10.6;
 const VH_PER_UNIT = 0.8;
 // The trades: T moves only a little between two of them, but the page scrolls a whole screen for each, so one scroll
 // always shows one app. toT and toS change between the page's scroll and the story's T.
-const TRADES = 10, REST = 1.25, GAP = 0.24, LAST = REST + (TRADES - 1) * GAP;
+// Together they always take 2.16 of T, however many there are, so the paper after them keeps its place.
+const TRADES = LIST.length, REST = 1.25, GAP = 2.16 / (TRADES - 1), LAST = REST + (TRADES - 1) * GAP;
 const SCREEN = 1 / VH_PER_UNIT; // one screen of scrolling
 const EXTRA = (TRADES - 1) * (SCREEN - GAP);
 const toT = (s) => (s <= REST ? s : s < REST + (TRADES - 1) * SCREEN ? REST + ((s - REST) / SCREEN) * GAP : s - EXTRA);

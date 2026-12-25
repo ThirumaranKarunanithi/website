@@ -8,6 +8,8 @@ import financePhoto from '../../assets/trades/in-finance.webp';
 import financeLogo from '../../assets/logo-daily-finance.webp';
 import parkingPhoto from '../../assets/trades/parking-3d-tall.webp';
 import parkingLogo from '../../assets/logo-parking.webp';
+import agencyPhoto from '../../assets/trades/agency-3d-tall.webp';
+import agencyLogo from '../../assets/logo-agency.webp';
 
 import './business.css';
 
@@ -133,6 +135,37 @@ const LIVE = [
       },
     },
   },
+  {
+    // "Talk to us" instead of "Start online" until choosing a plan is part of its sign-up.
+    key: 'agency',
+    card: '#F1EAFE', tint: '#5B21B6',
+    name: 'Marketing Agency',
+    line: 'Magizhchi Agency is for digital marketing agencies: every client\'s leads, posts, approvals, reports and GST bills in one place.',
+    photo: agencyPhoto, focus: '50% 60%', logo: agencyLogo,
+    light: '#FFC46B',
+    room: '#1C0A45',
+    label: 'Three small shops, the Magizhchi Agency flower and a phone showing a reel',
+    talk: 'Marketing Agency',
+    prices: '/prices/?app=agency',
+    modes: {
+      online: {
+        tab: 'Online',
+        plans: [
+          { name: 'Gamma', price: '₹999 a month', note: 'Up to 5 clients, one login. No setup charge' },
+          { name: 'Beta', price: '₹3,999 a month', note: 'Up to 25 clients, 5 logins. Setup ₹9,999 once' },
+          { name: 'Alpha', price: '₹7,999 a month', note: 'Any number of clients and logins, and branches. Setup ₹24,999 once' },
+        ],
+        points: [
+          'Each client\'s logos, colours, fonts and patterns, kept once and used on their designs',
+          'Your client opens a private page to approve posts, read reports and send their brand, with no password (Beta and Alpha)',
+          'Proposals, monthly GST bills and who has not paid; the money comes straight to your own UPI',
+          'Team tasks, monthly reports, and what each client leaves you after hours and costs',
+          'Or pay yearly and get 2 months free: ₹9,999, ₹39,999 or ₹79,999',
+        ],
+        note: { text: 'Want posts only for your own business? That is', link: 'Magizhchi Marketing', href: '#product-marketing' },
+      },
+    },
+  },
 ];
 
 
@@ -181,9 +214,12 @@ function LiveApp({ app, index }) {
         <ul className="biz-points">
           {m.points.map((pt) => <li key={pt}>{pt}</li>)}
         </ul>
+        {m.note && <p className="biz-plan-note" style={{ margin: 0 }}>{m.note.text} <a href={m.note.href} style={{ color: 'inherit', fontWeight: 700, textDecoration: 'underline' }}>{m.note.link}</a>.</p>}
         <div className="biz-actions">
           {app.start && <a className="biz-btn" href={app.start[mode][1]}>{app.start[mode][0]}</a>}
-          <a className={`biz-btn${app.start ? ' biz-btn-ghost' : ''}`} href={app.demo || '#contact'}>{app.demo ? 'Try the demo' : 'Book a demo'}</a>
+          {app.talk
+            ? <a className="biz-btn" href="#contact" onClick={() => window.dispatchEvent(new CustomEvent('mz-want', { detail: app.talk }))}>Talk to us</a>
+            : <a className={`biz-btn${app.start ? ' biz-btn-ghost' : ''}`} href={app.demo || '#contact'}>{app.demo ? 'Try the demo' : 'Book a demo'}</a>}
           <a className="biz-btn biz-btn-ghost" href={app.prices}>All plans</a>
         </div>
       </div>

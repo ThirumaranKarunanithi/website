@@ -92,6 +92,7 @@ a { color: inherit; }
 .jr-wheel li { display: flex; align-items: baseline; gap: 20px; font-size: clamp(42px, 6.6vw, 108px); line-height: 1.16; font-weight: 800; letter-spacing: -.045em; white-space: nowrap; }
 .jr-wheel a { text-decoration: none; }
 .jr-wheel a:hover { color: var(--gold); }
+.jr-wheel .is-long { font-size: .8em; } /* so its badge fits beside it on a phone */
 .jr-wheel em { font-style: normal; font-size: 17px; letter-spacing: 0; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: #FFE9C7; color: var(--ink); translate: 0 -.5em; }
 .jr-wheel em.is-live { background: #1F7A4A; color: #fff; }
 
@@ -299,8 +300,8 @@ a { color: inherit; }
 .jr-prices { background: var(--cream); padding: clamp(84px, 13vh, 150px) var(--edge) clamp(56px, 9vh, 110px); }
 .jr-prices h2 { font-size: clamp(34px, 5vw, 78px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
 .jr-prices > p { margin-top: 16px; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.5; font-weight: 500; }
-.jr-prices ul { list-style: none; padding: 0; margin-top: 38px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-.jr-prices a { position: relative; display: block; height: min(52vh, 460px); border-radius: 20px; overflow: hidden; background: var(--ink); text-decoration: none; color: #fff; }
+.jr-prices ul { list-style: none; padding: 0; margin-top: 38px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.jr-prices a { position: relative; display: block; height: min(38vh, 340px); border-radius: 20px; overflow: hidden; background: var(--ink); text-decoration: none; color: #fff; }
 .jr-prices img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s cubic-bezier(.2,.8,.2,1); }
 .jr-prices a:hover img { scale: 1.05; }
 .jr-prices span { position: absolute; inset: auto 0 0; padding: 90px 18px 20px; background: linear-gradient(transparent, rgba(24,9,2,.72) 38%, rgba(24,9,2,.94)); display: grid; transition: padding .3s; }
@@ -323,7 +324,7 @@ a { color: inherit; }
 .jr-reach-end nav { display: flex; flex-wrap: wrap; gap: 6px 22px; } .jr-reach-end nav a { padding: 8px 0; }
 @media (max-width: 820px) {
   .jr-prices ul { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
-  .jr-prices a { height: 218px; border-radius: 16px; } .jr-prices li:last-child { grid-column: 1 / -1; } .jr-prices li:last-child a { height: 170px; }
+  .jr-prices a { height: 218px; border-radius: 16px; }
   .jr-prices span { padding: 60px 14px 14px; }
   .jr-reach-top { grid-template-columns: 1fr; }
   .jr-reach dl div { grid-template-columns: 92px 1fr; gap: 10px; padding: 15px 0; }

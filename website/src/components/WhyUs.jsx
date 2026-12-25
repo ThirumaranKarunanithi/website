@@ -4,7 +4,7 @@ import { STORY } from './fx/story';
 
 // Why Magizhchi: eight reasons that are true of our apps and of no one else's, then the promise.
 const REASONS = [
-  { title: 'Made for your trade', text: 'Pawnbroking and Daily Finance are built around the counter: interest, renewals, part payments, auctions, collection rounds and the day close. Car Parking is built around the bay, the gate and the monthly bill.' },
+  { title: 'Made for your trade', text: 'Pawnbroking and Daily Finance are built around the counter: interest, renewals, part payments, auctions, collection rounds and the day close. Car Parking is built around the bay, the gate and the monthly bill, and Marketing Agency around each client.' },
   { title: 'Tamil and English', text: 'Every screen, bill, receipt and letter in either language, so your staff work the way they speak.' },
   { title: 'Offline or online', text: 'Run on one computer with no internet, or online with phone apps for you and your collectors.' },
   { title: 'One sign-in for everything', text: 'One Magizhchi ID opens every app, for you and for each person on your team.' },

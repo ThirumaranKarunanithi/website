@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Backdrop from './fx/Backdrop';
 import { STORY } from './fx/story';
@@ -13,7 +13,7 @@ const WHATSAPP = '917904996609';
 const EMAIL = 'thirumarankarunanithi@magizhchi.software';
 const ADDRESS = ['Pooja building, Plot No 17', 'Vaithiyanatha Iyer Street', 'Shenoy Nagar, Madurai'];
 const MAP = 'https://www.google.com/maps/search/?api=1&query=Vaithiyanatha+Iyer+Street+Shenoy+Nagar+Madurai';
-const NEEDS = ['Pawnbroking', 'Daily Finance', 'Car Parking', 'Business Suite', 'A demo', 'Something else'];
+const NEEDS = ['Pawnbroking', 'Daily Finance', 'Car Parking', 'Marketing Agency', 'Business Suite', 'A demo', 'Something else'];
 
 const rise = (i = 0) => ({
   initial: { y: 24 },
@@ -25,6 +25,12 @@ const rise = (i = 0) => ({
 export default function ContactUs() {
   const [f, setF] = useState({ name: '', business: '', city: '', phone: '', note: '', _honey: '' });
   const [needs, setNeeds] = useState(['A demo']);
+  // "Talk to us" on an app's card brings that app along
+  useEffect(() => {
+    const want = (e) => setNeeds((s) => [...s.filter((n) => n !== 'A demo' && n !== e.detail), e.detail]);
+    window.addEventListener('mz-want', want);
+    return () => window.removeEventListener('mz-want', want);
+  }, []);
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
   const toggle = (n) => setNeeds((s) => (s.includes(n) ? s.filter((x) => x !== n) : [...s, n]));
 

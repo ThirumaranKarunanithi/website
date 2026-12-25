@@ -6,7 +6,7 @@ import logoForms from '../assets/logo-magizhchi-forms.webp';
 // The field names are shared with the other Magizhchi websites: change them only together.
 const FORMS_IN = 'https://form.magizhchi.software/in/vtg2y97rzc';
 const PHONE = '+91 79049 96609';
-const TRADES = ['Pawnbroking', 'Daily Finance', 'Car Parking', 'Jewellery', 'Restaurant', 'Supermarket', 'Academy', 'Dental clinic', 'Logistics', 'Hotel'];
+const TRADES = ['Pawnbroking', 'Daily Finance', 'Car Parking', 'Marketing Agency', 'Jewellery', 'Restaurant', 'Supermarket', 'Academy', 'Dental clinic', 'Logistics', 'Hotel'];
 const SHOPS = ['1', '2 to 5', '6 or more'];
 const EMPTY = { name: '', phone: '', business: '', city: '', other: '', note: '', _honey: '' };
 

@@ -6,6 +6,7 @@ import logo from '../assets/logo-software-orange.webp';
 import pawn from '../assets/trades/in-pawn.webp';
 import finance from '../assets/trades/in-finance.webp';
 import parking from '../assets/trades/parking-3d.webp';
+import agency from '../assets/trades/agency-3d.webp';
 import suite from '../assets/story/noon.webp';
 import custom from '../assets/story/growth.webp';
 import logoPa from '../assets/logo-magizhchi-pa.webp';
@@ -32,11 +33,11 @@ const LOGOS = { pa: logoPa, crm: logoCrm, books: logoBooks, people: logoPeople, 
   forms: logoForms, data: logoData, box: logoBox, messenger: logoMessenger, id: logoId, provider: logoProvider, maillook: logoMail };
 const TABS = [
   { id: 'pawn', name: 'Pawnbroking', photo: pawn }, { id: 'finance', name: 'Daily Finance', photo: finance },
-  { id: 'parking', name: 'Car Parking', photo: parking }, { id: 'suite', name: 'Business Suite', photo: suite },
-  { id: 'custom', name: 'Custom app', photo: custom },
+  { id: 'parking', name: 'Car Parking', photo: parking }, { id: 'agency', name: 'Marketing Agency', photo: agency },
+  { id: 'suite', name: 'Business Suite', photo: suite }, { id: 'custom', name: 'Custom app', photo: custom },
 ];
 const PLANS = [['g', 'Gamma', 'One counter, starting out'], ['b', 'Beta', 'A busy shop with staff'], ['a', 'Alpha', 'Branches and accounts']];
-const PARK_WHO = { g: 'Up to 10 bays', b: '11 to 200 bays', a: 'More bays, or more car parks' };
+const WHO = { parking: { g: 'Up to 10 bays', b: '11 to 200 bays', a: 'More bays, or more car parks' }, agency: { g: 'A freelancer', b: 'An agency with a team', a: 'A bigger agency, with branches' } };
 const inr = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 const first = () => { const q = new URLSearchParams(window.location.search).get('app'); return TABS.some((t) => t.id === q) ? q : 'pawn'; };
 
@@ -60,10 +61,10 @@ function AppPrices({ app, onAsk }) {
 
   const price = (k) => {
     if (mode === 'off') { const [once, care] = app.off[k]; return { big: inr(once), unit: 'once', then: `Care from year two: ${inr(care)} a year` }; }
-    const p = app.on[k], per = k === 'a' ? ` ${app.per}` : '';
+    const p = app.on[k], per = k === 'a' && app.per ? ` ${app.per}` : '';
     if (p.first && !p.mo) return { big: inr(p.setup), unit: `to start${per}`, then: `First year included. Then ${inr(p.yr)} a year${per}` };
     return { big: inr(monthly ? p.mo : p.yr), unit: `${monthly ? 'a month' : 'a year'}${per}`,
-      then: p.first ? `Start with ${inr(p.setup)}, first year included` : `Setup ${inr(p.setup)} once${per}` };
+      then: p.first ? `Start with ${inr(p.setup)}, first year included` : p.setup ? `Setup ${inr(p.setup)} once${per}` : 'No setup charge' };
   };
   const said = (p) => `${p.big} ${p.unit}. ${p.then}`; // the form shows, and our team reads, the price in full
   const ask = (k, name) => onAsk({ trade: app.name, plan: name, mode: mode === 'off' ? 'Offline' : 'Online', cycle: mode === 'off' ? 'once' : monthly ? 'monthly' : 'yearly', price: said(price(k)) });
@@ -87,7 +88,7 @@ function AppPrices({ app, onAsk }) {
               return (
                 <th scope="col" key={k} data-k={k}>
                   <span className="pr-plan">{name}</span>
-                  <span className="pr-who">{app.id === 'parking' ? PARK_WHO[k] : who}</span>
+                  <span className="pr-who">{WHO[app.id]?.[k] || who}</span>
                   <strong>{p.big}</strong><span className="pr-unit">{p.unit}</span>
                   <span className="pr-then">{p.then}</span>
                   <button type="button" className="jr-btn" onClick={() => ask(k, name)}>Ask for {name}</button>
@@ -106,6 +107,7 @@ function AppPrices({ app, onAsk }) {
         {mode === 'off' && 'Care keeps you on the newest version, with backup help and support. If you stop Care, the software keeps working; only updates and support stop.'}
         {mode === 'on' && app.photos && <>In Gamma, the {app.photos} stay on your computer, not in the cloud. Beta keeps them safe online and shows them on your phone.</>}
         {app.id === 'parking' && 'Gate staff and your customers never count as logins and never pay. An extra office login is ₹999 a year. A Gamma car park that grows past 10 bays moves to Beta, and its setup counts.'}
+        {app.id === 'agency' && 'Your clients never count as logins and never pay us. Money for ads goes straight to the ad platforms and is not in these prices. Posts only for your own business? Take Marketing in the Business Suite.'}
       </p>
     </div>
   );
@@ -209,7 +211,7 @@ export default function PricesPage() {
         </div>
       </main>
       <footer className="pr-foot">
-        <p>GST at 18% is added to every price.{app && ' App prices are the maximum retail price (MRP); your Magizhchi partner may offer a better price.'} WhatsApp and SMS messages beyond the included ones are paid from your own message wallet. Prices valid until 31 December 2028.</p>
+        <p>GST at 18% is added to every price.{app && app.id !== 'agency' && ' App prices are the maximum retail price (MRP); your Magizhchi partner may offer a better price.'} WhatsApp and SMS messages beyond the included ones are paid from your own message wallet. Prices valid until 31 December 2028.</p>
         <p>Questions? Call or WhatsApp <a href="https://wa.me/917904996609">+91 79049 96609</a>.</p>
       </footer>
       <TradeForm key={about ? `${about.trade}${about.plan}` : 'none'} open={!!about} about={about} from="Prices page" onClose={() => setAbout(null)} />

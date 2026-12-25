@@ -2,6 +2,7 @@
 import pawn from '../assets/trades/in-pawn.webp';
 import finance from '../assets/trades/in-finance.webp';
 import parking from '../assets/trades/parking-3d.webp';
+import agency from '../assets/trades/agency-3d.webp';
 import jewellery from '../assets/trades/in-jewellery.webp';
 import restaurant from '../assets/trades/in-restaurant.webp';
 import retail from '../assets/trades/in-retail.webp';
@@ -32,6 +33,7 @@ export const TRADES = [
   { name: 'Pawnbroking', live: true, photo: pawn, focus: '50% 50%' },
   { name: 'Daily Finance', live: true, photo: finance, focus: '35% 50%' },
   { name: 'Car Parking', live: true, photo: parking, focus: '70% 50%' },
+  { name: 'Marketing Agency', live: true, photo: agency, focus: '30% 50%' },
   { name: 'Jewellery', photo: jewellery, focus: '45% 50%' },
   { name: 'Restaurant', photo: restaurant, focus: '50% 50%' },
   { name: 'Supermarket', photo: retail, focus: '40% 50%' },

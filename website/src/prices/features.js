@@ -87,4 +87,21 @@ export const FEATURES = {
       ['Your assistant (PA)', false, 'Daily report on WhatsApp', 'Ask, speak, get any report'],
     ],
   },
+  agency: {
+    on: [
+      ['Clients', 'Up to 5', 'Up to 25', 'Any number'],
+      ['Logins for your team', '1', '5', 'Any number'],
+      ['Leads, follow-ups and proposals', true, true, true],
+      ["Planning and posting on your clients' accounts", true, true, true],
+      ["Each client's brand: logos, colours, fonts and patterns", true, true, true],
+      ['Team tasks', true, true, true],
+      ['Monthly report for each client', true, true, true],
+      ['GST bills, UPI QR and who has not paid', true, true, true],
+      ['Ad money and what each client leaves you', true, true, true],
+      ['Windows and Android apps', true, true, true],
+      ["Client's private page: approve posts, read reports, send their brand", false, true, true],
+      ['Your own logo and colour on what clients open', false, false, true],
+      ['Branches', false, false, 'One included, then ₹2,999 a month each'],
+    ],
+  },
 };
