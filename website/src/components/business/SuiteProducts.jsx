@@ -8,11 +8,11 @@ import logoMessenger from '../../assets/suite/messenger.webp';
 import logoProvider from '../../assets/suite/provider.webp';
 import photoBooks from '../../assets/apps-photos/books.webp';
 import photoPeople from '../../assets/story/partner.webp';
-import photoManager from '../../assets/story/afternoon.webp';
+import photoManager from '../../assets/apps-photos/manager.webp';
 import photoMarketing from '../../assets/apps-photos/marketing.webp';
-import photoMessenger from '../../assets/story/noon.webp';
-import photoProvider from '../../assets/story/sunset.webp';
-import photoPay from '../../assets/trades/in-retail.webp';
+import photoMessenger from '../../assets/apps-photos/messenger.webp';
+import photoProvider from '../../assets/apps-photos/provider.webp';
+import photoPay from '../../assets/apps-photos/pay.webp';
 import './business.css';
 
 // The Suite apps that had no card under "Our Products" yet. Same card shape as the others (logo, line, open button,
@@ -50,7 +50,7 @@ export const SUITE_PRODUCTS = {
     ],
   },
   manager: {
-    name: 'Magizhchi Manager', photo: photoManager, focus: '45% 50%', photoLabel: 'An owner working on a laptop', logo: logoManager, url: 'https://manager.magizhchi.software',
+    name: 'Magizhchi Manager', photo: photoManager, focus: '35% 50%', photoLabel: 'An owner\'s office with the sales of every branch on a wall screen and approvals on a tablet', logo: logoManager, url: 'https://manager.magizhchi.software',
     line: 'The owner\'s control room: every business, branch and number on one screen.',
     bg: '#FFF3E2', bg2: '#FFE6C7', accent: '#B45309', room: '#2A1206', light: '#FFC46B',
     lead: 'Set up your business once: companies, branches, departments, designations and who may use which app. Then run it from here.',
@@ -80,7 +80,7 @@ export const SUITE_PRODUCTS = {
     ],
   },
   messenger: {
-    name: 'Magizhchi Messenger', photo: photoMessenger, focus: '50% 50%', photoLabel: 'A team talking together in a modern office', logo: logoMessenger, url: 'https://messenger.magizhchi.software',
+    name: 'Magizhchi Messenger', photo: photoMessenger, focus: '45% 55%', photoLabel: 'A sales team\'s group chat open on a phone and a laptop in an office', logo: logoMessenger, url: 'https://messenger.magizhchi.software',
     line: 'Chat for your team, inside every app.',
     bg: '#FFF0F0', bg2: '#FFDCDC', accent: '#DC2626', room: '#0A1E2A', light: '#7DD3FC',
     lead: 'Chats and groups for your team and each branch, with photos, voice notes and files, on the web, Windows and Android.',
@@ -95,7 +95,7 @@ export const SUITE_PRODUCTS = {
     ],
   },
   provider: {
-    name: 'Magizhchi Provider', photo: photoProvider, focus: '38% 30%', photoLabel: 'A shop owner reading a message on his phone', logo: logoProvider, url: 'https://provider.magizhchi.software',
+    name: 'Magizhchi Provider', photo: photoProvider, focus: '45% 55%', photoLabel: 'A phone with a bill message and a laptop listing the messages delivered', logo: logoProvider, url: 'https://provider.magizhchi.software',
     line: 'WhatsApp, SMS and email for every app, from one wallet.',
     bg: '#F0EFFF', bg2: '#E0DDFF', accent: '#4F46E5', room: '#151236', light: '#C4B5FD',
     lead: 'Every receipt, reminder and notice your apps send to customers and staff goes out through Provider, on WhatsApp first, then SMS or email.',
@@ -110,7 +110,7 @@ export const SUITE_PRODUCTS = {
     ],
   },
   pay: {
-    name: 'Magizhchi Pay', photo: photoPay, focus: '30% 40%', photoLabel: 'A family paying at a supermarket counter', mono: 'Pay', url: 'https://account.magizhchi.software',
+    name: 'Magizhchi Pay', photo: photoPay, focus: '48% 55%', photoLabel: 'A shop counter with a scan and pay card, a phone showing Paid and the printed bill', mono: 'Pay', url: 'https://account.magizhchi.software',
     line: 'Get paid by UPI QR, checked by your staff, or by card.',
     bg: '#FFEEF3', bg2: '#FFD9E4', accent: '#E11D48', room: '#2A0614', light: '#FDA4AF',
     lead: 'Show a UPI QR on any bill or link. The customer pays, enters the UTR, and your staff check and approve it. Nothing is marked paid without proof.',

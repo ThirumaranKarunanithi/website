@@ -13,7 +13,7 @@ import marketingPhoto from '../assets/apps-photos/marketing.webp';
 import crmPhoto from '../assets/apps-photos/crm.webp';
 import booksPhoto from '../assets/apps-photos/books.webp';
 import peoplePhoto from '../assets/story/noon.webp';
-import managerPhoto from '../assets/story/afternoon.webp';
+import managerPhoto from '../assets/apps-photos/manager.webp';
 import logoMarketing from '../assets/suite/marketing.webp';
 import logoCrm from '../assets/logo-crm.webp';
 import logoBooks from '../assets/suite/books.webp';
@@ -46,7 +46,7 @@ export const FRONTS = [
   { name: 'CRM', logo: logoCrm, photo: crmPhoto, line: 'Follows up every enquiry', color: '#1D4ED8', focus: '48% 50%' },
   { name: 'Books', logo: logoBooks, photo: booksPhoto, line: 'Keeps the accounts, GST ready', color: '#15703A', focus: '52% 50%' },
   { name: 'People', logo: logoPeople, photo: peoplePhoto, line: 'Attendance, leave and salary', color: '#0F766E', focus: '55% 50%' },
-  { name: 'Manager', logo: logoManager, photo: managerPhoto, line: 'Every branch on one screen', color: '#A34A07', focus: '45% 50%', stop: true },
+  { name: 'Manager', logo: logoManager, photo: managerPhoto, line: 'Every branch on one screen', color: '#A34A07', focus: '10% 45%', stop: true },
 ];
 
 export const TOOLS = [
