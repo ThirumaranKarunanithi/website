@@ -151,16 +151,16 @@ const LIVE = [
       online: {
         tab: 'Online',
         plans: [
-          { name: 'Gamma', price: '₹999 a month', note: 'Up to 5 clients, one login. No setup charge' },
+          { name: 'Gamma', price: '₹1,499 a month', note: 'Up to 5 clients, one login. No setup charge' },
           { name: 'Beta', price: '₹3,999 a month', note: 'Up to 25 clients, 5 logins. Setup ₹9,999 once' },
-          { name: 'Alpha', price: '₹7,999 a month', note: 'Any number of clients and logins, and branches. Setup ₹24,999 once' },
+          { name: 'Alpha', price: '₹9,999 a month', note: '60 clients, then ₹99 a month each. Any number of logins, and branches. Setup ₹24,999 once' },
         ],
         points: [
           'Each client\'s logos, colours, fonts and patterns, kept once and used on their designs',
           'Your client opens a private page to approve posts, read reports and send their brand, with no password (Beta and Alpha)',
           'Proposals, monthly GST bills and who has not paid; the money comes straight to your own UPI',
           'Team tasks, monthly reports, and what each client leaves you after hours and costs',
-          'Or pay yearly and get 2 months free: ₹9,999, ₹39,999 or ₹79,999',
+          'Or pay yearly and get 2 months free: ₹14,990, ₹39,990 or ₹99,990',
         ],
         note: { text: 'Want posts only for your own business? That is', link: 'Magizhchi Marketing', href: '#product-marketing' },
       },

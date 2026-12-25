@@ -89,10 +89,11 @@ export const FEATURES = {
   },
   agency: {
     on: [
-      ['Clients', 'Up to 5', 'Up to 25', 'Any number'],
+      ['Clients', 'Up to 5', 'Up to 25', 'Up to 60, then ₹99 a month each'],
       ['Logins for your team', '1', '5', 'Any number'],
       ['Leads, follow-ups and proposals', true, true, true],
       ["Planning and posting on your clients' accounts", true, true, true],
+      ['AI credits each month, for captions, pictures and scripts', '300', '750', '2,250'],
       ["Each client's brand: logos, colours, fonts and patterns", true, true, true],
       ['Team tasks', true, true, true],
       ['Monthly report for each client', true, true, true],

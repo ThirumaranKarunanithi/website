@@ -23,9 +23,9 @@ export const APPS = [
   { id: 'finance', name: 'Daily Finance', line: 'Daily collections, ledger, due list and collection sheet.', photos: 'customer photos and documents', ...SHOP },
   { id: 'parking', name: 'Car Parking', line: 'Bays, customers, rent, gates and day close.', per: 'per car park',
     on: { g: { setup: 24999, yr: 6999, first: true }, b: { setup: 29999, yr: 19999, first: true }, a: { setup: 49999, yr: 29999, first: true } } },
-  // Magizhchi Agency, owner 23-12-2026. Counted by clients, not branches; Gamma has no setup charge.
+  // Magizhchi Agency, owner 23-12-2026, prices of 26-12-2026. Counted by clients, not branches; Gamma has no setup charge.
   { id: 'agency', name: 'Marketing Agency', line: 'For digital marketing agencies: clients, posts, approvals, reports and GST bills.',
-    on: { g: { setup: 0, mo: 999, yr: 9999 }, b: { setup: 9999, mo: 3999, yr: 39999 }, a: { setup: 24999, mo: 7999, yr: 79999 } } },
+    on: { g: { setup: 0, mo: 1499, yr: 14990 }, b: { setup: 9999, mo: 3999, yr: 39990 }, a: { setup: 24999, mo: 9999, yr: 99990 } } },
 ];
 
 // Suite apps on their own. A null price means the app is only sold inside a bundle or on request.
