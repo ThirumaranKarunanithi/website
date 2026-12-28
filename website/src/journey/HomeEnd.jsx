@@ -1,10 +1,7 @@
 import { APPS, BUNDLES } from '../prices/data';
-import pawn from '../assets/trades/in-pawn.webp';
-import finance from '../assets/trades/in-finance.webp';
-import parking from '../assets/trades/parking-3d.webp';
-import agency from '../assets/trades/agency-3d.webp';
-import suite from '../assets/story/noon.webp';
-import custom from '../assets/story/morning.webp';
+import { room, portrait } from './rooms';
+import { STAGES } from '../starter/words';
+import starter from '../assets/starter/room-welcome-wide-1280.webp';
 import logo from '../assets/logo-software-orange.webp';
 
 // The end of the home page: a door to each app's prices, then how to reach us.
@@ -15,11 +12,14 @@ const start = (id) => {
   if (id === 'agency') return [`From ${inr(a.on.g.mo)}`, 'a month, for 5 clients'];
   return a.off ? [`From ${inr(a.off.g[0])}`, 'once, on your computer'] : [`From ${inr(a.on.g.setup)}`, 'to start, first year included'];
 };
+const [pawn, finance, parking, agency] = ['pawn', 'finance', 'parking', 'agency'].map((n) => room(n).small);
+const suite = portrait('manager').src, custom = room('end').small;
 const DOORS = [
   ['pawn', 'Pawnbroking', pawn, ...start('pawn')],
   ['finance', 'Daily Finance', finance, ...start('finance')],
   ['parking', 'Car Parking', parking, ...start('parking')],
   ['agency', 'Marketing Agency', agency, ...start('agency')],
+  ['starter', 'Magizhchi Starter', starter, `From ${inr(STAGES[0].month)}`, 'a month, 14 days free first'],
   ['suite', 'Business Suite', suite, `From ${inr(BUNDLES[0].month)}`, 'a month, for 10 people'],
   ['custom', 'Custom app', custom, 'Your own app', 'ask for your price'],
 ];
@@ -63,7 +63,7 @@ export function Reach({ onAsk }) {
       <div className="jr-reach-end">
         <p><img src={logo} alt="" width="44" height="44" />© {new Date().getFullYear()} Magizhchi Software (OPC) Pvt Ltd.</p>
         <nav aria-label="More">
-          <a href="/website/">Full website</a><a href="/prices/">Prices</a><a href="/website/#why">Why us</a><a href="https://magizhchi.academy/">Magizhchi Academy</a><a href="/privacy/">Privacy policy</a>
+          <a href="/website/">Full website</a><a href="/starter/">Magizhchi Starter</a><a href="/prices/">Prices</a><a href="/website/#why">Why us</a><a href="https://magizhchi.academy/">Magizhchi Academy</a><a href="/privacy/">Privacy policy</a>
         </nav>
       </div>
     </footer>

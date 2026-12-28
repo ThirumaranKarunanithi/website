@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useNear } from '../../hooks/useNear';
 import { SUITE_PRODUCTS } from './SuiteProducts';
+import { upright } from '../../journey/rooms';
 import paLogo from '../../assets/logo-magizhchi-pa.webp';
 import paHero from '../../assets/pa-hero.webp';
 import crmLogo from '../../assets/logo-crm.webp';
@@ -35,6 +36,25 @@ const fromSuite = (key) => {
     logo: p.logo, mono: p.mono, photo: p.photo, focus: p.focus, label: p.photoLabel,
     features: p.features.map(([title]) => title),
   };
+};
+
+// what each app's room shows, for people who cannot see it
+const ROOM_LABEL = {
+  marketing: "A rose suede studio with a screen of posts, a camera and a megaphone",
+  crm: "A royal blue suede office with the enquiry board on the wall and a headset on the desk",
+  books: "A green suede library with ledgers, a brass balance and a reading lamp",
+  people: "A teal suede reception with an armchair, a brass time clock and its cards",
+  manager: "An owner's office in amber suede with the numbers of every branch on the wall",
+  meet: "A teal suede meeting room with a class of nine on the wall screen and a round table",
+  forms: "A terracotta suede office with one great form on the wall, its answers ticked in gold",
+  maillook: "A raspberry suede post room with a letter in every pigeonhole and a sealed one on the desk",
+  messenger: "A red suede lounge with two armchairs, a phone and two speech bubbles in lacquer",
+  box: "A navy suede vault room with brass lockers and three lacquer file boxes",
+  data: "A green suede office with a paper bill under a magnifier and its table on the screen",
+  provider: "An indigo suede gallery with a chat bubble, a letter and a phone on stone stands",
+  pay: "A rose suede shop counter with a scan and pay card, a phone and a gold tick on the wall",
+  id: "An orange and ivory suede hall with one tall golden key on a round stage",
+  db: "A slate blue suede room with three stores of data on stone stands and a laptop"
 };
 
 const PRODUCTS = [
@@ -112,6 +132,7 @@ function trackDownload() {
 }
 
 function Card({ p, i }) {
+  const own = p.key === 'pa' ? {} : upright(p.key); // each app's own room; its picture until now where there is none
   const [ref, near] = useNear(900);
   const short = p.name.replace('Magizhchi ', '');
   return (
@@ -124,8 +145,8 @@ function Card({ p, i }) {
       viewport={{ once: true, amount: 0 }}
       transition={{ duration: 0.5, ease: 'easeOut', delay: (i % 2) * 0.06 }}
     >
-      <div ref={ref} className={`pc-pic${p.contain ? ' is-contain' : ''}${p.dark ? ' is-dark' : ''}`} role="img" aria-label={p.label}>
-        {near && <img src={p.photo} alt="" decoding="async" style={{ objectPosition: p.focus }} />}
+      <div ref={ref} data-fly-pic className={`pc-pic${own.src ? ' is-room' : ''}${p.contain && !own.src ? ' is-contain' : ''}${p.dark ? ' is-dark' : ''}`} role="img" aria-label={(own.src && ROOM_LABEL[p.key]) || p.label}>
+        {near && <img src={own.src || p.photo} srcSet={own.srcSet} sizes={own.srcSet ? '(max-width: 860px) 92vw, 400px' : undefined} alt="" decoding="async" style={own.src ? undefined : { objectPosition: p.focus }} />}
       </div>
       <div className="pc-body">
         <div className="pc-head">

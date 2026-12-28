@@ -4,7 +4,8 @@ import { BUSINESS_APPS, SUITE_TIERS } from './catalog';
 import './business.css';
 import Backdrop from '../fx/Backdrop';
 import { STORY } from '../fx/story';
-import sunrise from '../../assets/story/krishna-dawn.webp';
+import { doorway } from '../../journey/rooms';
+import { StarterLine } from '../../starter/StarterBand';
 import companyLogo from '../../assets/logo-software-orange.webp';
 
 // The opening screen: what we sell, all of it, as icons. Business apps on one side, the Suite in its three tiers on
@@ -38,10 +39,11 @@ export default function HomeHero() {
             <a className="biz-btn" href="#business-apps">See business apps</a>
             <a className="biz-btn biz-btn-soft" href="/prices/">See prices</a>
           </motion.div>
-          {/* phones are too narrow for the scene behind the words, so they get the whole picture on its own */}
-          <img className="home-sunrise" src={sunrise} alt="A shop owner opens his shutter at sunrise in front of a Krishna temple" width="1920" height="1280" />
+          {/* a narrow window has no room for the doorway beside the words, so it gets it whole, under them */}
+          <img className="home-sunrise" src={doorway.src} srcSet={doorway.srcSet} sizes="(max-width: 760px) 92vw, 720px" alt="A shop owner opens his shutter at sunrise in front of a Krishna temple" width="1600" height="1200" />
         </div>
 
+        <motion.div className="home-starter" {...rise(3)}><StarterLine /></motion.div>
         <div className="home-cat">
           <motion.div className="cat-panel cat-biz" {...rise(3)}>
             <div className="cat-head">

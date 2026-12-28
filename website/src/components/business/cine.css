@@ -1,0 +1,33 @@
+/* The shot between an app's icon and its place on the page (see flyTo.js). */
+.cine { position: fixed; inset: 0; z-index: 9999; overflow: hidden; cursor: pointer; outline: none; --brass: #E2B565; contain: strict; }
+.cine > *, .cine-rig > *, .cine-film > * { position: absolute; }
+.cine-dark { inset: 0; background: #140702; opacity: 0; }
+.cine-rig { inset: 0; }
+.cine-film { inset: 0; background: url(../../assets/rooms/grain.webp) 0 0 / 512px, #2B1108; background-blend-mode: soft-light, normal; overflow: hidden; will-change: clip-path; }
+.cine-shot { left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform; }
+.cine-shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* the page's own picture, laid over the room; its sides melt into the wide wall behind it */
+.cine-plate { transform-origin: 0 0; max-width: none; will-change: transform, opacity; }
+.cine-plate img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+img.cine-soft { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.is-pa .cine-plate img { -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); }
+.cine-shade { inset: 0; background: linear-gradient(90deg, rgba(20, 6, 0, .62), rgba(20, 6, 0, .2) 42%, transparent 62%); }
+.cine.is-pa .cine-shade { background: linear-gradient(270deg, rgba(20, 6, 0, .5), rgba(20, 6, 0, .16) 45%, transparent 64%); }
+/* a lamp carried past the lens: one long warm bar of light, once */
+.cine-sweep { top: -20%; bottom: -20%; left: 0; width: 46%; background: linear-gradient(90deg, transparent, rgba(255, 170, 80, .13) 38%, rgba(255, 214, 150, .26) 50%, rgba(255, 170, 80, .13) 62%, transparent); mix-blend-mode: screen; }
+.cine-edge { box-sizing: border-box; border: 2px solid var(--brass); box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .8); pointer-events: none; }
+.cine-name { left: 7vw; top: 50%; width: 46vw; transform: translateY(-50%); color: #FFF1DA; font-family: 'Plus Jakarta Sans', sans-serif; pointer-events: none; }
+.cine.is-pa .cine-name { left: 47vw; }
+.cine-spot { width: clamp(64px, 6.4vw, 104px); aspect-ratio: 1; margin-bottom: clamp(16px, 2.2vh, 28px); }
+.cine-line { overflow: hidden; }
+.cine-line > span { display: block; }
+.cine-name b { display: block; font-weight: 800; font-size: clamp(44px, 6.2vw, 116px); line-height: 1.2; letter-spacing: -.045em; text-shadow: 0 4px 40px rgba(20, 6, 0, .55); }
+.cine-name small { display: block; font-weight: 600; font-size: clamp(17px, 1.6vw, 28px); line-height: 1.35; color: #FFD9A0; margin-top: 2px; text-shadow: 0 2px 16px rgba(20, 6, 0, .7); }
+.cine-logo { left: 0; top: 0; transform-origin: 0 0; overflow: hidden; pointer-events: none; will-change: transform; }
+.cine-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-aspect-ratio: 1/1) {
+  .cine-shade, .cine.is-pa .cine-shade { background: linear-gradient(0deg, rgba(20, 6, 0, .86), rgba(20, 6, 0, .5) 30%, transparent 58%); }
+  .cine-name, .cine.is-pa .cine-name { left: 24px; right: 24px; width: auto; top: auto; bottom: 15vh; transform: none; }
+  .cine-name b { font-size: clamp(38px, 12vw, 84px); }
+  .cine-sweep { width: 90%; }
+}

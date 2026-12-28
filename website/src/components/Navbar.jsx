@@ -9,6 +9,7 @@ const navLinks = [
   { label: 'Suite', href: '#suite' },
   { label: 'All products', href: '#solutions' },
   { label: 'Magizhchi PA', href: '#product-pa' },
+  { label: 'Starter', href: '/starter/' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'Contact Us', href: '#contact' },
 ];
@@ -28,6 +29,7 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
+      className={`site-nav${scrolled ? ' is-on' : ''}`}
       style={{
         position: 'fixed',
         top: 0,
@@ -37,11 +39,11 @@ export default function Navbar() {
         padding: '0 24px',
         transition: 'all 0.3s ease',
         background: scrolled
-          ? 'rgba(255, 255, 255, 0.95)'
+          ? undefined
           : 'transparent',
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
+        backdropFilter: 'none',
         borderBottom: scrolled
-          ? '1px solid var(--border)'
+          ? '1px solid rgba(230, 184, 102, .5)'
           : '1px solid transparent',
       }}
     >
@@ -57,7 +59,7 @@ export default function Navbar() {
           <span className="nav-brand-badge"><img src={logoOrange} alt="" className="nav-brand-hop" style={{ height: 52, width: 52, display: 'block', borderRadius: '50%', boxShadow: '0 6px 16px -6px rgba(194,65,12,.55), 0 0 0 3px rgba(255,255,255,.9)' }} /><span className="nav-brand-floor" aria-hidden="true" /></span>
           <span className="nav-brand-name" style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
             <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 800, fontSize: 20, letterSpacing: '-0.02em', backgroundImage: 'linear-gradient(90deg, #F2601A, #E0401C)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>Magizhchi</span>
-            <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 12.5, letterSpacing: '0.16em', color: '#9A3412', textTransform: 'uppercase' }}>Software</span>
+            <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontWeight: 700, fontSize: 12.5, letterSpacing: '0.16em', color: '#FFD9A0', textTransform: 'uppercase' }}>Software</span>
           </span>
         </a>
 
@@ -68,23 +70,23 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               style={{
-                color: link.highlight ? '#FF6B1A' : '#0F172A',
+                color: link.highlight ? '#FFC46B' : '#FFEBCB',
                 textDecoration: 'none',
                 fontSize: 14,
                 fontWeight: link.highlight ? 800 : 600,
                 padding: '8px 16px',
                 borderRadius: link.highlight ? 20 : 8,
-                background: link.highlight ? 'rgba(255, 107, 26, 0.1)' : 'transparent',
-                border: link.highlight ? '1px solid rgba(255, 107, 26, 0.3)' : '1px solid transparent',
+                background: link.highlight ? 'rgba(255, 196, 107, .14)' : 'transparent',
+                border: link.highlight ? '1px solid rgba(255, 196, 107, .45)' : '1px solid transparent',
                 transition: 'all 0.2s',
               }}
               onMouseEnter={e => {
-                e.target.style.color = '#FF6B1A';
+                e.target.style.color = '#FFFFFF';
                 e.target.style.background = 'rgba(255,107,26,0.15)';
               }}
               onMouseLeave={e => {
-                e.target.style.color = link.highlight ? '#FF6B1A' : '#0F172A';
-                e.target.style.background = link.highlight ? 'rgba(255, 107, 26, 0.1)' : 'transparent';
+                e.target.style.color = link.highlight ? '#FFC46B' : '#FFEBCB';
+                e.target.style.background = link.highlight ? 'rgba(255, 196, 107, .14)' : 'transparent';
               }}
             >
               {link.label}
@@ -121,7 +123,7 @@ export default function Navbar() {
                 display: 'block',
                 width: 24,
                 height: 2,
-                background: '#FF6B1A',
+                background: '#FFD48A',
                 borderRadius: 2,
                 transformOrigin: 'center',
               }}
@@ -137,7 +139,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             style={{
-              background: 'rgba(255, 255, 255, 0.98)',
+              background: '#FFF6E8',
               borderTop: '1px solid var(--border)',
               padding: '16px 24px',
             }}
@@ -166,8 +168,10 @@ export default function Navbar() {
 
       <style>{`
         .nav-mobile-btn { display: none !important; }
+        .nav-desktop a { white-space: nowrap; }
+        @media (max-width: 1190px) { .nav-desktop { gap: 0 !important; } .nav-desktop a { padding: 8px 10px !important; } }
         .nav-sound-m { display: none; }
-        @media (max-width: 768px) {
+        @media (max-width: 1000px) {
           .nav-desktop { display: none !important; }
           .nav-mobile-btn { display: flex !important; }
           .nav-sound-m { display: inline-flex; }

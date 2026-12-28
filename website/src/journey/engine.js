@@ -4,6 +4,7 @@
 
 import { makeOpening } from './opening';
 import { oneByOne } from './steps';
+import { cinemaWorks, makeCinema } from './cinema';
 import { TRADES as LIST } from './data';
 
 export const END = 10.6;
@@ -34,7 +35,7 @@ export function startStory(root, onTrade, skip) {
     dawn: $('.jr-dawn'), heroshade: $('.jr-heroshade'), hero: $('.jr-hero'), inside: $('.jr-inside'),
     trades: $('.jr-trades'), wheel: $('.jr-wheel ul'),
     paper: $('.jr-paperfield'), bill: $('.jr-bill'), slot: $('.jr-billslot'), slip: $('.jr-slip'),
-    msg: $('.jr-msgfield'), phone: $('.jr-phone'), bubble: $('.jr-bubble'), big: $('.jr-bignumber'),
+    msg: $('.jr-msgfield'), phone: $('.jr-phone'), bubble: $('.jr-bubble'),
     street: $('.jr-street'), fronts: $('.jr-fronts'), row: $('.jr-row'), tools: $('.jr-tools'),
     night: $('.jr-night'), lamp: $('.jr-lamp'), glow: $('.jr-glow'), pa: $('.jr-pa'), clock: $('.jr-clock'),
   };
@@ -42,6 +43,15 @@ export function startStory(root, onTrade, skip) {
   const lines = $$('.jr-bill [data-line]');
   const photos = $$('[data-photo]'), names = $$('[data-name]'), minis = $$('[data-mini]');
   const caps = Object.fromEntries($$('.jr-cap').map((n) => [n.dataset.cap, n]));
+  // the rooms: pictures are fetched shortly before their turn; on a computer a canvas over them moves the camera
+  const wake = (n) => n?.parentNode.querySelectorAll('[data-set]').forEach((s) => { if (!s.srcset) s.srcset = s.dataset.set; });
+  const film = (layer, focus) => {
+    const pics = [...layer.querySelectorAll('.jr-pic img')];
+    const c = cinemaWorks() ? makeCinema(layer.querySelector('.jr-cinema'), pics, pics.map((n) => n.dataset.depth), focus) : null;
+    return { pics, show: c ? c.show : () => {}, stop: c ? c.stop : () => {} };
+  };
+  const films = { trades: film(el.trades), paper: film(el.paper, [0.5, 0.5]), msg: film(el.msg), street: film(el.street, [0.5, 0.5]), night: film(el.night, [0.26, 0.56]) };
+  const fronts = $$('[data-front]');
   const stops = {};
   const pt = {};
   let told = '', ready = -1;
@@ -86,24 +96,30 @@ export function startStory(root, onTrade, skip) {
     vis(el.trades, Math.min(seg(t, 0.84, 1.08), 1 - seg(t, 3.95, 4)));
     el.trades.style.transform = still ? 'none' : `scale(${lerp(1.18, 1, out(seg(t, 0.74, REST))).toFixed(4)})`;
     let at = 0;
+    if (t > 2.6) wake(films.paper.pics[0]);
+    if (t > 3.6) wake(films.msg.pics[0]);
+    if (t > 5) { wake(films.street.pics[0]); fronts.forEach(wake); }
+    if (t > 7) wake(films.night.pics[0]);
     photos.forEach((n, i) => {
       const k = i === 0 ? 1 : ease(seg(t, REST + (i - 0.92) * GAP, REST + (i - 0.08) * GAP));
       n.style.clipPath = k >= 1 ? 'none' : `inset(${((1 - k) * 100).toFixed(2)}% 0 0 0)`;
       n.style.visibility = k > 0 ? 'inherit' : 'hidden';
       at += i === 0 ? 0 : k;
     });
-    // have the next photographs unpacked before their turn, so none of them catches
-    if (t > 0.3 && Math.round(at) !== ready) {
+    // have the next rooms fetched and unpacked before their turn, so none of them catches
+    if (Math.round(at) !== ready) {
       ready = Math.round(at);
-      [ready - 1, ready + 1, ready + 2].forEach((i) => photos[i]?.decode().catch(() => {}));
+      [ready, ready + 1, ready + 2, ready - 1].forEach((i) => { if (photos[i]) { wake(photos[i]); photos[i].decode().catch(() => {}); } });
     }
     const lo = Math.floor(at), hi = Math.min(names.length - 1, lo + 1);
+    films.trades.show(lo, at - lo, t > 0.86 && t < 3.99);
     el.wheel.style.transform = `translateY(${-lerp(pt.nameTop[lo], pt.nameTop[hi], at - lo).toFixed(1)}px)`;
-    names.forEach((n, i) => { n.style.opacity = (i < at - 0.6 ? 0 : i <= at + 0.5 ? 1 : 0.45).toFixed(2); });
+    names.forEach((n, i) => { n.style.opacity = (i < at - 0.6 ? 0 : i <= at + 0.5 ? 1 : 0.42).toFixed(2); n.classList.toggle('is-now', Math.abs(i - at) <= 0.5); });
     cap(caps.trades, t, 1, 1.2, 3.6, 3.75);
 
     // the paper
     vis(el.paper, t > 3.55 && t < 5.95 ? 1 : 0);
+    films.paper.show(0, 0, t > 3.55 && t < 5.95);
     el.paper.style.transform = `translateY(${((1 - ease(seg(t, 3.55, 3.95))) * 100).toFixed(2)}%)`;
     const now = t < 4.8 ? 'finance' : t < 5.2 ? 'parking' : 'pawn';
     if (now !== told) { told = now; onTrade(now); }
@@ -125,8 +141,8 @@ export function startStory(root, onTrade, skip) {
     // the customer's phone
     const up = ease(seg(t, 5.55, 5.92));
     vis(el.msg, up > 0 && t < 7.2 ? 1 : 0);
+    films.msg.show(0, 0, up > 0 && t < 7.2);
     el.msg.style.transform = `translateY(${((1 - up) * 100).toFixed(2)}%)`;
-    el.big.style.transform = `translateX(${lerp(10, -14, seg(t, 5.55, 7.1)).toFixed(2)}%)`;
     vis(el.phone, t > 5.6 && t < 7.2 ? 1 : 0);
     el.phone.style.transform = still ? 'none' : `translateY(${((1 - out(seg(t, 5.6, 6.05))) * 90 + ease(seg(t, 6.78, 7.12)) * 40).toFixed(1)}vh)`;
     const bb = seg(t, 6.05, 6.2);
@@ -137,6 +153,7 @@ export function startStory(root, onTrade, skip) {
     // 4:00 PM: the Suite, a street of shops whose shutters go up one after another
     const st = ease(seg(t, 6.75, 7.12));
     vis(el.street, st > 0 && t < 9.2 ? 1 : 0);
+    films.street.show(0, 0, st > 0 && t < 9.2);
     el.street.style.transform = `translateY(${((1 - st) * 100).toFixed(2)}%)`;
     vis(el.fronts, st > 0 && t < 9.2 ? 1 : 0);
     el.fronts.style.transform = `translateY(${((1 - st) * 100).toFixed(2)}vh)`;
@@ -163,6 +180,7 @@ export function startStory(root, onTrade, skip) {
     // 8:30 PM: Magizhchi PA. The night opens like a ripple from the middle, the lamp takes the slip, then steps aside.
     const ring = ease(seg(t, 8.7, 9.12));
     vis(el.night, ring > 0 ? 1 : 0);
+    films.night.show(0, 0, ring > 0);
     el.night.style.clipPath = ring >= 1 ? 'none' : `circle(${(ring * pt.r * 0.62).toFixed(0)}px at 50% 55%)`;
     const lit = seg(t, 9.08, 9.3), aside = ease(seg(t, 9.36, 9.8));
     vis(el.lamp, seg(t, 8.84, 9.06));
@@ -198,10 +216,11 @@ export function startStory(root, onTrade, skip) {
   window.addEventListener('scroll', kick, { passive: true });
   window.addEventListener('resize', again);
   const steps = oneByOne(root, { still, count: TRADES, at: (i) => root.offsetTop + (REST + i * SCREEN) * unit() });
-  if (!skip) opening.close();
+  if (!skip && !root.classList.contains('is-film')) opening.close();
   document.fonts?.ready.then(again);
   return {
     play: opening.play,
+    film: opening.film,
     // straight to a chapter, without running past everything in between
     go: (t) => {
       steps.halt();
@@ -209,6 +228,6 @@ export function startStory(root, onTrade, skip) {
       cur = target(); draw(cur);
       if (!still) stage.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
     },
-    stop: () => { opening.stop(); steps.stop(); ro.disconnect(); window.removeEventListener('scroll', kick); window.removeEventListener('resize', again); if (raf) cancelAnimationFrame(raf); },
+    stop: () => { opening.stop(); Object.values(films).forEach((f) => f.stop()); steps.stop(); ro.disconnect(); window.removeEventListener('scroll', kick); window.removeEventListener('resize', again); if (raf) cancelAnimationFrame(raf); },
   };
 }

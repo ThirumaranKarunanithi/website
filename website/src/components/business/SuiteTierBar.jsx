@@ -1,12 +1,12 @@
 import { useRef } from 'react';
-import flyTo from './flyTo';
+import flyTo, { ready } from './flyTo';
 import { SUITE_TIERS } from './catalog';
 import './business.css';
 
 function Pill({ app }) {
   const ico = useRef(null);
   return (
-    <button type="button" className="tier-pill" onClick={() => flyTo(app.id, ico.current)}>
+    <button type="button" className="tier-pill" onPointerEnter={() => ready(app.id)} onClick={() => flyTo(app, ico.current)}>
       <span ref={ico} className="tier-pill-ico">
         {app.logo ? <img src={app.logo} alt="" /> : <span className="app-ico-mono" style={{ '--s': '28px' }}>{app.mono}</span>}
       </span>

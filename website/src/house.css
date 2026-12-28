@@ -1,0 +1,137 @@
+/* The full website in the same house as the home page: rooms behind the chapters, suede on the bars. */
+.site-nav.is-on, .site-foot { background: url(assets/rooms/grain.webp) 0 0 / 512px, #3A190B; background-blend-mode: soft-light, normal; }
+.site-nav.is-on { box-shadow: 0 18px 40px -22px rgba(20, 6, 0, .8); }
+.bd-room .bd-fields, .bd-room .bd-beams, .bd-room .bd-dust { display: none; }
+.bd-room .bd-scene-img { filter: none; }
+.bd-dark .bd-wash { background: linear-gradient(180deg, rgba(22, 9, 3, .5), rgba(22, 9, 3, .28) 40%, rgba(22, 9, 3, .4)); }
+/* cream words straight on a dark room; words on panels keep their own ink */
+[data-bd]:has(> .bd-dark) :is(.biz-head, .biz-next-head, .biz-next-item, .pc-intro, .why-intro, .enq-intro) :is(h1, h2, h3, p, .biz-soon),
+[data-bd]:has(> .bd-dark) :is(.biz-credits, .price-gst, h2.section-title), #pricing .biz-wrap > div > h3.biz-h3, #pricing .biz-wrap > h3.biz-h3 { color: #FFF1DA !important; text-shadow: 0 2px 20px rgba(20, 6, 0, .5); }
+#pricing .price-tabs .biz-tabs { background: rgba(255, 241, 218, .16); }
+#pricing .price-tabs .biz-tab { color: #FFEBCB; }
+#pricing .price-tabs .biz-tab[aria-selected="true"] { background: #FFE9C7; color: #1A0F08; }
+#vision .vision-grid > div:first-child :is(h2, p, div) { color: #FFF1DA !important; }
+#vision .section-tag { background: rgba(255, 196, 107, .14); border-color: rgba(230, 184, 102, .5); }
+
+.site-foot { border-top: 1px solid rgba(230, 184, 102, .5) !important; }
+.site-foot :is(p, h4, div, a) { color: #FFEBCB !important; }
+.site-foot h4 { color: #FFC46B !important; }
+.site-foot a:hover { color: #fff !important; }
+
+/* panels on a dark room are ivory card, not frosted glass */
+[data-bd]:has(> .bd-dark) .tier-bar > * { background: #FBF1E0; box-shadow: 0 0 0 1px rgba(217, 169, 81, .7), 0 24px 40px -28px rgba(20, 6, 0, .8); }
+/* on a phone the words stand on the bare suede at the left of each room */
+@media (max-width: 820px) { .bd-room .bd-scene-img { object-position: 14% 50% !important; } }
+
+/* ===== Every panel is upholstered (26-12): ivory suede for reading, each trade's own suede for its card, brass at the edges ===== */
+.cat-panel, .pc, .suite-card, .suite-step, .price-card, .price-picks, .price-extra, .why-panel, .enq-form, .biz-plan, .tier-bar-row,
+.cat-tier, .biz-app, .biz-bright .biz-app, .suite-map, .biz-bright .suite-map, .price-total, #pricing .price-total, #pricing .price-card.hot, .why-promise, .enq-reach, .day-clock, .day-clock.is-night,
+.biz-btn, .pc-btn, .enq-btn-wa {
+  background-image: url(assets/rooms/grain.webp); background-size: 512px; background-blend-mode: soft-light;
+}
+/* the ivory ones */
+.cat-panel, .pc, .suite-card, .biz-bright .suite-card, .suite-step, .biz-bright .suite-step, #pricing .price-card, .price-picks, #pricing .price-extra, .why-panel, .enq-form, [data-bd]:has(> .bd-dark) .tier-bar > *, .tier-bar-row {
+  background-color: #F1E2C9; box-shadow: 0 0 0 1px rgba(203, 153, 66, .75), inset 0 1px 0 rgba(255, 250, 238, .9), 0 34px 60px -34px rgba(40, 14, 0, .75);
+}
+.cat-panel { backdrop-filter: none; -webkit-backdrop-filter: none; } .cat-panel::after { display: none; }
+.cat-note, .cat-tier-name span, .pc-line { color: #5E4531; } .pc-lead, .pc-feats li, .why-text { color: #2B1A10; }
+.pc-name, .cat-title, .why-title, .enq-field > span, .enq-needs legend { color: #2A130A; }
+.pc-pic, .cat-biz .app-ico-photo .app-ico-tile { box-shadow: 0 0 0 2px #D9A951, 0 0 0 5px rgba(60, 26, 8, .16), 0 26px 36px -24px rgba(40, 14, 0, .8); }
+.pc-pic.is-room img { object-position: 50% 62%; }
+/* each tool is framed on what it is about */
+#product-forms .is-room img { object-position: 50% 14%; } #product-messenger .is-room img { object-position: 50% 24%; } #product-pay .is-room img { object-position: 50% 18%; }
+#product-id .is-room img { object-position: 50% 38%; } #product-meet .is-room img, #product-maillook .is-room img, #product-data .is-room img { object-position: 50% 32%; } #product-provider .is-room img { object-position: 50% 84%; }
+.cat-biz .app-ico-photo .app-ico-name { color: #2A130A; }
+.app-ico-photo .app-ico-status { background: #FBF1E0; color: #1B6B3A; }
+
+/* the three shelves of the Suite: deep orange, aubergine and midnight teal suede, the logos as they are */
+.cat-tier { padding: 18px 18px 16px; margin-top: 14px; box-shadow: inset 0 0 0 1px rgba(230, 184, 102, .55), 0 22px 34px -26px rgba(30, 8, 0, .9); }
+.cat-tier.tier-assistant { background-color: #A83C0A; } .cat-tier.tier-departments { background-color: #43203F; } .cat-tier.tier-tools { background-color: #143F47; }
+.cat-tier .cat-tier-name { color: #FFD48A; } .cat-tier .cat-tier-name span, .cat-tier .app-ico-tag { color: #F6DFC2; } .cat-tier .app-ico { color: #FFF4E4; }
+.cat-tier .app-ico:focus-visible { outline-color: #FFD48A; }
+.cat-tier .app-ico-tile { box-shadow: 0 0 0 1px rgba(230, 184, 102, .7), 0 16px 24px -12px rgba(0, 0, 0, .75); }
+
+/* a trade's card: its own suede, cream words, ivory price tags */
+.biz-bright .biz-app {
+  --ink: #FFF4E4; --ink-soft: #F3DEC4; background-color: var(--card); box-shadow: 0 0 0 1px rgba(230, 184, 102, .7), 0 50px 80px -44px rgba(20, 4, 0, .95);
+}
+.biz-app .biz-app-name { color: #FFF4E4; }
+.biz-app .biz-plan, .biz-bright .biz-plan { --ink: #2A130A; --ink-soft: #5E4531; background-color: #F6E9D2; box-shadow: 0 0 0 1px rgba(217, 169, 81, .8), 0 18px 24px -18px rgba(0, 0, 0, .8); }
+.biz-app .biz-plan-price { color: #A83C0A; }
+.biz-app .biz-btn { background-color: #F3B94E; color: #2A130A; } .biz-app .biz-btn:hover { background-color: #FFCB66; }
+.biz-app .biz-btn-ghost, .biz-app .biz-btn-ghost:hover { background-color: rgba(255, 236, 206, .14); color: #FFF1DA; box-shadow: inset 0 0 0 1px rgba(230, 184, 102, .65); }
+.biz-app .biz-tabs { background: rgba(0, 0, 0, .26); } .biz-app .biz-tab[aria-selected="true"] { background: #F6E3C0; color: #2A130A; }
+.biz-app .biz-btn:focus-visible, .biz-app .biz-tab:focus-visible { outline-color: #FFD48A; }
+.biz-app-stage { box-shadow: inset 0 0 0 1px rgba(230, 184, 102, .5); }
+/* the rooms are lit and graded already: no second grade over them */
+.stage-is-photo .stage-kb { filter: none; } .stage-is-photo .stage-grade, .stage-is-photo .stage-grain, .stage-is-photo .stage-leak { display: none; }
+.stage-is-photo .stage-vignette { background: linear-gradient(to top, rgba(20, 6, 0, .28), transparent 30%); }
+
+/* the Suite's round table */
+.biz-bright .suite-map { background-image: url(assets/rooms/grain.webp), radial-gradient(60% 60% at 50% 45%, #6B2F62 0%, #43203F 60%, #2A1228 100%); background-size: 512px, auto; background-blend-mode: soft-light, normal; background-color: #43203F; box-shadow: 0 0 0 1px #D9A951, 0 50px 80px -40px rgba(40, 10, 30, .8); }
+.biz-bright .suite-line { stroke: rgba(240, 196, 118, .38); } .biz-bright .suite-line.on { stroke: #F6B73C; } .biz-bright .suite-pulse { fill: #FFE1A3; }
+.biz-bright .suite-core-name { color: #FFE1A3; } .biz-bright .suite-core .stage { box-shadow: 0 0 0 3px #E2B565, 0 24px 40px -14px rgba(0, 0, 0, .8); }
+.biz-bright .suite-node { box-shadow: 0 0 0 1px rgba(230, 184, 102, .8), 0 14px 22px -10px rgba(0, 0, 0, .8); }
+.biz-bright .suite-node:hover, .biz-bright .suite-node[aria-pressed="true"] { box-shadow: 0 0 0 3px #F6B73C, 0 18px 30px -8px rgba(0, 0, 0, .8); }
+.biz-bright .suite-label, .biz-bright .suite-step-app { color: #8A3208; } #suite.biz-bright { --gold: #8A3208; --tint: #8A3208; }
+.biz-bright .suite-step::after { background: linear-gradient(90deg, #C7430E, #E9B04A); }
+#suite .biz-chip { background: rgba(42, 19, 10, .1); color: #3A2114; } #suite .biz-chip[aria-pressed="true"] { background: #43203F; color: #FFEBCB; }
+
+/* buttons: orange suede with a lit edge */
+.biz-btn, .pc-btn, .enq-btn-wa { box-shadow: inset 0 1px 0 rgba(255, 236, 206, .45), 0 14px 20px -14px rgba(40, 10, 0, .9); }
+
+/* prices */
+#pricing .price-card.hot { background-color: #B8430C; color: #FFF4E4; }
+#pricing .price-total { background-color: #43203F; } #pricing .price-total .price-num { color: #FFD48A; }
+#pricing .price-table { background: #FBF3E4; box-shadow: 0 0 0 1px rgba(203, 153, 66, .75), 0 34px 60px -34px rgba(40, 14, 0, .75); } #pricing .price-table th { background: #EBD8B8; } #pricing .price-table th, #pricing .price-table td { border-bottom-color: #E6D2B0; }
+#pricing .price-pick { background: #FBF3E4; border-color: #D9BE8E; } #pricing .price-pick[aria-pressed="true"] { background: #FFE3BD; border-color: #C7430E; }
+
+/* why us, and how to reach us */
+.why-promise { background-color: #3A190B; } .why-promise footer { color: #FFC46B; }
+.enq-reach { background-color: #A83C0A; box-shadow: 0 0 0 1px rgba(230, 184, 102, .75), 0 34px 60px -34px rgba(40, 14, 0, .85); }
+.enq-reach .enq-reach-title, .enq-reach .enq-row-value { color: #FFF4E4; } .enq-reach .enq-row-label { color: #FFD48A; } .enq-reach .enq-company { color: #F6DFC2; } .enq-reach .enq-row:hover { background: rgba(255, 236, 206, .14); }
+.enq-field input, .enq-field textarea { background: #FFFAF0; border-color: #DFC79C; }
+
+/* the day clock */
+.day-clock, .day-clock.is-night { background-color: #3A190B; color: #FFEBCB; box-shadow: inset 0 0 0 1px rgba(230, 184, 102, .5), 0 14px 30px -14px rgba(20, 6, 0, .7); }
+.day-clock .dc-time { color: #F6B73C; } .day-clock .dc-arc { stroke: rgba(246, 183, 60, .5); } .day-clock .dc-horizon { stroke: rgba(255, 235, 203, .35); }
+#vision .vision-grid img { aspect-ratio: 1; object-fit: cover; object-position: 50% 70%; }
+#suite .biz-h2, #suite .biz-h3 { color: #2A130A; } #suite .biz-lead, #suite .suite-detail > .biz-text { color: #3A2114; }
+.enq-chip { background: #FBF3E4; color: #3A2114; box-shadow: 0 0 0 1px #DFC79C; } .enq-chip.is-on { background: #3A190B; color: #FFEBCB; box-shadow: 0 0 0 1px #3A190B; }
+.enq-btn-wa:disabled { background-color: #E0CBA8; color: #6E5640; box-shadow: none; }
+.cat-biz .app-ico-photo .app-ico-tile img:not(.app-ico-badge) { object-position: 50% 34% !important; }
+.pc-btn-quiet { background-color: #FBF3E4; }
+.bd-chapter { background: url(assets/rooms/grain.webp) 0 0 / 512px, #3A190B !important; background-blend-mode: soft-light, normal; color: #FFEBCB !important; box-shadow: inset 0 0 0 1px rgba(230, 184, 102, .5), 0 14px 30px -14px rgba(20, 6, 0, .7) !important; } .bd-chapter b, .bd-chapter strong, .bd-chapter span:first-child { color: #F6B73C !important; }
+#vision .vision-grid > div:last-child > div:first-child { border: 0 !important; box-shadow: 0 0 0 2px #D9A951, 0 50px 80px -40px rgba(0, 0, 0, .9) !important; }
+.bd-chapter-title { color: #FFEBCB !important; }
+/* second buttons: ivory suede */
+.biz-btn-soft, .biz-btn-soft:hover, #suite .biz-btn-ghost, #suite .biz-btn-ghost:hover, #pricing .price-card .biz-btn-ghost, #pricing .price-card .biz-btn-ghost:hover { background-color: #FBEBCF; color: #2A130A; box-shadow: 0 0 0 1px #D9A951, 0 14px 20px -14px rgba(40, 10, 0, .7); }
+.biz-app-stage .stage-kb, .suite-core .stage-kb { object-position: 50% 26% !important; }
+
+/* ===== The first screen (27-12): words on the suede, the doorway bare beside them. Nothing is laid over the picture. ===== */
+.home-hero { background: #7A2F10; }
+.home-hero .bd-scene { inset: -16px -26px; }
+.home-hero .bd-scene-img { animation: none; }
+.home-hero .bd-wash { background: linear-gradient(90deg, rgba(48, 14, 0, .42), rgba(48, 14, 0, .3) 26%, rgba(48, 14, 0, 0) 45%); }
+.home-hero .bd-vignette, .home-hero .bd-fields, .home-hero .bd-flare { display: none; }
+.home-hero .bd-scene-img { object-position: 100% 46% !important; }
+.home-top { text-align: left; width: min(720px, 36vw); min-height: calc(100svh - 104px); display: flex; flex-direction: column; justify-content: center; margin: 0 0 40px calc(5vw - max(24px, (100vw - 1200px) / 2)); padding-bottom: 34px; }
+.home-brand { flex-direction: row; gap: 16px; margin: 0 0 20px; }
+.home-brand-hop { width: 72px; height: 72px; } .home-brand-floor { display: none; }
+.home-brand-name { margin: 0; color: #FFF1DA; font-size: 20px; } .home-brand-name span { color: #F6D9B4; font-size: 14px; }
+.home-h1 { color: #FFF4E2; font-size: clamp(34px, 3.55vw, 62px); line-height: 1.07; margin-bottom: 18px; filter: none; text-shadow: 0 2px 18px rgba(40, 10, 0, .45); }
+.home-h1 span { color: #FFCB66; white-space: nowrap; }
+.home-sub { color: #FFECD2; max-width: 33vw; font-size: clamp(16px, 1.32vw, 22px); font-weight: 500; line-height: 1.52; margin: 0 0 26px; text-shadow: 0 1px 10px rgba(40, 10, 0, .4); }
+.home-actions { justify-content: flex-start; }
+.home-actions .biz-btn:not(.biz-btn-soft) { background-color: #F3B94E; color: #2A130A; } .home-actions .biz-btn:not(.biz-btn-soft):hover { background-color: #FFCB66; }
+.home-actions .biz-btn:focus-visible { outline: 3px solid #FFF1DA; outline-offset: 3px; }
+@media (max-width: 1100px), (max-aspect-ratio: 17/10) {
+  .home-hero .bd { display: none; }
+  .home-hero { background: url(assets/rooms/grain.webp) 0 0 / 512px, linear-gradient(180deg, #7E3010, #9A3D12 40%, #6E290D); background-blend-mode: soft-light, normal; }
+  .home-top { width: auto; max-width: 720px; min-height: 0; margin: 0 auto 44px; padding: 0; align-items: center; text-align: center; }
+  .home-brand { justify-content: center; text-align: left; } .home-actions { justify-content: center; }
+  .home-h1 { font-size: clamp(27px, 8.6vw, 58px); } .home-sub { margin-inline: auto; max-width: 620px; }
+  .home-sunrise { display: block; width: 100%; max-width: 720px; height: auto; border-radius: 18px; margin: 30px auto 0; box-shadow: 0 0 0 2px #D9A951, 0 40px 60px -34px rgba(30, 8, 0, .9); }
+}
+.site-nav .snd-btn { color: #FFEBCB; background: rgba(255, 196, 107, .16); box-shadow: inset 0 0 0 1px rgba(255, 196, 107, .45); }
+@media (min-width: 1560px) { .day-clock { top: auto; bottom: 22px; transform: none; } } /* clear of the picture */

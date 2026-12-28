@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import logoForms from '../assets/logo-magizhchi-forms.webp';
+import { PHONE, sendEnquiry, tenDigits } from './enquiry';
 
 // "Tell us your trade": the answers go to the "Website enquiries" form in Magizhchi Forms, the same door the
-// Contact form uses. That form belongs to the Magizhchi Software vertical, and Forms makes each answer a CRM lead.
-// The field names are shared with the other Magizhchi websites: change them only together.
-const FORMS_IN = 'https://form.magizhchi.software/in/vtg2y97rzc';
-const PHONE = '+91 79049 96609';
+// Contact form uses (enquiry.js).
 const TRADES = ['Pawnbroking', 'Daily Finance', 'Car Parking', 'Marketing Agency', 'Jewellery', 'Restaurant', 'Supermarket', 'Academy', 'Dental clinic', 'Logistics', 'Hotel'];
 const SHOPS = ['1', '2 to 5', '6 or more'];
 const EMPTY = { name: '', phone: '', business: '', city: '', other: '', note: '', _honey: '' };
@@ -26,7 +24,7 @@ export default function TradeForm({ open, onClose, about, from = 'Tell us your t
     if (!open && d.open) d.close();
   }, [open]);
 
-  const digits = f.phone.replace(/\D/g, '').slice(-10);
+  const digits = tenDigits(f.phone);
   const mine = trade === 'Another trade' ? f.other.trim() : trade;
   const missing = f.name.trim().length < 2 ? 'your name' : digits.length !== 10 ? 'a 10-digit mobile number' : !mine ? 'your trade' : '';
 
@@ -36,14 +34,10 @@ export default function TradeForm({ open, onClose, about, from = 'Tell us your t
     e.preventDefault();
     if (missing || state === 'sending') return;
     setState('sending');
-    const body = { site: 'magizhchi.software', name: f.name.trim(), business: f.business.trim(), city: f.city.trim(),
-      phone: `+91 ${digits}`, email: '', wants: mine, mode: about?.mode || '', plan: about?.plan || '', branches: shops, cycle: about?.cycle || '', price_shown: about?.price || '',
-      note: f.note.trim(), sent_by: from, _honey: f._honey };
-    try {
-      const res = await fetch(FORMS_IN, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
-      const out = await res.json().catch(() => ({}));
-      if (res.ok && out.ok === true) setState('sent'); else { setWhy(res.status === 429 && out.error ? out.error : ''); setState('failed'); }
-    } catch { setWhy(''); setState('failed'); }
+    const out = await sendEnquiry({ name: f.name.trim(), business: f.business.trim(), city: f.city.trim(), phone: `+91 ${digits}`,
+      wants: mine, mode: about?.mode || '', plan: about?.plan || '', branches: shops, cycle: about?.cycle || '', price_shown: about?.price || '',
+      note: f.note.trim(), sent_by: from, _honey: f._honey });
+    setWhy(out.why || ''); setState(out.ok ? 'sent' : 'failed');
   };
 
   const chips = (label, list, value, pick) => (

@@ -3,7 +3,10 @@ import { STORY } from './fx/story';
 import { motion } from 'framer-motion';
 import { useInView } from '../hooks/useInView';
 import logoMagizhchi from '../assets/logo-magizhchi-orange.webp';
-import visionImage from '../assets/vision_future.webp';
+import { upright } from '../journey/rooms';
+import oldVision from '../assets/vision_future.webp';
+
+const visionImage = upright('id').src || oldVision;
 
 export default function Vision() {
   const [ref, inView] = useInView(0.02);
@@ -102,7 +105,7 @@ export default function Vision() {
             }}>
               <img 
                 src={visionImage} 
-                alt="Visionary Future" 
+                alt="One tall golden key on a round stage in an orange and ivory suede hall" 
                 style={{
                   width: '100%',
                   height: 'auto',

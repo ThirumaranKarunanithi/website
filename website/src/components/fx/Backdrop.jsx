@@ -102,7 +102,7 @@ function useDust(canvasRef, mood) {
  * @param strength how much of the photograph shows through the wash (0..1)
  * @param flare   a sun flare (the dawn chapter)
  */
-export default function Backdrop({ mood = 'dawn', scene, focus = '50% 50%', chapter, strength = 0.42, flare = false, beams = true }) {
+export default function Backdrop({ mood = 'dawn', scene, sceneSet, dark = false, focus = '50% 50%', chapter, strength = 0.42, flare = false, beams = true }) {
   const m = MOODS[mood] || MOODS.dawn;
   const root = useRef(null);
   const canvas = useRef(null);
@@ -119,14 +119,14 @@ export default function Backdrop({ mood = 'dawn', scene, focus = '50% 50%', chap
   }, [chapter]);
 
   const vars = {
-    '--bd-wash': m.wash, '--bd-a': m.a, '--bd-b': m.b, '--bd-light': m.light, '--bd-vig': m.vig,
+    '--bd-wash': dark ? '22,9,3' : m.wash, '--bd-a': m.a, '--bd-b': m.b, '--bd-light': m.light, '--bd-vig': m.vig,
     '--bd-show': strength,
   };
   return (
-    <div ref={(el) => { root.current = el; nearRef.current = el; }} className={`bd bd-${mood}`} style={vars} aria-hidden="true">
+    <div ref={(el) => { root.current = el; nearRef.current = el; }} className={`bd bd-${mood}${sceneSet ? ' bd-room' : ''}${dark ? ' bd-dark' : ''}`} style={vars} aria-hidden="true">
       {scene && (
         <div className="bd-scene">
-          {near && <img className="bd-scene-img" src={scene} alt="" style={{ objectPosition: focus }} decoding="async" />}
+          {near && <img className="bd-scene-img" src={scene} srcSet={sceneSet} sizes="110vw" alt="" style={{ objectPosition: focus }} decoding="async" />}
         </div>
       )}
       <div className="bd-wash" />

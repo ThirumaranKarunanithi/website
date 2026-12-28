@@ -1,12 +1,9 @@
 // Everything we sell, in one list: the business apps for each trade, then the Suite in three tiers
 // (the assistant on top, one app per department, then the tools every department uses).
 // Each entry's id is the element its details live in, so an icon can fly there.
-import pawn from '../../assets/trades/in-pawn.webp';
-import finance from '../../assets/trades/in-finance.webp';
+import { upright } from '../../journey/rooms';
 import logoFinance from '../../assets/logo-daily-finance.webp';
-import parking from '../../assets/trades/parking-3d.webp';
 import logoParking from '../../assets/logo-parking.webp';
-import agency from '../../assets/trades/agency-3d.webp';
 import logoAgency from '../../assets/logo-agency.webp';
 import logoPa from '../../assets/logo-magizhchi-pa.webp';
 import logoMeet from '../../assets/logo-magizhchi-meet.webp';
@@ -16,7 +13,6 @@ import logoMail from '../../assets/logo-magizhchi-maillook.webp';
 import logoBox from '../../assets/logo-magizhchi-box.webp';
 import logoData from '../../assets/logo-magizhchi-data.webp';
 import logoId from '../../assets/logo-magizhchi-id.webp';
-import logoDb from '../../assets/logo-db-communicator.webp';
 import logoBooks from '../../assets/suite/books.webp';
 import logoPeople from '../../assets/suite/people.webp';
 import logoManager from '../../assets/suite/manager.webp';
@@ -24,11 +20,13 @@ import logoMarketing from '../../assets/suite/marketing.webp';
 import logoMessenger from '../../assets/suite/messenger.webp';
 import logoProvider from '../../assets/suite/provider.webp';
 
+const tile = (name) => { const p = upright(name); return { photo: p.src, photoSet: p.srcSet }; };
+
 export const BUSINESS_APPS = [
-  { id: 'app-pawn', focus: '50% 50%', name: 'Pawnbroking', photo: pawn, status: 'Live' },
-  { id: 'app-finance', focus: '50% 50%', name: 'Daily Finance', photo: finance, badge: logoFinance, status: 'Live' },
-  { id: 'app-parking', focus: '50% 50%', name: 'Car Parking', photo: parking, badge: logoParking, status: 'Live' },
-  { id: 'app-agency', focus: '50% 60%', name: 'Marketing Agency', photo: agency, badge: logoAgency, status: 'Live' },
+  { id: 'app-pawn', focus: '50% 50%', name: 'Pawnbroking', line: 'Loans against gold and silver', ...tile('pawn'), status: 'Live' },
+  { id: 'app-finance', focus: '50% 50%', name: 'Daily Finance', line: 'Daily collection loans', ...tile('finance'), badge: logoFinance, status: 'Live' },
+  { id: 'app-parking', focus: '50% 50%', name: 'Car Parking', line: 'For car parks that rent by the month', ...tile('parking'), badge: logoParking, status: 'Live' },
+  { id: 'app-agency', focus: '50% 60%', name: 'Marketing Agency', line: 'For digital marketing agencies', ...tile('agency'), badge: logoAgency, status: 'Live' },
 ];
 
 export const SUITE_TIERS = [

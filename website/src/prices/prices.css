@@ -98,3 +98,21 @@
   .pr-singles li { grid-template-columns: 44px 1fr auto; gap: 12px; } .pr-singles img { width: 44px; height: 44px; }
   .pr-one { max-width: 9.5em; }
 }
+
+/* the same suede as the home page */
+.pr-top { max-width: calc(1320px - 2 * clamp(0px, 2vw, 24px)); margin: 14px auto 0; width: calc(100% - 28px); padding: 7px 10px; border-radius: 18px; color: #FFEBCB; background: url(../assets/rooms/grain.webp) 0 0 / 512px, #3A190B; background-blend-mode: soft-light, normal; box-shadow: inset 0 0 0 1px rgba(230, 184, 102, .5), 0 18px 40px -22px rgba(20, 6, 0, .7); }
+.pr-top .pr-home { background: none; color: #FFEBCB; border-radius: 12px; } .pr-top .pr-home:hover { background: rgba(255, 214, 150, .16); }
+.pr-tabs img { object-position: 78% 50%; }
+.pr-counts { background: url(../assets/rooms/grain.webp) 0 0 / 512px, #3A190B; background-blend-mode: soft-light, normal; box-shadow: inset 0 0 0 1px rgba(230, 184, 102, .5); }
+/* the plans stand on suede; the table under them stays plain, so the figures stay easy to read */
+.pr { background: #FBF3E4; }
+.pr-table thead th:not(:first-child), .pr-bundles, .pr-bundles [data-hot], .pr-trades button, .pr-switch { background-image: url(../assets/rooms/grain.webp); background-size: 512px; background-blend-mode: soft-light; }
+.pr-table thead th:not(:first-child) { background-color: #EFDDBE; } .pr-table thead [data-k='b']:not(:first-child) { background-color: #E9A93C; }
+.pr-table tbody [data-k='b'] { background: #F8E8C9; }
+.pr-bundles { background-color: #EFDDBE; box-shadow: 0 0 0 1px #D9A951, 0 40px 60px -40px rgba(40, 14, 0, .7); } .pr-bundles [data-hot] { background-color: #E9A93C; }
+.pr-switch, .pr-trades button { background-color: #EBD6B2; }
+.pr-tabs button { box-shadow: 0 0 0 1px #D9A951, 0 22px 30px -22px rgba(40, 14, 0, .8); }
+
+@media (min-width: 901px) { .pr-tabs { grid-template-columns: repeat(7, 1fr); } .pr-tabs span { font-size: 17px; } }
+.pr-bundles a.jr-btn { text-align: center; }
+@media (max-width: 900px) { .pr-tabs button:last-child { grid-column: 1 / -1; } }

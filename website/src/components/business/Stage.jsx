@@ -15,7 +15,7 @@ const DUST = Array.from({ length: 12 }, (_, i) => ({
   drift: ((i % 5) - 2) * 10,
 }));
 
-export default function Stage({ children, photo, focus = '50% 50%', light = '#FFB04A', room = '#2A1206', label, tall = false, tilt = true, dest = false }) {
+export default function Stage({ children, photo, photoSet, focus = '50% 50%', light = '#FFB04A', room = '#2A1206', label, tall = false, tilt = true, dest = false }) {
   const ref = useRef(null);
   const [rot, setRot] = useState({ rx: 0, ry: 0 });
   const [live, setLive] = useState(false);
@@ -49,14 +49,14 @@ export default function Stage({ children, photo, focus = '50% 50%', light = '#FF
       ref={ref}
       className={`stage${photo ? ' stage-is-photo' : ''}${live ? ' is-live' : ''}${tall ? ' stage-tall' : ''}`}
       role="img"
-      data-fly-dest={dest ? '' : undefined}
+      data-fly-pic={dest ? '' : undefined}
       aria-label={label}
       style={{ '--light': light, '--room': room }}
     >
       {photo ? (
         <>
           <div ref={nearRef} className="stage-photo" style={{ transform: `translate3d(${rot.ry * 0.9}px, ${-rot.rx * 0.9}px, 0) scale(1.1)` }}>
-            {near && <img className="stage-kb" src={photo} alt="" decoding="async" style={{ objectPosition: focus }} />}
+            {near && <img className="stage-kb" src={photo} srcSet={photoSet} sizes={photoSet ? '(max-width: 1024px) 96vw, 640px' : undefined} alt="" decoding="async" style={{ objectPosition: focus }} />}
           </div>
           <div className="stage-leak" />
           <div className="stage-sweep" />

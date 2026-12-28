@@ -1,6 +1,6 @@
 // Interface sounds, made in the browser with Web Audio (no sound files to download).
-// Glass ticks on hover, a soft tap on press, a whoosh with a stereo sweep when an icon flies, and a bell with a
-// low thump when it lands. A short generated room reverb gives them air. On by default, muted with the bar
+// Glass ticks on hover, a soft tap on press, a low swell when the camera goes into an app's room, and a
+// soft chord when it comes to rest. A short generated room reverb gives them air. On by default, muted with the bar
 // switch (remembered). Browsers only allow sound after the visitor's first tap or key, so nothing plays before.
 
 const KEY = 'mz-sound';
@@ -106,6 +106,19 @@ const SOUNDS = {
     const base = 392 * Math.pow(2, (Math.max(5, Math.min(21, hour)) - 13) / 24);
     tone(base, { type: 'triangle', gain: 0.04, decay: 0.7, verb: 1.3, pan: -0.2 });
     tone(base * 1.5, { type: 'sine', gain: 0.035, decay: 0.9, at: 0.12, verb: 1.4, pan: 0.2 });
+  },
+  cine(dur = 1.8) { // the camera goes in: a low swell under slow air, and a soft open fifth when the room is full
+    const t = ctx.currentTime, s = noise(dur + 0.2), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = 'lowpass'; f.Q.value = 0.6; f.frequency.setValueAtTime(160, t); f.frequency.exponentialRampToValueAtTime(1500, t + dur * 0.42); f.frequency.exponentialRampToValueAtTime(220, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.1, t + dur * 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); out(g, 0.9); s.start(t); s.stop(t + dur + 0.1);
+    tone(55, { gain: 0.13, attack: dur * 0.42, decay: dur * 0.75, verb: 0.5 });
+    tone(110, { type: 'triangle', gain: 0.035, attack: dur * 0.42, decay: dur * 0.7, verb: 1 });
+    [[220, -0.3], [330, 0.3], [440, 0]].forEach(([fq, pan], i) => tone(fq, { gain: 0.022, attack: 0.35, decay: 1.5, at: dur * 0.42 + i * 0.07, verb: 1.6, pan }));
+  },
+  settle() { // the room comes to rest
+    tone(73, { gain: 0.14, attack: 0.03, decay: 0.55, glide: 0.72, verb: 0.3 });
+    [[440, 0.022], [659.3, 0.016], [880, 0.008]].forEach(([fq, gn], i) => tone(fq, { gain: gn, attack: 0.03, decay: 1.5 - i * 0.2, at: 0.04 + i * 0.03, verb: 1.6, pan: i % 2 ? 0.25 : -0.25 }));
   },
   land() { // a bell with a low thump under it
     tone(86, { gain: 0.16, attack: 0.006, decay: 0.32, glide: 0.6, verb: 0 });

@@ -9,7 +9,9 @@ a { color: inherit; }
 .jr { position: relative; }
 .jr-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #1E0F07; }
 .jr-layer { position: absolute; inset: 0; will-change: transform, opacity; }
-.jr-layer > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.jr-pic, .jr-pic img, .jr-cinema { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.jr-pic img { object-fit: cover; object-position: 72% 56%; }
+.jr-cinema { opacity: 0; }
 .is-measuring .jr-phone, .is-measuring .jr-fronts, .is-measuring .jr-row, .is-measuring .jr-lamp, .is-measuring .jr-wheel ul { transform: none !important; }
 
 /* 6:00 AM: the opening shot, one world the size of the shop photograph (1536 x 1024) */
@@ -83,8 +85,7 @@ a { color: inherit; }
 /* 9:30 AM: the trades */
 .jr-inside { background: #1E0F07; }
 .jr-trades { background: #1A0B04; }
-.jr-trades > img { position: absolute; left: 30%; width: 70%; }
-.jr-trades::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #1A0B04 30%, rgba(26,11,4,.62) 44%, rgba(26,11,4,0) 62%); }
+.jr-trades::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,6,2,.46), rgba(14,6,2,.24) 34%, rgba(14,6,2,0) 54%); }
 .jr-cap-trades { color: #FFE9C7; top: 17vh; width: min(56vw, 860px); }
 .jr-cap-trades h2 { font-size: clamp(24px, 2.3vw, 36px); letter-spacing: -.02em; }
 .jr-wheel { height: 58vh; margin-top: 3vh; overflow: hidden; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
@@ -212,8 +213,7 @@ a { color: inherit; }
   .jr-cap { width: auto; right: var(--edge); left: var(--edge); }
   .jr-cap p { margin-top: 12px; font-size: 17px; }
   .jr-cap-trades { width: auto; right: 0; top: auto; bottom: 9vh; }
-  .jr-trades > img { left: 0; width: 100%; height: 74%; }
-  .jr-trades::after { background: linear-gradient(0deg, #1A0B04 27%, rgba(26,11,4,.72) 42%, rgba(26,11,4,0) 60%); }
+  .jr-trades::after { background: linear-gradient(0deg, rgba(14,6,2,.9) 20%, rgba(14,6,2,.66) 40%, rgba(14,6,2,0) 58%); }
   .jr-wheel { height: 27vh; margin-top: 1vh; }
   .jr-wheel li { font-size: clamp(36px, 10.6vw, 78px); gap: 12px; }
   .jr-wheel em { font-size: 15px; padding: 5px 11px; }
@@ -333,9 +333,8 @@ a { color: inherit; }
 /* ===== The orange room (25-12): Magizhchi orange and ivory, the same room as Magizhchi ID ===== */
 /* 8:30 PM: PA's lamp stands in the dark alcove of the orange room */
 .jr-night { background: #7a2a08; }
-.jr-night picture, .jr-room { position: absolute; inset: 0; width: 100%; height: 100%; }
-.jr-room { object-fit: cover; object-position: 0% 50%; }
 .jr-glow { display: none; }
+@media (min-width: 1100px) and (min-height: 761px) { .jr-lamp { width: min(42vw, 70vh); left: calc(2vw + 4vh); top: 21.2vh; } } /* its petals stay under the light of the alcove */
 .jr-pa { color: #FFF4E4; text-shadow: 0 2px 18px rgba(70, 18, 0, .45); }
 .jr-pa h2 span { color: #FFE2B0; }
 .jr-wishes button { background: rgba(70, 20, 2, .55); color: #FFF4E4; }
@@ -354,14 +353,125 @@ a { color: inherit; }
 .jr-end .jr-btn-soft { background: rgba(70, 20, 2, .35); color: #FFF4E4; box-shadow: inset 0 0 0 1px rgba(255, 240, 220, .55); }
 
 /* how to reach us: Magizhchi orange lacquer, ivory words */
-.jr-reach { background: linear-gradient(176deg, #d9580f, #b8430a); color: #FFF4E4; }
+.jr-reach { color: #FFF4E4; }
 .jr-reach dt { color: #FFE2B0; }
 .jr-reach dl div { border-bottom-color: rgba(255, 244, 228, .3); }
 
 @media (max-width: 820px) {
-  .jr-room { object-position: 50% 30%; }
   .jr-end { align-items: end; }
   .jr-end > picture img { object-position: 50% 20%; }
   .jr-end::before { background: linear-gradient(0deg, rgba(110, 32, 2, .92), rgba(110, 32, 2, .55) 45%, rgba(110, 32, 2, 0) 70%); }
   .jr-end > div { max-width: none; padding-bottom: 0; }
 }
+
+/* ===== The house (26-12): every part of the story is a room, and the bars wear its suede ===== */
+/* suede: one grey tile of nap laid softly into the bar's own colour, which stays as it is */
+.jr-nav, .jr-front, .jr-reach, .jr-prices, .jr-clock, .jr-slip { background-image: url(../assets/rooms/grain.webp); background-size: 512px; background-blend-mode: soft-light; }
+.jr-nav { top: 14px; left: var(--edge); right: var(--edge); padding: 6px 8px; gap: 2px; border-radius: 18px; background-color: #3A190B; box-shadow: inset 0 0 0 1px rgba(230, 184, 102, .5), 0 18px 40px -18px rgba(20, 6, 0, .7); }
+.jr-nav a { background: none; color: #FFEBCB; padding: 12px 16px; border-radius: 12px; }
+.jr-nav a:hover { background: rgba(255, 214, 150, .16); color: #fff; }
+.jr-nav .jr-brand:hover { background: none; }
+.jr-clock { background-color: #3A190B; color: #FFEBCB; box-shadow: inset 0 0 0 1px rgba(230, 184, 102, .5), 0 14px 30px -14px rgba(20, 6, 0, .7); }
+.jr-clock b { color: var(--gold); }
+
+.jr-cap-trades h2, .jr-wheel li, .jr-cap-next { text-shadow: 0 2px 26px rgba(12, 4, 0, .45); }
+.jr-wheel em { opacity: 0; transition: opacity .3s; } .jr-wheel .is-now em { opacity: 1; }
+.jr-paperfield { background: #C98A24; } .jr-msgfield { background: #A8380A; } .jr-street { background: #E9D8BC; }
+.jr-paperfield .jr-pic img, .jr-street .jr-pic img { object-position: 50% 50%; }
+.jr-bignumber { color: #FFD9B0; opacity: .13; }
+.jr-bill { box-shadow: 0 50px 90px -30px rgba(50, 20, 0, .75), 0 6px 18px rgba(50, 20, 0, .25); }
+
+/* the five fronts: suede in each department's own colour, a brass line round the window */
+.jr-front { background-image: linear-gradient(155deg, rgba(255,240,215,.2), rgba(255,240,215,0) 38%, rgba(20,4,0,.34)), url(../assets/rooms/grain.webp); background-size: auto, 512px; background-blend-mode: normal, soft-light; background-color: var(--c); border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255, 224, 170, .4), 0 40px 46px -26px rgba(60, 26, 0, .7); }
+.jr-window { border-radius: 8px; box-shadow: 0 0 0 2px #E2B565; }
+.jr-window picture { position: absolute; inset: 0; } .jr-window img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* the price doors open into the same rooms */
+.jr-prices { background-color: #F3E3C8; }
+.jr-prices a { box-shadow: 0 0 0 1px #D9A951, 0 30px 44px -26px rgba(60, 26, 0, .6); }
+.jr-prices img { object-position: 76% 50%; }
+.jr-prices li:nth-child(5) img { object-position: 50% 40%; }
+.jr-reach { background-color: #C24A0C; }
+.jr-night { background: #1c0803; } .jr-night .jr-pic img { object-position: 26% 56%; }
+
+@media (max-width: 820px) {
+  .jr-pic img { object-position: 50% 40%; }
+  .jr-night .jr-pic img { object-position: 50% 30%; }
+  .jr-nav { top: 8px; left: 10px; right: 10px; border-radius: 16px; padding: 3px 6px; }
+  .jr-nav a { padding: 10px 12px; } .jr-nav .jr-brand { padding: 3px 4px; } .jr-nav .jr-brand img { width: 38px; height: 38px; }
+  .jr-paperfield .jr-pic img, .jr-street .jr-pic img { object-position: 50% 30%; }
+}
+
+/* words on the honey wall */
+.jr-cap-bill { color: #FFF1DA; text-shadow: 0 2px 22px rgba(40, 16, 0, .55); }
+.jr-cap-bill .jr-pick { background: rgba(40, 17, 6, .55); box-shadow: inset 0 0 0 1px rgba(230, 184, 102, .4); text-shadow: none; }
+.jr-cap-bill .jr-pick button { color: #FFEBCB; } .jr-cap-bill .jr-pick button[aria-pressed="true"] { background: #FFE9C7; color: var(--ink); }
+.jr-paperfield::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40, 16, 0, .42), rgba(40, 16, 0, .12) 42%, rgba(40, 16, 0, 0) 60%); }
+@media (max-width: 820px) { .jr-paperfield::after { background: linear-gradient(180deg, rgba(40, 16, 0, .5), rgba(40, 16, 0, .16) 40%, rgba(40, 16, 0, 0) 60%); } }
+
+/* ===== The opening (26-12): one room in two lights, a suede shutter with the name in brass ===== */
+.jr-shoppic { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 24.15% 20.02%, 75.85% 20.02%, 75.85% 71.58%, 24.15% 71.58%, 24.15% 20.02%); }
+/* the picture fits the doorway exactly, so its brass lines meet the ones in the room; the roll itself is 1% wider each side for the shake */
+.jr-roll .jr-slats { inset: 0 auto auto calc(100% / 102); width: calc(10000% / 102); height: 100%; }
+.jr-roll { background: #3a0d08; box-shadow: 0 16px 26px rgba(0, 0, 0, .5); }
+
+/* ===== Nothing stands in front of the room's own things: the bill hangs between the lamp and the flowers, the phone stands on the stone stage ===== */
+.jr-billslot { left: 58.4%; right: 14%; top: 14.5vh; bottom: 6vh; }
+.jr-stage { --ih: max(100svh, 56.25vw); --iw: max(100vw, 177.78svh); }
+.jr-phone {
+  --ph: min(68svh, 33vw); --stand: calc((100svh - var(--ih)) * .56 + var(--ih) * .785); --mid: calc((100vw - var(--iw)) * .72 + var(--iw) * .742);
+  right: auto; top: calc(var(--stand) - var(--ph)); left: calc(var(--mid) - var(--ph) * .29); height: var(--ph); width: calc(var(--ph) * .58); padding: calc(var(--ph) * .018); border-radius: calc(var(--ph) * .085);
+  background: linear-gradient(120deg, #F3CF8A, #A8712A 22%, #F7DDA2 48%, #8C5A1E 74%, #E9BE72); box-shadow: 0 calc(var(--ph) * .03) calc(var(--ph) * .05) calc(var(--ph) * -.02) rgba(40, 8, 0, .85), 0 calc(var(--ph) * .1) calc(var(--ph) * .16) calc(var(--ph) * -.06) rgba(50, 12, 0, .8);
+}
+.jr-screen { border-radius: calc(var(--ph) * .068); padding: 0 calc(var(--ph) * .024); box-shadow: 0 0 0 calc(var(--ph) * .007) #1A0E08; }
+.jr-chat-head { margin: 0 calc(var(--ph) * -.024) calc(var(--ph) * .026); padding: calc(var(--ph) * .05) calc(var(--ph) * .035) calc(var(--ph) * .022); font-size: clamp(14px, calc(var(--ph) * .03), 22px); }
+.jr-chat-head i { width: calc(var(--ph) * .062); height: calc(var(--ph) * .062); }
+.jr-phone .jr-stop { height: calc(var(--ph) * .085); }
+.jr-bubble { font-size: clamp(14px, calc(var(--ph) * .0325), 24px); line-height: 1.45; padding: calc(var(--ph) * .024) calc(var(--ph) * .03); }
+@media (max-width: 820px) {
+  .jr-stage { --ih: max(100svh, 153.33vw); --iw: max(100vw, 65.2svh); }
+  .jr-phone { --ph: 41svh; --stand: calc((100svh - var(--ih)) * .4 + var(--ih) * .795); --mid: 50vw; margin-left: 0; }
+  .jr-billslot { left: 13%; right: 13%; top: 41vh; bottom: 11vh; }
+}
+.jr-btn-soft { background: #FBEBCF; box-shadow: 0 0 0 1px #D9A951; }
+.jr-chat-head { white-space: nowrap; } @media (max-width: 820px) { .jr-chat-head { font-size: 13px; gap: 7px; } .jr-chat-head i { width: 24px; height: 24px; font-size: 13px; } .jr-bubble { font-size: 13.5px; } }
+/* each front has its own shutter: suede in the department's colour, brass between the slats; the bill's slip hangs from the card's foot, clear of the picture */
+.jr-minishutter { background: repeating-linear-gradient(180deg, #E9BE72 0 1px, rgba(0, 0, 0, .5) 1px 3px, rgba(255, 238, 208, .2) 6px, rgba(255, 238, 208, 0) 13px, rgba(10, 2, 0, .42) 21px), url(../assets/rooms/grain.webp) 0 0 / 512px; background-color: color-mix(in srgb, var(--c) 82%, #2A0D05); background-blend-mode: normal, soft-light; }
+.jr-minishutter b { height: 10px; background: linear-gradient(#F7DDA2, #B47A2E 55%, #6A3F12); }
+.jr-front { position: relative; }
+.jr-front .jr-stop { position: absolute; left: 10%; right: 10%; bottom: -24px; height: 42px; }
+@media (min-width: 821px) and (max-height: 760px) {
+  .jr-cap-suite { top: 104px; } .jr-pa { top: 104px; }
+  .jr-fronts { top: 30vh; height: 49vh; } .jr-front > p { min-height: 2.8em; }
+}
+@media (min-width: 821px) and (max-height: 760px) { .jr-wheel li { font-size: clamp(42px, 5.8vw, 92px); gap: 14px; } .jr-wheel em { font-size: 15px; padding: 5px 11px; } }
+@media (min-width: 1100px) and (min-height: 761px) { .jr-cap-suite h2 { font-size: clamp(34px, 3.8vw, 74px); } .jr-fronts { top: 29vh; height: 53vh; } }
+.jr-cap-suite p { text-shadow: 0 0 5px #E6D6BB, 0 0 9px #E6D6BB, 0 0 14px #E6D6BB; }
+.jr-front .jr-stop { bottom: -35px; }
+@media (max-width: 820px) { .jr-phone { --ph: 44svh; } .jr-chat-head { font-size: 12.5px; gap: 6px; } }
+/* on a phone the longest trade and its badge fit side by side */
+@media (max-width: 820px) { .jr-wheel li { font-size: clamp(33px, 10vw, 78px); gap: 10px; } .jr-wheel em { font-size: 15px; padding: 5px 10px; } }
+/* on a tablet the lamp fills its alcove */
+@media (min-width: 600px) and (max-width: 820px) and (min-height: 900px) { .jr-lamp { width: 40vh; margin-left: -20vh; top: 13vh; } }
+
+/* ===== The opening film (27-12): the page's own shop lies under its last frame ===== */
+.jr-film { position: absolute; display: block; object-fit: fill; transition: opacity .55s ease; }
+.jr-film.is-over { opacity: 0; }
+/* once the shutter is up, its foot is part of the room's picture, in the room's morning light */
+.is-film .jr-roll, .no-shutter .jr-roll { visibility: hidden; }
+.is-film .jr-shoppic, .no-shutter .jr-shoppic { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 24.15% 23.1%, 75.85% 23.1%, 75.85% 71.58%, 24.15% 71.58%, 24.15% 23.1%); }
+/* first the shop alone; the words, their shade, the menu and the clock come together afterwards */
+.jr ~ .jr-nav { transition: opacity .8s ease, translate .9s cubic-bezier(.2, .8, .2, 1); }
+.jr:not(.is-open) ~ .jr-nav { opacity: 0; translate: 0 -24px; pointer-events: none; }
+.jr:not(.is-open) .jr-clock { opacity: 0; translate: 0 24px; }
+.is-open:not(.no-shutter) .jr-heroshade { animation: jr-shade 1.5s ease backwards; }
+@keyframes jr-shade { from { opacity: 0; } }
+
+/* Magizhchi Starter beside the Business Suite, and its own door among the prices */
+.jr-tostarter { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; padding: 6px 18px 6px 7px; border-radius: 14px; background: #FFFDF7; box-shadow: 0 0 0 1px #D9A951; font-weight: 700; font-size: 17px; text-decoration: none; color: var(--ink); }
+.jr-tostarter:hover { background: #FFE9CC; } .jr-tostarter img { width: 34px; height: 34px; }
+/* on phones the shop fronts need this room; the Starter section follows the story */
+@media (max-width: 820px), (max-height: 700px) { .jr-tostarter { display: none; } }
+.jr-prices li:nth-child(5) img { object-position: 76% 50%; } .jr-prices li:nth-child(6) img { object-position: 50% 40%; }
+@media (min-width: 821px) { .jr-prices ul { grid-template-columns: repeat(12, 1fr); } .jr-prices li { grid-column: span 3; } .jr-prices li:nth-child(n+5) { grid-column: span 4; } }
+@media (max-width: 820px) { .jr-prices li:last-child { grid-column: 1 / -1; } }

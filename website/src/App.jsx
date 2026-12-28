@@ -8,6 +8,7 @@ import WhyUs from './components/WhyUs';
 import ContactUs from './components/ContactUs';
 import Footer from './components/Footer';
 import BusinessApps from './components/business/BusinessApps';
+import StarterBand from './starter/StarterBand';
 import SuiteConnect from './components/business/SuiteConnect';
 import Pricing from './components/business/Pricing';
 import Effects from './components/fx/Effects';
@@ -42,6 +43,7 @@ function App() {
       <main>
         <HomeHero />
         <BusinessApps />
+        <StarterBand />
         <SuiteConnect />
         <CurrentSolution />
         <Pricing />

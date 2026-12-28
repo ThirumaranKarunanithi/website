@@ -1,0 +1,23 @@
+/* Magizhchi Starter shown on the other pages: its own ivory room and orange, whatever page it stands in. */
+.sb, .sb-line { color: #2A130A; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.sb { position: relative; display: grid; align-items: center; min-height: min(100svh, 940px); overflow: hidden; background: #FBF1E0; scroll-snap-align: start; }
+.sb picture, .sb picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; }
+.sb > div { position: relative; width: min(39vw, 610px); margin-left: clamp(20px, 6vw, 96px); padding: 110px 0 80px; }
+.sb h2 { font-size: clamp(34px, 3.9vw, 62px); line-height: 1.06; letter-spacing: -.035em; font-weight: 800; margin: 0; text-wrap: balance; color: #2A130A; }
+.sb h2 span { display: block; color: #B8400A; }
+.sb p { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; font-weight: 500; margin: 20px 0 0; color: #2A130A; }
+.sb .sb-small { font-size: 16px; font-weight: 600; margin-top: 14px; }
+.sb-two { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.sb-btn { display: inline-block; padding: 15px 24px; border-radius: 999px; font-weight: 700; font-size: 17px; line-height: 1.3; text-align: center; text-decoration: none; white-space: nowrap; color: #fff; background: linear-gradient(180deg, #D9560F, #B8400A); box-shadow: inset 0 1px 0 #FFC79A99, 0 14px 22px -14px #7A2C06; }
+.sb-btn:hover { background: #A33906; color: #fff; }
+.sb-soft { color: #2A130A; background: linear-gradient(180deg, #FFFEFB, #FBEEDD); box-shadow: 0 0 0 1px #D9B074, 0 14px 22px -16px #7A2C06; } .sb-soft:hover { color: #2A130A; background: #FFE9CC; }
+.sb-line { display: flex; align-items: center; gap: 16px; padding: 18px 26px 18px 18px; border-radius: 30px; background: url(../assets/starter/ivory.webp) 0 0 / 512px, #FFFAF1; box-shadow: 0 0 0 1px #D9B074, 0 40px 60px -44px #5A2C08; }
+.sb-line > div { flex: 1; display: grid; gap: 3px; } .sb-line b { font-size: 24px; font-weight: 800; letter-spacing: -.02em; } .sb-line span { font-size: 17px; line-height: 1.45; font-weight: 500; }
+@media (max-width: 1020px) { .sb-line { flex-wrap: wrap; } .sb-line > div { flex: 1 1 60%; } }
+@media (max-width: 820px) {
+  .sb { min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
+  .sb > div { order: 1; width: auto; margin: 0; padding: 84px clamp(20px, 6vw, 96px) 28px; }
+  .sb picture { order: 2; position: static; } .sb picture img { position: static; height: auto; aspect-ratio: 1.12; }
+  .sb-two .sb-btn { flex: 1 1 100%; }
+  .sb-line { padding: 18px; border-radius: 24px; } .sb-line .sb-btn { flex: 1 1 100%; } .sb-line img { width: 60px; height: 60px; } .sb-line b { font-size: 21px; } .sb-line span { font-size: 16px; }
+}

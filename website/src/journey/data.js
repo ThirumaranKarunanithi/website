@@ -1,20 +1,5 @@
 // What the story shows. Every step is something the apps do today; people and amounts are a sample.
-import pawn from '../assets/trades/in-pawn.webp';
-import finance from '../assets/trades/in-finance.webp';
-import parking from '../assets/trades/parking-3d.webp';
-import agency from '../assets/trades/agency-3d.webp';
-import jewellery from '../assets/trades/in-jewellery.webp';
-import restaurant from '../assets/trades/in-restaurant.webp';
-import retail from '../assets/trades/in-retail.webp';
-import academy from '../assets/trades/in-academy.webp';
-import dental from '../assets/trades/in-dental.webp';
-import logistics from '../assets/trades/in-logistics.webp';
-import hotel from '../assets/trades/next-lobby.webp';
-import marketingPhoto from '../assets/apps-photos/marketing.webp';
-import crmPhoto from '../assets/apps-photos/crm.webp';
-import booksPhoto from '../assets/apps-photos/books.webp';
-import peoplePhoto from '../assets/story/noon.webp';
-import managerPhoto from '../assets/apps-photos/manager.webp';
+import { room, portrait } from './rooms';
 import logoMarketing from '../assets/suite/marketing.webp';
 import logoCrm from '../assets/logo-crm.webp';
 import logoBooks from '../assets/suite/books.webp';
@@ -30,25 +15,25 @@ import logoProvider from '../assets/suite/provider.webp';
 import logoId from '../assets/logo-magizhchi-id.webp';
 
 export const TRADES = [
-  { name: 'Pawnbroking', live: true, photo: pawn, focus: '50% 50%' },
-  { name: 'Daily Finance', live: true, photo: finance, focus: '35% 50%' },
-  { name: 'Car Parking', live: true, photo: parking, focus: '70% 50%' },
-  { name: 'Marketing Agency', live: true, photo: agency, focus: '30% 50%' },
-  { name: 'Jewellery', photo: jewellery, focus: '45% 50%' },
-  { name: 'Restaurant', photo: restaurant, focus: '50% 50%' },
-  { name: 'Supermarket', photo: retail, focus: '40% 50%' },
-  { name: 'Academy', photo: academy, focus: '75% 50%' },
-  { name: 'Dental clinic', photo: dental, focus: '45% 50%' },
-  { name: 'Logistics', photo: logistics, focus: '30% 50%' },
-  { name: 'Hotel', photo: hotel, focus: '60% 50%' },
+  { name: 'Pawnbroking', live: true, room: room('pawn') },
+  { name: 'Daily Finance', live: true, room: room('finance') },
+  { name: 'Car Parking', live: true, room: room('parking') },
+  { name: 'Marketing Agency', live: true, room: room('agency') },
+  { name: 'Jewellery', room: room('jewellery') },
+  { name: 'Restaurant', room: room('restaurant') },
+  { name: 'Supermarket', room: room('retail') },
+  { name: 'Academy', room: room('academy') },
+  { name: 'Dental clinic', room: room('dental') },
+  { name: 'Logistics', room: room('logistics') },
+  { name: 'Hotel', room: room('hotel') },
 ];
 
 export const FRONTS = [
-  { name: 'Marketing', logo: logoMarketing, photo: marketingPhoto, line: 'Makes your reels and posts', color: '#C2255C', focus: '35% 50%' },
-  { name: 'CRM', logo: logoCrm, photo: crmPhoto, line: 'Follows up every enquiry', color: '#1D4ED8', focus: '48% 50%' },
-  { name: 'Books', logo: logoBooks, photo: booksPhoto, line: 'Keeps the accounts, GST ready', color: '#15703A', focus: '52% 50%' },
-  { name: 'People', logo: logoPeople, photo: peoplePhoto, line: 'Attendance, leave and salary', color: '#0F766E', focus: '55% 50%' },
-  { name: 'Manager', logo: logoManager, photo: managerPhoto, line: 'Every branch on one screen', color: '#A34A07', focus: '10% 45%', stop: true },
+  { name: 'Marketing', logo: logoMarketing, photo: portrait('marketing'), line: 'Makes your reels and posts', color: '#C2255C' },
+  { name: 'CRM', logo: logoCrm, photo: portrait('crm'), line: 'Follows up every enquiry', color: '#1D4ED8' },
+  { name: 'Books', logo: logoBooks, photo: portrait('books'), line: 'Keeps the accounts, GST ready', color: '#15703A' },
+  { name: 'People', logo: logoPeople, photo: portrait('people'), line: 'Attendance, leave and salary', color: '#0F766E' },
+  { name: 'Manager', logo: logoManager, photo: portrait('manager'), line: 'Every branch on one screen', color: '#A34A07', stop: true },
 ];
 
 export const TOOLS = [

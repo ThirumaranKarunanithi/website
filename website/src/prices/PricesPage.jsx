@@ -3,12 +3,9 @@ import TradeForm from '../journey/TradeForm';
 import { APPS, BUNDLES, SINGLES } from './data';
 import { FEATURES } from './features';
 import logo from '../assets/logo-software-orange.webp';
-import pawn from '../assets/trades/in-pawn.webp';
-import finance from '../assets/trades/in-finance.webp';
-import parking from '../assets/trades/parking-3d.webp';
-import agency from '../assets/trades/agency-3d.webp';
-import suite from '../assets/story/noon.webp';
-import custom from '../assets/story/growth.webp';
+import { room, portrait } from '../journey/rooms';
+import { STAGES, phonesWord } from '../starter/words';
+import starter from '../assets/starter/room-welcome-wide-1280.webp';
 import logoPa from '../assets/logo-magizhchi-pa.webp';
 import logoCrm from '../assets/logo-crm.webp';
 import logoBooks from '../assets/suite/books.webp';
@@ -26,6 +23,8 @@ import logoMail from '../assets/logo-magizhchi-maillook.webp';
 import '../journey/journey.css';
 import './prices.css';
 
+const [pawn, finance, parking, agency, custom] = ['pawn', 'finance', 'parking', 'agency', 'end'].map((n) => room(n).small), suite = portrait('manager').src;
+
 // Every price in one place: a tab for each business app, one for the Business Suite, one for a custom app.
 // /prices/?app=finance opens that tab, so a price card can be sent to one customer.
 
@@ -34,7 +33,7 @@ const LOGOS = { pa: logoPa, crm: logoCrm, books: logoBooks, people: logoPeople, 
 const TABS = [
   { id: 'pawn', name: 'Pawnbroking', photo: pawn }, { id: 'finance', name: 'Daily Finance', photo: finance },
   { id: 'parking', name: 'Car Parking', photo: parking }, { id: 'agency', name: 'Marketing Agency', photo: agency },
-  { id: 'suite', name: 'Business Suite', photo: suite }, { id: 'custom', name: 'Custom app', photo: custom },
+  { id: 'starter', name: 'Starter', photo: starter }, { id: 'suite', name: 'Business Suite', photo: suite }, { id: 'custom', name: 'Custom app', photo: custom },
 ];
 const PLANS = [['g', 'Gamma', 'One counter, starting out'], ['b', 'Beta', 'A busy shop with staff'], ['a', 'Alpha', 'Branches and accounts']];
 const WHO = { parking: { g: 'Up to 10 bays', b: '11 to 200 bays', a: 'More bays, or more car parks' }, agency: { g: 'A freelancer', b: 'An agency with a team', a: 'A bigger agency, with branches' } };
@@ -148,6 +147,31 @@ function SuitePrices({ onAsk }) {
   );
 }
 
+/** Magizhchi Starter: the words and prices of its own website, in English. */
+function StarterPrices() {
+  const [yearly, setYearly] = useState(true);
+  return (
+    <div>
+      <div className="pr-line">
+        <div><h2>Magizhchi Starter</h2><p>The best solution for all your needs: every enquiry in one list, for any business. 14 days free, no card.</p></div>
+        <div className="pr-switches"><Switch label="Billing" options={[[true, 'Yearly, 2 months free'], [false, 'Monthly']]} value={yearly} pick={setYearly} /></div>
+      </div>
+      <div className="pr-bundles">
+        {STAGES.map((s) => (
+          <section key={s.id} data-hot={s.open || undefined}>
+            <h3>{s.name}</h3>
+            <strong>{inr(yearly ? s.year : s.month)}</strong><span className="pr-unit">{yearly ? 'a year' : 'a month'}</span>
+            <p>{s.who[1]}. Each other branch {inr(yearly ? s.otherYear : s.other[0])} {yearly ? 'a year' : 'a month'}.</p>
+            <ul>{[...s.has, phonesWord(s.phones)].map((x) => <li key={x[1]}>{x[1]}</li>)}</ul>
+            {s.open ? <a className="jr-btn" href="/starter/?trial">Start 14 days free</a> : <a className="jr-btn jr-btn-soft" href="/starter/#plans">Opens soon</a>}
+          </section>
+        ))}
+      </div>
+      <p className="pr-note">No setup charge. The free days are for one business each. See how it works on the <a href="/starter/">Starter website</a>.</p>
+    </div>
+  );
+}
+
 const NEXT = ['Jewellery', 'Restaurant', 'Supermarket', 'Academy', 'Dental clinic', 'Logistics', 'Hotel', 'Another trade'];
 const COUNTS = [
   ['The work it does', 'How many jobs the app must do: bills, stock, bookings, staff, reports.'],
@@ -180,7 +204,7 @@ export default function PricesPage() {
   const app = APPS.find((a) => a.id === tab);
 
   useEffect(() => {
-    document.title = `${TABS.find((t) => t.id === tab).name} prices | Magizhchi Software`;
+    document.title = `${tab === 'starter' ? 'Magizhchi ' : ''}${TABS.find((t) => t.id === tab).name} prices | Magizhchi Software`;
     const u = new URL(window.location.href); u.searchParams.set('app', tab); window.history.replaceState(null, '', u);
   }, [tab]);
   const onKey = (e) => {
@@ -206,6 +230,7 @@ export default function PricesPage() {
         </div>
         <div id="pr-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
           {app && <AppPrices key={app.id} app={app} onAsk={setAbout} />}
+          {tab === 'starter' && <StarterPrices />}
           {tab === 'suite' && <SuitePrices onAsk={setAbout} />}
           {tab === 'custom' && <CustomPrices onAsk={setAbout} />}
         </div>

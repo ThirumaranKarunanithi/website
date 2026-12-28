@@ -3,12 +3,9 @@ import { STORY } from '../fx/story';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Stage from './Stage';
-import pawnPhoto from '../../assets/trades/in-pawn.webp';
-import financePhoto from '../../assets/trades/in-finance.webp';
+import { upright } from '../../journey/rooms';
 import financeLogo from '../../assets/logo-daily-finance.webp';
-import parkingPhoto from '../../assets/trades/parking-3d-tall.webp';
 import parkingLogo from '../../assets/logo-parking.webp';
-import agencyPhoto from '../../assets/trades/agency-3d-tall.webp';
 import agencyLogo from '../../assets/logo-agency.webp';
 
 import './business.css';
@@ -20,16 +17,18 @@ const rise = (i = 0) => ({
   transition: { duration: 0.6, delay: i * 0.08, ease: [0.2, 0.7, 0.2, 1] },
 });
 
+const shown = (name) => { const p = upright(name); return { photo: p.src, photoSet: p.srcSet }; };
+
 const LIVE = [
   {
     key: 'pawn',
-    card: '#FFF3DD', tint: '#B45309',
+    card: '#571318', tint: '#FFC46B',
     name: 'Pawnbroking',
     line: 'Loans against gold and silver: bills, interest, renewals, part payments, auctions and the day close, in Tamil and English.',
-    photo: pawnPhoto, focus: '50% 50%',
+    ...shown('pawn'), focus: '50% 50%',
     light: '#FFC46B',
     room: '#2A0A10',
-    label: 'Gold being weighed at a gold loan counter',
+    label: "A strongroom in dark red suede: a round brass vault door, a jeweller's scale and gold on the counter",
     start: { online: ['Start online', 'https://pawnbroking.magizhchi.software/start.html?mode=on'], offline: ['Order offline', 'https://pawnbroking.magizhchi.software/start.html?mode=off'] },
     prices: 'https://pawnbroking.magizhchi.software/pricing.html',
     modes: {
@@ -65,13 +64,13 @@ const LIVE = [
   },
   {
     key: 'finance',
-    card: '#E3F6EF', tint: '#0F766E',
+    card: '#0E3F31', tint: '#FFC46B',
     name: 'Daily Finance',
     line: 'Daily collection loans, with weekly and monthly coming soon: collection lines, the collector\'s round, missed payments and the day close.',
-    photo: financePhoto, focus: '50% 50%', logo: financeLogo,
+    ...shown('finance'), focus: '50% 50%', logo: financeLogo,
     light: '#7CE7D6',
     room: '#08211E',
-    label: 'A daily collection paid in cash at a finance office',
+    label: "A collection room in deep green suede with brass deposit drawers, cash and the day's book",
     start: { online: ['Start online', 'https://dailyfinance.magizhchi.software/signup.html?mode=on'], offline: ['Order offline', 'https://dailyfinance.magizhchi.software/signup.html?mode=off'] },
     prices: 'https://dailyfinance.magizhchi.software/pricing.html',
     modes: {
@@ -109,13 +108,13 @@ const LIVE = [
   },
   {
     key: 'parking',
-    card: '#E8EEFA', tint: '#1D4FA3',
+    card: '#123F49', tint: '#FFC46B',
     name: 'Car Parking',
     line: 'Car parks that rent bays by the month: a live map of every bay, move in with deposit, monthly bills paid to your own UPI, and a gate phone that knows every car.',
-    photo: parkingPhoto, focus: '50% 50%', logo: parkingLogo,
+    ...shown('parking'), focus: '50% 50%', logo: parkingLogo,
     light: '#FFC46B',
     room: '#0A1526',
-    label: 'A car in a softly lit car park with a polished stone floor',
+    label: "A private garage in petrol suede with a gold car on a ring of light",
     start: { online: ['Start online', 'https://carparking.magizhchi.software/app/'] },
     demo: 'https://carparking.magizhchi.software/demo/',
     prices: 'https://carparking.magizhchi.software/#prices',
@@ -139,13 +138,13 @@ const LIVE = [
   {
     // "Talk to us" instead of "Start online" until choosing a plan is part of its sign-up.
     key: 'agency',
-    card: '#F1EAFE', tint: '#5B21B6',
+    card: '#3B1C73', tint: '#FFC46B',
     name: 'Marketing Agency',
     line: 'Magizhchi Agency is for digital marketing agencies: every client\'s leads, posts, approvals, reports and GST bills in one place.',
-    photo: agencyPhoto, focus: '50% 60%', logo: agencyLogo,
+    ...shown('agency'), focus: '50% 60%', logo: agencyLogo,
     light: '#FFC46B',
     room: '#1C0A45',
-    label: 'Three small shops, the Magizhchi Agency flower and a phone showing a reel',
+    label: "A violet studio with a wall of posts, a camera and the Magizhchi Agency flower on its stage",
     talk: 'Marketing Agency',
     prices: '/prices/?app=agency',
     modes: {
@@ -176,12 +175,12 @@ function LiveApp({ app, index }) {
   return (
     <motion.article id={`app-${app.key}`} className="biz-app" style={{ '--card': app.card, '--tint': app.tint }} {...rise(index)} aria-labelledby={`biz-${app.key}`}>
       <div className="biz-app-stage">
-        <Stage photo={app.photo} focus={app.focus} light={app.light} room={app.room} label={app.label} tall dest />
+        <Stage photo={app.photo} photoSet={app.photoSet} focus={app.focus} light={app.light} room={app.room} label={app.label} tall dest />
       </div>
       <div className="biz-app-body">
         <div>
           <div className="biz-app-title">
-            {app.logo && <img className="biz-app-logo" src={app.logo} alt={`${app.name} logo`} width="56" height="56" />}
+            {app.logo && <img data-fly-dest className="biz-app-logo" src={app.logo} alt={`${app.name} logo`} width="56" height="56" />}
             <h3 className="biz-app-name" id={`biz-${app.key}`}>{app.name}</h3>
           </div>
           {app.soon && <p className="biz-soon" style={{ margin: '10px 0 0' }}>{app.soon}</p>}

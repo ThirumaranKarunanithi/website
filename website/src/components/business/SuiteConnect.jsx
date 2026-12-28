@@ -3,8 +3,7 @@ import { STORY } from '../fx/story';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Stage from './Stage';
-import pawnPhoto from '../../assets/trades/in-pawn.webp';
-import financePhoto from '../../assets/trades/in-finance.webp';
+import { upright } from '../../journey/rooms';
 import logoPa from '../../assets/logo-magizhchi-pa.webp';
 import logoId from '../../assets/logo-magizhchi-id.webp';
 import logoBox from '../../assets/logo-magizhchi-box.webp';
@@ -97,8 +96,8 @@ const LINK_DF = {
 };
 
 const CENTRES = {
-  pawn: { name: 'Pawnbroking', photo: pawnPhoto, light: '#FFC46B', room: '#2A0A10' },
-  finance: { name: 'Daily Finance', photo: financePhoto, light: '#7CE7D6', room: '#08211E' },
+  pawn: { name: 'Pawnbroking', photo: upright('pawn').src, light: '#FFC46B', room: '#2A0A10' },
+  finance: { name: 'Daily Finance', photo: upright('finance').src, light: '#7CE7D6', room: '#08211E' },
 };
 
 const FLOW = [

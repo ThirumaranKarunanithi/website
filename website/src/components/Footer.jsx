@@ -3,9 +3,7 @@ import logoOrange from '../assets/logo-software-orange.webp';
 
 export default function Footer() {
   return (
-    <footer style={{
-      background: 'linear-gradient(135deg, #FFFFFF 0%, #FFF7ED 100%)',
-      borderTop: '1px solid rgba(255, 107, 26, 0.15)',
+    <footer className="site-foot" style={{
       padding: '60px 24px 32px',
     }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
@@ -126,7 +124,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div style={{
-          borderTop: '1px solid rgba(15, 23, 42, 0.1)',
+          borderTop: '1px solid rgba(255, 235, 203, 0.2)',
           paddingTop: 28,
           display: 'flex',
           alignItems: 'center',
