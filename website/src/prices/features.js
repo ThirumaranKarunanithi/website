@@ -68,7 +68,7 @@ export const FEATURES = {
       ['Active accounts it holds', 'Up to 300', 'No limit', 'No limit'],
       ['WhatsApp messages to customers', 'Coming soon: pay per message from your wallet', 'Coming soon: 100 a month', 'Coming soon: 300 a month per branch'],
       ['PA, your assistant', false, "Ask PA about today's collections, dues and day close; daily report on WhatsApp coming soon", 'Ask PA about any branch: collections, dues, day close, any period; speaking and WhatsApp report coming soon'],
-      ['Accounts and more branches', false, false, 'Ledger and branches now; profit and loss and one view coming soon'],
+      ['Accounts and more branches', false, false, "Ledger, branches and today's collection of all branches together; profit and loss coming soon"],
       ['Magizhchi Business Suite (Books, People, Manager)', false, false, 'Connected, Business plan at ₹1,999 a month + GST'],
       ['Photo Safe (photos and documents in the cloud)', 'Coming soon: ₹999 a year + GST', 'Included', 'Included'],
       ['Backups', 'Records live in the cloud', 'Coming soon: 30 days kept', 'Coming soon: 30 days + 12 monthly kept'],

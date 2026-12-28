@@ -101,6 +101,7 @@ const LIVE = [
           'Collections, dues and reports on the owner\'s phone, records safe in the cloud',
           'Beta and Alpha: ask Magizhchi PA about your branches\' collections, dues and day close',
           'Each customer\'s home on the collector\'s phone: directions in Google Maps and the nearest customers first',
+          'Alpha: change branches in one tap, and see today\'s collection of all branches together',
           'Or pay monthly: ₹699, ₹1,999 or ₹2,999 a month',
         ],
       },
