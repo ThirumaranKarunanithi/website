@@ -32,11 +32,11 @@ a { color: inherit; }
 .jr-roll b { position: absolute; left: 0; right: 0; bottom: -11px; height: 24px; background: linear-gradient(#17110D, #6E6258 22%, #8D7F70 34%, #3A302A 62%, #0F0A07 88%, #C98A45); box-shadow: 0 16px 26px rgba(0,0,0,.5), 0 2px 5px rgba(0,0,0,.6); }
 .jr-dim { position: absolute; inset: 0; background: #080301; clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 24.15% 20%, 75.87% 20%, 75.87% 71.7%, 24.15% 71.7%, 24.15% 20%); }
 .jr-spill { position: absolute; left: 10%; right: 10%; top: 71.7%; height: 28.3%; transform-origin: 50% 0; background: radial-gradient(60% 100% at 50% 0, rgba(255,182,84,.62), rgba(255,150,50,.2) 55%, transparent); mix-blend-mode: screen; }
-.jr-heroshade { position: absolute; inset: 0; background: radial-gradient(75% 66% at 76% 100%, rgba(18,7,2,.94), rgba(18,7,2,.84) 52%, rgba(18,7,2,0)); }
+.jr-heroshade { position: absolute; inset: 0; background: radial-gradient(75% 60% at 76% 100%, rgba(18,7,2,.94), rgba(18,7,2,.84) 56%, rgba(18,7,2,0)); }
 
-.jr-hero { position: absolute; left: 44%; right: var(--edge); bottom: 7.5vh; color: #FFF1DA; }
+.jr-hero { position: absolute; left: 44%; right: var(--edge); bottom: 4.6vh; color: #FFF1DA; }
 
-.jr-hero h1 { font-size: clamp(38px, 5.3vw, 84px); line-height: 1.02; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
+.jr-hero h1 { font-size: clamp(38px, min(5.3vw, 7.5vh), 84px); line-height: 1.02; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
 .jr-hero p { margin-top: 22px; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.5; max-width: 32em; font-weight: 500; }
 .jr-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .jr-btn { background: var(--orange); color: #fff; border-radius: 999px; padding: 16px 28px; font-weight: 700; font-size: 17px; font-family: inherit; border: 0; cursor: pointer; text-decoration: none; transition: background .2s; }
@@ -272,9 +272,10 @@ a { color: inherit; }
   .jr-pa .jr-lang button { padding: 7px 12px; }
 }
 @media (min-width: 821px) and (max-height: 760px) {
-  .jr-hero h1 { font-size: clamp(32px, 4.1vw, 58px); }
-  .jr-hero p { margin-top: 14px; font-size: 18px; }
-  .jr-actions { margin-top: 20px; }
+  .jr-hero { bottom: 28px; } /* the words stay below Krishna's feet */
+  .jr-hero h1 { font-size: clamp(32px, min(4.1vw, 7.3vh), 58px); }
+  .jr-hero p { margin-top: 10px; font-size: 17px; }
+  .jr-actions { margin-top: 16px; }
   .jr-cap-suite { top: 11.5vh; }
   .jr-cap-suite h2 { font-size: clamp(30px, 3.5vw, 50px); }
   .jr-fronts { top: 33vh; height: 45vh; }
